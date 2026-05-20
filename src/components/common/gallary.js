@@ -6,6 +6,11 @@ import { Pagination } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/pagination";
+import { motion } from "framer-motion";
+import {
+  ScrollRevealItem,
+  ScrollRevealStagger,
+} from "@/components/ui/scroll-reveal";
 
 
 export default function ReusableGalleryPage({ images }) {
@@ -15,9 +20,10 @@ export default function ReusableGalleryPage({ images }) {
 
   // Desktop Grid
   const renderDesktopGrid = () => (
-    <div className="hidden lg:grid lg:grid-cols-3 gap-10">
+    <ScrollRevealStagger className="hidden gap-10 lg:grid lg:grid-cols-3" stagger={0.14}>
       {images.map((img) => (
-        <article key={img.id} className="relative overflow-hidden group">
+        <ScrollRevealItem key={img.id} y={32}>
+        <article className="group relative overflow-hidden">
           <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-94">
             <img
               src={img.src}
@@ -57,15 +63,17 @@ export default function ReusableGalleryPage({ images }) {
             </div>
           </div>
         </article>
+        </ScrollRevealItem>
       ))}
-    </div>
+    </ScrollRevealStagger>
   );
 
   // Tablet Grid
   const renderTabletGrid = () => (
-    <div className="hidden md:grid lg:hidden grid-cols-2 gap-6">
+    <ScrollRevealStagger className="hidden grid-cols-2 gap-6 md:grid lg:hidden" stagger={0.12}>
       {images.map((img) => (
-        <article key={img.id} className="relative overflow-hidden group">
+        <ScrollRevealItem key={img.id} y={28}>
+        <article className="group relative overflow-hidden">
           <div className="relative w-full h-48 sm:h-56 md:h-60">
             <img
               src={img.src}
@@ -100,8 +108,9 @@ export default function ReusableGalleryPage({ images }) {
             </div>
           </div>
         </article>
+        </ScrollRevealItem>
       ))}
-    </div>
+    </ScrollRevealStagger>
   );
 
   // Mobile Slider
@@ -115,9 +124,19 @@ export default function ReusableGalleryPage({ images }) {
         onSwiper={(swiper) => (swiperRef.current = swiper)}
         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
       >
-        {images.map((img) => (
+        {images.map((img, index) => (
           <SwiperSlide key={img.id}>
-            <div className="relative w-full h-64 overflow-hidden">
+            <motion.div
+              className="relative h-64 w-full overflow-hidden"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{
+                duration: 0.95,
+                delay: index * 0.1,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
               <img
                 src={img.src}
                 alt={img.title}
@@ -136,7 +155,7 @@ export default function ReusableGalleryPage({ images }) {
                   Learn More
                 </button>
               </div>
-            </div>
+            </motion.div>
           </SwiperSlide>
         ))}
       </Swiper>

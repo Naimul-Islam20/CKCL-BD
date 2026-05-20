@@ -2,6 +2,11 @@
 import DynamicButton from "@/components/ui/dynamic_button_2";
 import DynamicTitle from "@/components/ui/TitleText";
 import React from "react";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+  ScrollRevealStagger,
+} from "@/components/ui/scroll-reveal";
 
 export default function RoyalS() {
   const images = [
@@ -34,9 +39,10 @@ export default function RoyalS() {
     },
   ];
 const renderGrid = () => (
-  <div className="grid grid-cols-1 md:grid-cols-2 py-2 md:py-3 lg:grid-cols-3 gap-4 md:gap-6">
+  <ScrollRevealStagger className="grid grid-cols-1 gap-4 py-2 md:grid-cols-2 md:gap-6 md:py-3 lg:grid-cols-3" stagger={0.14}>
     {images.map((img) => (
-      <article key={img.id} className="relative overflow-hidden group">
+      <ScrollRevealItem key={img.id} y={32}>
+      <article className="group relative overflow-hidden">
         {/* Image */}
         <div className="relative w-full h-40 sm:h-48 md:h-60 lg:h-72">
           <img
@@ -83,19 +89,22 @@ const renderGrid = () => (
           </div>
         </div>
       </article>
+      </ScrollRevealItem>
     ))}
-  </div>
+  </ScrollRevealStagger>
 );
 
   return (
     <main className="bg-white">
       <div className=" pb-6 pt-2 md:pt-4 md:pb-6 grid grid-cols-1 gap-2 md:gap-4">
         {/* Page Title */}
-        <DynamicTitle
-          blackText="royal  TREATMENT"
-          redText=""
-          className="uppercase "
-        />
+        <ScrollReveal>
+          <DynamicTitle
+            blackText="royal  TREATMENT"
+            redText=""
+            className="uppercase "
+          />
+        </ScrollReveal>
 
         {/* Grid */}
         {renderGrid()}

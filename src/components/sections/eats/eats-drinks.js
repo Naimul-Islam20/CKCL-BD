@@ -1,6 +1,12 @@
 "use client";
 import React, { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+  ScrollRevealStagger,
+} from "@/components/ui/scroll-reveal";
 import { Navigation, Autoplay, Pagination } from "swiper/modules";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import "swiper/css";
@@ -233,14 +239,14 @@ const EatsDrinks = () => {
   return (
     <section className="overflow-hidden bg-white pb-0 pt-4 font-sans md:pb-0 md:pt-12">
       <div className="maaleen-container">
-        <div className="mb-2 text-center md:mb-4">
+        <ScrollReveal className="mb-2 text-center md:mb-4">
           <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-secondary">
             Authentic Service
           </h2>
           <h3 className="text-2xl font-bold uppercase leading-tight text-primary sm:text-3xl md:text-4xl">
             Eats & Drinks
           </h3>
-        </div>
+        </ScrollReveal>
       </div>
 
       <div className="relative w-full min-w-0 overflow-hidden pb-10 pt-6 md:pb-14 md:pt-8">
@@ -248,65 +254,90 @@ const EatsDrinks = () => {
           className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage:
-              "url(https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&q=80&auto=format&fit=crop)",
+              "url(https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80&auto=format&fit=crop)",
           }}
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-black/60"
           aria-hidden
         />
         <div className="relative z-10 maaleen-container">
           {/* Brand tabs */}
-          <div className="mb-6 flex flex-wrap items-center justify-start gap-2 sm:gap-3 md:mb-8">
+          <ScrollRevealStagger
+            className="mb-6 flex flex-wrap items-center justify-start gap-2 sm:gap-3 md:mb-8"
+            stagger={0.12}
+          >
             {brandData.map((brand, index) => (
-              <button
-                key={brand.title}
-                type="button"
-                onClick={() => setActiveTab(index)}
-                className={`rounded-lg border px-3 py-2 text-[10px] font-bold uppercase tracking-wider transition-all duration-300 sm:px-4 sm:py-2.5 sm:text-xs md:text-sm ${
-                  activeTab === index
-                    ? "border-primary bg-primary text-white"
-                    : "border-gray-200 bg-white text-secondary hover:border-primary"
-                }`}
-              >
-                {brand.title}
-              </button>
+              <ScrollRevealItem key={brand.title} y={16}>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab(index)}
+                  className={`rounded-lg border px-3 py-2 text-[10px] font-bold uppercase tracking-wider transition-all duration-300 sm:px-4 sm:py-2.5 sm:text-xs md:text-sm ${
+                    activeTab === index
+                      ? "border-primary bg-primary text-white"
+                      : "border-gray-200 bg-white text-secondary hover:border-primary"
+                  }`}
+                >
+                  {brand.title}
+                </button>
+              </ScrollRevealItem>
             ))}
-          </div>
+          </ScrollRevealStagger>
 
           {/* Menu slider for active brand */}
           <div className="relative">
             <div className="pointer-events-none absolute left-0 right-0 top-1/2 z-20 flex -translate-y-1/2 justify-between px-2 sm:px-6 lg:px-2">
               <button
                 type="button"
-                className="eats-prev pointer-events-auto group flex h-8 w-8 items-center justify-center rounded-full border border-gray-100 bg-white/90 text-black shadow-md transition-colors duration-200 hover:border-gray-300 hover:bg-gray-200 sm:h-12 sm:w-12"
+                className="eats-prev pointer-events-auto group flex h-8 w-8 items-center justify-center rounded-full border border-gray-100 bg-white/90 text-primary shadow-md transition-colors duration-200 hover:border-primary hover:bg-white sm:h-12 sm:w-12"
               >
                 <FiChevronLeft className="h-5 w-5 transition-transform group-hover:-translate-x-0.5 sm:h-6 sm:w-6" />
               </button>
               <button
                 type="button"
-                className="eats-next pointer-events-auto group flex h-8 w-8 items-center justify-center rounded-full border border-gray-100 bg-white/90 text-black shadow-md transition-colors duration-200 hover:border-gray-300 hover:bg-gray-200 sm:h-12 sm:w-12"
+                className="eats-next pointer-events-auto group flex h-8 w-8 items-center justify-center rounded-full border border-gray-100 bg-white/90 text-primary shadow-md transition-colors duration-200 hover:border-primary hover:bg-white sm:h-12 sm:w-12"
               >
                 <FiChevronRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 sm:h-6 sm:w-6" />
               </button>
             </div>
 
-            <Swiper
-              key={activeBrand.title}
-              modules={[Navigation, Autoplay, Pagination]}
-              spaceBetween={20}
-              slidesPerView={1}
-              autoplay={{ delay: 5000, disableOnInteraction: false }}
-              pagination={{ clickable: true, el: "#eats-menu-pagination" }}
-              navigation={{ prevEl: ".eats-prev", nextEl: ".eats-next" }}
-              breakpoints={{
-                640: { slidesPerView: 2 },
-                1024: { slidesPerView: 4 },
-              }}
-              className="eats-swiper !pb-0"
-            >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeBrand.title}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <Swiper
+                  modules={[Navigation, Autoplay, Pagination]}
+                  spaceBetween={20}
+                  slidesPerView={1}
+                  autoplay={{ delay: 5000, disableOnInteraction: false }}
+                  pagination={{ clickable: true, el: "#eats-menu-pagination" }}
+                  navigation={{ prevEl: ".eats-prev", nextEl: ".eats-next" }}
+                  breakpoints={{
+                    640: { slidesPerView: 2 },
+                    1024: { slidesPerView: 4 },
+                  }}
+                  className="eats-swiper !pb-0"
+                >
               {activeBrand.menu.map((item, index) => (
                 <SwiperSlide
                   key={`${activeBrand.title}-${item.title}-${index}`}
                 >
-                  <div className="flex h-full flex-col">
+                  <motion.div
+                    className="flex h-full flex-col"
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      duration: 0.95,
+                      delay: index * 0.14,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                  >
                     <div className="relative mb-3 h-64 overflow-hidden rounded-lg border border-gray-100">
                       <img
                         src={item.image || DEFAULT_MENU_IMAGE}
@@ -340,10 +371,12 @@ const EatsDrinks = () => {
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 </SwiperSlide>
               ))}
-            </Swiper>
+                </Swiper>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           <div

@@ -3,6 +3,11 @@
 
 import { useState, useRef } from "react";
 import { IoIosArrowDown } from "react-icons/io";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+  ScrollRevealStagger,
+} from "@/components/ui/scroll-reveal";
 
 export default function FaqPage() {
   const [openIndex, setOpenIndex] = useState(0);
@@ -31,18 +36,17 @@ export default function FaqPage() {
     <main className="pt-6 md:pt-12 px-4 md:px-0 lg:px-0 max-w-[1330px] mx-auto">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
         {/* Left column */}
-        <section className="md:col-span-4">
-          <h1 className="text-3xl uppercase md:text-4xl font-bold text-slate-900">
+        <ScrollReveal className="md:col-span-4">
+          <h1 className="text-3xl font-bold uppercase text-slate-900 md:text-4xl">
             FREQUENTLY ASKED QUESTIONS ABOUT BOWLING AT KINGPIN
           </h1>
-        </section>
+        </ScrollReveal>
 
-        {/* Right column - Accordion FAQ */}
         <aside className="md:col-span-8">
-          <div className="bg-white">
-            <div className="divide-y divide-slate-700">
+          <ScrollRevealStagger className="divide-y divide-slate-700 bg-white" stagger={0.1}>
               {faqs.map((item, i) => (
-                <div key={i} className="px-5 py-4">
+                <ScrollRevealItem key={i} y={20}>
+                <div className="px-5 py-4">
                   <button
                     onClick={() => toggleFAQ(i)}
                     className="w-full flex items-center justify-between text-left"
@@ -77,9 +81,9 @@ export default function FaqPage() {
                     </p>
                   </div>
                 </div>
+                </ScrollRevealItem>
               ))}
-            </div>
-          </div>
+          </ScrollRevealStagger>
         </aside>
       </div>
     </main>

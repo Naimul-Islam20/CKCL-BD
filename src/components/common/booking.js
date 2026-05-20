@@ -1,8 +1,13 @@
 "use client";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 import { FaCalendarAlt } from "react-icons/fa";
 import AnnimatedButton from "@/components/ui/annimation_button";
 import LocationInput from "./location/location";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+  ScrollRevealStagger,
+} from "@/components/ui/scroll-reveal";
 
 // Reusable Location Input component import
 
@@ -12,23 +17,29 @@ const BookNowSection = ({ title = "Book Now!" }) => {
   const dateInputRef = useRef(null);
 
   return (
-    <div className=" pt-6 md:pt-12 grid grid-cols-1 gap-5 sm:gap-8">
+    <div className="grid grid-cols-1 gap-5 pt-6 sm:gap-8 md:pt-12">
       <div className="bg-white p-0">
-        <div className="bg-[#C27D2A] w-full py-2 text-center font-bold">
-          <h1 className="text-2xl sm:text-4xl  text-white uppercase">
-            {title}
-          </h1>
-        </div>
+        <ScrollReveal>
+          <div className="w-full bg-[#C27D2A] py-2 text-center font-bold">
+            <h1 className="text-2xl uppercase text-white sm:text-4xl">
+              {title}
+            </h1>
+          </div>
+        </ScrollReveal>
 
-        <div className="flex flex-col sm:flex-row flex-wrap bg-black items-center justify-center gap-3 sm:gap-4 p-4 sm:p-4">
-          {/* Location Input */}
-          <LocationInput
-            selectedLocation={selectedLocation}
-            setSelectedLocation={setSelectedLocation}
-          />
+        <ScrollRevealStagger
+          className="flex flex-col flex-wrap items-center justify-center gap-3 bg-black p-4 sm:flex-row sm:gap-4"
+          stagger={0.12}
+        >
+          <ScrollRevealItem className="w-full sm:w-auto">
+            <LocationInput
+              selectedLocation={selectedLocation}
+              setSelectedLocation={setSelectedLocation}
+            />
+          </ScrollRevealItem>
 
-          {/* Date Input */}
-          <div className="relative gap-2 flex flex-col w-full sm:w-[300px] mb-2 sm:mb-0">
+          <ScrollRevealItem className="mb-2 w-full sm:mb-0 sm:w-[300px]">
+          <div className="relative flex flex-col gap-2">
             <label className="mb-1 text-white font-semibold uppercase text-xs sm:text-sm">
               Date
             </label>
@@ -46,11 +57,14 @@ const BookNowSection = ({ title = "Book Now!" }) => {
               <FaCalendarAlt className="absolute text-[#C27D2A] right-2 sm:right-3" />
             </div>
           </div>
+          </ScrollRevealItem>
 
-          <AnnimatedButton className="mt-3 md:mt-8 sm:mt-0 px-4 py-1 sm:px-6 sm:py-2 text-sm sm:text-base">
-            Book Now
-          </AnnimatedButton>
-        </div>
+          <ScrollRevealItem>
+            <AnnimatedButton className="mt-3 px-4 py-1 text-sm sm:mt-0 sm:px-6 sm:py-2 sm:text-base md:mt-8">
+              Book Now
+            </AnnimatedButton>
+          </ScrollRevealItem>
+        </ScrollRevealStagger>
       </div>
     </div>
   );

@@ -174,26 +174,44 @@ input[type="date"]::-moz-calendar-picker-indicator {
   overflow: hidden;
 }
 
-/* Custom Container */
+/* Site container — used as .maaleen-container across the site */
 .maaleen-container {
   width: 100%;
-  margin-inline: auto;
+  margin: 0 auto;
+  max-width: 1360px;
+  padding-left: 0.7rem;
+  padding-right: 0.7rem;
   box-sizing: border-box;
-  max-width: 100%;
-  padding-inline: 0.75rem;
 }
 
 @media (min-width: 640px) {
   .maaleen-container {
-    max-width: 48rem;
-    padding-inline: 1.5rem;
+    width: calc(100% - 4rem);
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }
 
 @media (min-width: 1024px) {
   .maaleen-container {
-    max-width: 86rem;
-    padding-inline: 2rem;
+    width: calc(100% - 3rem);
+    max-width: 1200px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .maaleen-container {
+    width: calc(100% - 4rem);
+    max-width: 1360px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .maaleen-container {
+    width: calc(100% - 6rem);
+    max-width: 1480px;
   }
 }
 

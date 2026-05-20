@@ -4,6 +4,11 @@ import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaChevronDown } from "react-icons/fa";
 import AnimatedButton from "@/components/ui/annimation_button";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+  ScrollRevealStagger,
+} from "@/components/ui/scroll-reveal";
 
 const reserveDropdownItemClass = (active) =>
   `block w-full py-2.5 px-4 text-left text-[15px] font-normal tracking-wide transition-[background-color] duration-200 outline-none ${
@@ -61,11 +66,14 @@ export default function ReserveLane() {
       <div className="grid min-w-0 grid-cols-1 gap-3 md:gap-4 lg:grid-cols-2">
         {/* Private Dining */}
         <div className="flex min-w-0 flex-col gap-3 bg-secondary px-8 py-4 text-white md:gap-4 md:px-12 md:py-6 lg:px-16 lg:py-8 xl:px-24">
-          <h2 className="w-full text-center text-xl font-bold uppercase tracking-widest text-white sm:text-2xl md:text-3xl lg:text-4xl">
-            Private Dining
-          </h2>
+          <ScrollReveal>
+            <h2 className="w-full text-center text-xl font-bold uppercase tracking-widest text-white sm:text-2xl md:text-3xl lg:text-4xl">
+              Private Dining
+            </h2>
+          </ScrollReveal>
 
-          <div className="flex w-full flex-col gap-3 md:gap-4">
+          <ScrollRevealStagger className="flex w-full flex-col gap-3 md:gap-4">
+              <ScrollRevealItem y={20}>
               <div className="relative group">
                 <div className="relative flex h-[50px] items-center justify-center rounded-none border-2 border-white/50 bg-transparent px-4 md:h-[60px] md:px-6">
                   <input
@@ -131,7 +139,9 @@ export default function ReserveLane() {
                   </AnimatePresence>
                 </div>
               </div>
+              </ScrollRevealItem>
 
+              <ScrollRevealItem y={20}>
               <div ref={guestDiningRef}>
                 <div className="relative">
                   <button
@@ -183,7 +193,9 @@ export default function ReserveLane() {
                   </AnimatePresence>
                 </div>
               </div>
+              </ScrollRevealItem>
 
+              <ScrollRevealItem y={20}>
               <div className="relative">
                 <label className="group relative flex h-[50px] cursor-pointer items-center justify-center rounded-none border-2 border-white/50 bg-transparent px-4 text-center transition-colors hover:border-primary md:h-[60px]">
                   <div className="w-full text-center">
@@ -213,22 +225,28 @@ export default function ReserveLane() {
                   />
                 </label>
               </div>
+              </ScrollRevealItem>
 
+              <ScrollRevealItem y={20}>
               <AnimatedButton className="!h-[52px] !w-full !rounded-none !bg-white !px-3 !text-secondary !shadow-none transition-colors duration-200 hover:!bg-gray-200 hover:!text-secondary md:!h-[58px] md:!px-4">
                 <span className="whitespace-nowrap text-sm font-bold uppercase tracking-widest md:text-base">
                   Private Dining
                 </span>
               </AnimatedButton>
-            </div>
-          </div>
+              </ScrollRevealItem>
+          </ScrollRevealStagger>
+        </div>
 
         {/* Book an Event */}
         <div className="flex min-w-0 flex-col gap-3 bg-primary px-8 py-4 text-white md:gap-4 md:px-12 md:py-6 lg:px-16 lg:py-8 xl:px-24">
-          <h2 className="w-full text-center text-xl font-bold uppercase tracking-widest text-white sm:text-2xl md:text-3xl lg:text-4xl">
-            Book an Event
-          </h2>
+          <ScrollReveal>
+            <h2 className="w-full text-center text-xl font-bold uppercase tracking-widest text-white sm:text-2xl md:text-3xl lg:text-4xl">
+              Book an Event
+            </h2>
+          </ScrollReveal>
 
-          <div className="flex w-full flex-col gap-3 md:gap-4">
+          <ScrollRevealStagger className="flex w-full flex-col gap-3 md:gap-4">
+              <ScrollRevealItem y={20}>
               <div className="relative group">
                 <div className="relative flex h-[50px] items-center justify-center rounded-none border-2 border-white/50 bg-transparent px-4 transition-colors focus-within:border-secondary md:h-[60px] md:px-6">
                   <input
@@ -241,7 +259,9 @@ export default function ReserveLane() {
                   />
                 </div>
               </div>
+              </ScrollRevealItem>
 
+              <ScrollRevealItem y={20}>
               <div ref={eventTypeRef}>
                 <div className="relative group">
                   <div
@@ -309,7 +329,9 @@ export default function ReserveLane() {
                   </AnimatePresence>
                 </div>
               </div>
+              </ScrollRevealItem>
 
+              <ScrollRevealItem y={20}>
               <div ref={guestEventRef}>
                 <div className="relative group">
                   <div
@@ -368,7 +390,9 @@ export default function ReserveLane() {
                   </AnimatePresence>
                 </div>
               </div>
+              </ScrollRevealItem>
 
+              <ScrollRevealItem y={20}>
               <div className="relative">
                 <label className="group relative flex h-[50px] cursor-pointer items-center justify-center rounded-none border-2 border-white/50 bg-transparent px-4 text-center transition-colors focus-within:border-secondary md:h-[60px]">
                   <div className="w-full text-center">
@@ -398,13 +422,16 @@ export default function ReserveLane() {
                   />
                 </label>
               </div>
+              </ScrollRevealItem>
 
+              <ScrollRevealItem y={20}>
               <AnimatedButton className="!h-[52px] !w-full !rounded-none !bg-white !px-3 !text-secondary !shadow-none transition-colors duration-200 hover:!bg-gray-200 hover:!text-secondary md:!h-[58px] md:!px-4">
                 <span className="whitespace-nowrap text-sm font-bold uppercase tracking-widest md:text-base">
                   Book an Event
                 </span>
               </AnimatedButton>
-          </div>
+              </ScrollRevealItem>
+          </ScrollRevealStagger>
         </div>
       </div>
     </section>

@@ -5,6 +5,7 @@ import DynamicTitle from "@/components/ui/TitleText";
 import CustomTwoPage from "../custom/customTwo";
 import ReusableGalleryPage from "@/components/common/gallary";
 import RoyalS from "./royalS";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export default function GalleryPage() {
   const images = [
@@ -34,15 +35,14 @@ export default function GalleryPage() {
   return (
     <main className="bg-white max-w-[1330px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 ">
       {/* Page Title */}
-      <div className=" pb-3">
+      <ScrollReveal className="pb-3">
         <DynamicTitle
           blackText="deals and specials"
           redText=""
           className="uppercase"
         />
-      </div>
+      </ScrollReveal>
 
-      {/* Reusable Gallery */}
       <ReusableGalleryPage images={images} />
 
       {/* Extra Sections */}

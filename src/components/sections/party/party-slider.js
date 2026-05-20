@@ -1,6 +1,8 @@
 "use client";
 import React from "react";
+import { motion } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { Navigation, Autoplay, Pagination } from "swiper/modules";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import "swiper/css";
@@ -45,15 +47,15 @@ const PartySlider = () => {
     <section className="py-6 md:py-16 bg-white overflow-hidden font-sans">
       <div className="maaleen-container relative px-10 sm:px-4">
         {/* Section Heading */}
-        <div className="text-center mb-6 md:mb-16">
-          <h2 className="text-primary text-xs sm:text-sm font-bold uppercase tracking-[0.4em] mb-4">
+        <ScrollReveal className="mb-6 text-center md:mb-16">
+          <h2 className="text-primary mb-4 text-xs font-bold uppercase tracking-[0.4em] sm:text-sm">
             Celebrations Start Here
           </h2>
-          <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase text-black leading-tight">
+          <h3 className="text-3xl font-bold uppercase leading-tight text-black sm:text-4xl md:text-5xl">
             Your Spring Party <br className="hidden sm:block" /> Starts Here
           </h3>
-          <div className="mt-6 h-[3px] w-20 bg-primary mx-auto" />
-        </div>
+          <div className="mx-auto mt-6 h-[3px] w-20 bg-primary" />
+        </ScrollReveal>
 
         {/* Slider Wrapper */}
         <div className="relative">
@@ -83,7 +85,17 @@ const PartySlider = () => {
           >
             {partyData.map((party, index) => (
               <SwiperSlide key={index}>
-                <div className="group h-full flex flex-col bg-gray-50 border border-gray-100 hover:border-primary/30 transition-all duration-500">
+                <motion.div
+                  className="group flex h-full flex-col border border-gray-100 bg-gray-50 transition-all duration-500 hover:border-primary/30"
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.95,
+                    delay: index * 0.12,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                >
                   {/* Image Container */}
                   <div className="relative h-64 overflow-hidden mb-8">
                     <img
@@ -109,7 +121,7 @@ const PartySlider = () => {
                       <div className="mt-2 h-[2px] w-12 bg-primary group-hover/btn:w-full transition-all duration-300" />
                     </button>
                   </div>
-                </div>
+                </motion.div>
               </SwiperSlide>
             ))}
           </Swiper>

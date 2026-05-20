@@ -1,10 +1,15 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import AnimatedButton from "@/components/ui/annimation_button";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+  ScrollRevealStagger,
+} from "@/components/ui/scroll-reveal";
 
 const attractions = [
   {
@@ -46,50 +51,27 @@ const attractions = [
 ];
 
 export default function Attractions() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
-  }, []);
-
   return (
     <section className="overflow-hidden bg-[#f9f9f9] py-3 md:py-6">
       <div className="maaleen-container">
-        <div className="mb-3 text-center md:mb-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-secondary">
-              Level Up Your Fun
-            </h2>
-            <h3 className="text-2xl font-bold uppercase leading-tight text-primary sm:text-3xl md:text-4xl">
-              Digital Gaming Arcade
-            </h3>
-          </motion.div>
-        </div>
+        <ScrollReveal className="mb-3 text-center md:mb-6">
+          <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-secondary">
+            Level Up Your Fun
+          </h2>
+          <h3 className="text-2xl font-bold uppercase leading-tight text-primary sm:text-3xl md:text-4xl">
+            Digital Gaming Arcade
+          </h3>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 gap-0 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+        <ScrollRevealStagger
+          className="grid grid-cols-1 gap-0 md:grid-cols-2 md:gap-6 lg:grid-cols-3"
+          stagger={0.16}
+          delayChildren={0.15}
+        >
           {attractions.map((item, index) => (
-            <Link key={index} href={item.link} className="block outline-none">
-              <motion.div
-                key={isMobile ? "mob" : "desk"}
-                initial={
-                  isMobile
-                    ? { opacity: 1, y: 0 }
-                    : { opacity: 0, y: 60, scale: 0.98 }
-                }
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: "0px" }}
-                transition={{
-                  duration: 1.2,
-                  delay: isMobile ? 0 : (index % 3) * 0.12,
-                  ease: [0.19, 1, 0.22, 1],
-                }}
-                className="relative h-[300px] cursor-pointer overflow-hidden rounded-lg sm:h-[360px] md:h-[450px]"
-              >
+            <ScrollRevealItem key={item.title} y={40}>
+              <Link href={item.link} className="block outline-none">
+              <div className="relative h-[300px] cursor-pointer overflow-hidden rounded-lg sm:h-[360px] md:h-[450px]">
                 {/* Background Image */}
                 <div className="absolute inset-0">
                   <Image
@@ -106,15 +88,19 @@ export default function Attractions() {
 
                 {/* Content */}
                 <div className="absolute inset-0 z-10 flex flex-col items-start justify-end p-5 md:p-7">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                  <motion.h3
+                    className="mb-4 text-xl font-semibold uppercase leading-none tracking-tighter text-white md:text-2xl"
+                    initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.85,
+                      delay: 0.3 + (index % 3) * 0.12,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
                   >
-                    <h3 className="mb-4 text-xl font-semibold uppercase leading-none tracking-tighter text-white md:text-2xl">
-                      {item.title}
-                    </h3>
-                  </motion.div>
+                    {item.title}
+                  </motion.h3>
 
                   <div>
                     <AnimatedButton className="pointer-events-none !px-6 !py-2 text-xs font-bold uppercase tracking-widest">
@@ -122,10 +108,11 @@ export default function Attractions() {
                     </AnimatedButton>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </Link>
+            </ScrollRevealItem>
           ))}
-        </div>
+        </ScrollRevealStagger>
       </div>
     </section>
   );

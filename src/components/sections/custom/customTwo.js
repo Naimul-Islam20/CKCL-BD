@@ -1,7 +1,11 @@
 "use client";
 
 import React from "react";
-import { useRouter } from "next/navigation"; // Next.js 13+ এর জন্য
+import { useRouter } from "next/navigation";
+import {
+  ScrollRevealItem,
+  ScrollRevealStagger,
+} from "@/components/ui/scroll-reveal";
 
 export default function CustomTwoPage() {
   const router = useRouter();
@@ -11,35 +15,38 @@ export default function CustomTwoPage() {
   };
 
   return (
-    <div className="pb-2 sm-pb-2 md:pb-3 pt-1 sm:pt-3  md:pt-4  grid grid-cols-1 gap-2 sm:gap-6">
-      {/* Centered Title & Description */}
-      <h1
-        className="text-2xl sm:text-2xl md:text-4xl 
-        font-bold text-gray-900 pt-4 uppercase text-center"
-      >
-        Celebrate like royal!
-      </h1>
+    <ScrollRevealStagger className="grid grid-cols-1 gap-2 pb-2 pt-1 sm:gap-6 sm:pt-3 md:pb-3 md:pt-4" stagger={0.12}>
+      <ScrollRevealItem>
+        <h1 className="pt-4 text-center text-2xl font-bold uppercase text-gray-900 sm:text-2xl md:text-4xl">
+          Celebrate like royal!
+        </h1>
+      </ScrollRevealItem>
 
-      {/* Full width Description */}
-      <p className="text-sm sm:text-base md:text-lg md:text-center text-justify text-gray-700 w-full">
-        Looking for the perfect place to host your next celebration or event?
-        Kingpin has you covered! From birthdays and parties to corporate events
-        and team-building, we offer custom packages, great food, and
-        state-of-the-art entertainment. Let us handle the details so you can
-        focus on the fun.
-      </p>
+      <ScrollRevealItem>
+        <p className="w-full text-justify text-sm text-gray-700 sm:text-base md:text-center md:text-lg">
+          Looking for the perfect place to host your next celebration or event?
+          Kingpin has you covered! From birthdays and parties to corporate events
+          and team-building, we offer custom packages, great food, and
+          state-of-the-art entertainment. Let us handle the details so you can
+          focus on the fun.
+        </p>
+      </ScrollRevealItem>
 
-      {/* Clickable Full width & fully visible image */}
-      <div
-        onClick={handleClick}
-        className="w-full cursor-pointer overflow-hidden  "
-      >
-        <img
-          src="/home/gc-desktop.gif" // এখানে আপনার ছবি URL দিন
-          alt="Description Image"
-          className="w-full h-auto object-contain"
-        />
-      </div>
-    </div>
+      <ScrollRevealItem y={32}>
+        <div
+          onClick={handleClick}
+          onKeyDown={(e) => e.key === "Enter" && handleClick()}
+          role="button"
+          tabIndex={0}
+          className="w-full cursor-pointer overflow-hidden"
+        >
+          <img
+            src="/home/gc-desktop.gif"
+            alt="Celebrate at Kingpin"
+            className="h-auto w-full object-contain"
+          />
+        </div>
+      </ScrollRevealItem>
+    </ScrollRevealStagger>
   );
 }

@@ -54,7 +54,7 @@ const HeroSection = () => {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.95 }}
             className="flex flex-1 flex-col"
           >
             <motion.h1
@@ -69,7 +69,7 @@ const HeroSection = () => {
             <motion.h3
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.95, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="mt-3 text-base font-semibold  text-white sm:mt-3  md:text-2xl"
             >
               {heroContent.subtitle}
@@ -83,7 +83,7 @@ const HeroSection = () => {
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.95, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
               className="max-w-2xl text-sm font-semibold leading-relaxed text-white sm:text-base md:text-lg"
             >
               {heroContent.description}

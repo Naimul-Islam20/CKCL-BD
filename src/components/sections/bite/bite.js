@@ -1,4 +1,11 @@
+"use client";
+
 import DynamicTitle from "@/components/ui/TitleText";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+  ScrollRevealStagger,
+} from "@/components/ui/scroll-reveal";
 import Image from "next/image";
 import { HiArrowRight } from "react-icons/hi";
 import { IoGameController } from "react-icons/io5";
@@ -21,18 +28,19 @@ const scndgalleryData = [
 ];
 export default function GalleryPage() {
   return (
-    <div className="max-w-[1250px] mx-auto px-4 md:px-12 lg:px-16 py-11  grid grid-cols-1 gap-8">
-      {/* Title */}
-      <DynamicTitle
-        blackText="The Best "
-        redText="Bits"
-        Icon={<IoGameController />}
-      />
+    <div className="mx-auto grid max-w-[1250px] grid-cols-1 gap-8 px-4 py-11 md:px-12 lg:px-16">
+      <ScrollReveal>
+        <DynamicTitle
+          blackText="The Best "
+          redText="Bits"
+          Icon={<IoGameController />}
+        />
+      </ScrollReveal>
 
-      {/* Grid Gallery */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <ScrollRevealStagger className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3" stagger={0.12}>
         {galleryData.map((item, i) => (
-          <div key={i} className="relative group overflow-hidden rounded-md">
+          <ScrollRevealItem key={i} y={28}>
+          <div className="relative group overflow-hidden rounded-md">
             <Image
               src={item.src}
               alt="Gallery Image"
@@ -50,29 +58,31 @@ export default function GalleryPage() {
               </button>
             </div>
           </div>
+          </ScrollRevealItem>
         ))}
-      </div>
+      </ScrollRevealStagger>
 
-      {/* New Cover Photo Section */}
-      <div className="relative w-full h-72 bg-amber-200 rounded-md overflow-hidden">
+      <ScrollReveal y={36} className="relative h-72 w-full overflow-hidden rounded-md bg-amber-200">
         <Image
           src="/home/card.jpg"
           alt="Cover Photo"
           fill
           className="object-cover"
         />
-      </div>
+      </ScrollReveal>
 
-      <DynamicTitle
-        blackText="Royal  "
-        redText="Treatment !"
-        Icon={<FaCrown />}
-      />
+      <ScrollReveal>
+        <DynamicTitle
+          blackText="Royal  "
+          redText="Treatment !"
+          Icon={<FaCrown />}
+        />
+      </ScrollReveal>
 
-      {/* 2nd Grid Gallery */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <ScrollRevealStagger className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3" stagger={0.12}>
         {scndgalleryData.map((item, i) => (
-          <div key={i} className="relative group overflow-hidden rounded-md">
+          <ScrollRevealItem key={i} y={28}>
+          <div className="relative group overflow-hidden rounded-md">
             <Image
               src={item.src}
               alt="Gallery Image"
@@ -90,8 +100,9 @@ export default function GalleryPage() {
               </button>
             </div>
           </div>
+          </ScrollRevealItem>
         ))}
-      </div>
+      </ScrollRevealStagger>
     </div>
   );
 }

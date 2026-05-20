@@ -1,18 +1,27 @@
 "use client";
 import React from "react";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+  ScrollRevealStagger,
+} from "@/components/ui/scroll-reveal";
 
 const ThreeColumnSection = ({ title, items }) => {
   return (
-    <div className="pt-5 md:pt-6 px-4 md:px-0 lg:px-0 max-w-[1330px] mx-auto">
-      {/* Section Title */}
-      <h2 className="text-2xl md:text-4xl uppercase md:py-3 font-bold mb-6 text-center">
-        {title}
-      </h2>
+    <div className="mx-auto max-w-[1330px] px-4 pt-5 md:px-0 md:pt-6 lg:px-0">
+      <ScrollReveal className="mb-6 text-center md:py-3">
+        <h2 className="text-2xl font-bold uppercase md:text-4xl">
+          {title}
+        </h2>
+      </ScrollReveal>
 
-      {/* Responsive Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-10">
+      <ScrollRevealStagger
+        className="grid grid-cols-2 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-10"
+        stagger={0.12}
+      >
         {items.map((item, index) => (
-          <div key={index} className="relative overflow-hidden group w-full">
+          <ScrollRevealItem key={index} y={28}>
+          <div className="group relative w-full overflow-hidden">
             {/* Image */}
             <img
               src={item.imgUrl}
@@ -30,8 +39,9 @@ const ThreeColumnSection = ({ title, items }) => {
               </p>
             </div>
           </div>
+          </ScrollRevealItem>
         ))}
-      </div>
+      </ScrollRevealStagger>
     </div>
   );
 };

@@ -4,6 +4,11 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import AnimatedButton from "@/components/ui/annimation_button";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+  ScrollRevealStagger,
+} from "@/components/ui/scroll-reveal";
 import { FiArrowRight, FiCheck, FiX } from "react-icons/fi";
 
 const packages = [
@@ -145,24 +150,20 @@ export default function DiningTeaser() {
         )}
       </AnimatePresence>
 
-      <div className="flex flex-col items-center text-center mb-24">
-        <h2 className="text-5xl font-bold italic uppercase tracking-tighter mb-8 leading-none">
+      <ScrollReveal className="mb-24 flex flex-col items-center text-center">
+        <h2 className="mb-8 text-5xl font-bold italic uppercase leading-none tracking-tighter">
            Unlimited Flavors. <br /> <span className="text-[#C27D2A]">One Dedicated Lane.</span>
         </h2>
-        <p className="text-gray-500 font-bold uppercase tracking-[5px] text-xs max-w-2xl leading-loose">
-           Select your curation level. We fetch food from the city's finest restaurants and serve it directly to your lane while you bowl.
+        <p className="max-w-2xl text-xs font-bold uppercase leading-loose tracking-[5px] text-gray-500">
+           Select your curation level. We fetch food from the city&apos;s finest restaurants and serve it directly to your lane while you bowl.
         </p>
-      </div>
+      </ScrollReveal>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {packages.map((pkg, idx) => (
-          <motion.div
-            key={pkg.id}
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: idx * 0.1 }}
-            className={`flex flex-col relative h-full ${pkg.featured ? 'bg-[#1a1a1a] text-white lg:translate-y-[-20px] shadow-2xl' : 'bg-white border border-gray-100'}`}
+      <ScrollRevealStagger className="grid grid-cols-1 gap-8 lg:grid-cols-3" stagger={0.14}>
+        {packages.map((pkg) => (
+          <ScrollRevealItem key={pkg.id} y={40}>
+          <div
+            className={`relative flex h-full flex-col ${pkg.featured ? 'bg-[#1a1a1a] text-white lg:-translate-y-5 shadow-2xl' : 'border border-gray-100 bg-white'}`}
           >
             {pkg.featured && (
               <div className="absolute top-0 left-0 bg-[#C27D2A] text-white px-6 py-2 z-20 text-[10px] font-bold uppercase tracking-widest -mt-4 ml-6">
@@ -211,9 +212,10 @@ export default function DiningTeaser() {
                 </AnimatedButton>
               </div>
             </div>
-          </motion.div>
+          </div>
+          </ScrollRevealItem>
         ))}
-      </div>
+      </ScrollRevealStagger>
     </div>
   </section>
   );

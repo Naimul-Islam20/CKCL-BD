@@ -3,7 +3,6 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/header/header";
 import Footer from "@/components/layout/footer/footer";
-import ChatWidget from "@/components/layout/chat/chat";
 import AppProviders from "@/components/providers/AppProviders";
 
 const poppins = Poppins({
@@ -27,7 +26,6 @@ export default function RootLayout({ children }) {
         <AppProviders>
           <Header />
           {children}
-          <ChatWidget />
           <Footer />
         </AppProviders>
       </body>

@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const HeroSection = ({ title = "Page Name", imageUrl }) => {
   return (
@@ -19,11 +20,11 @@ const HeroSection = ({ title = "Page Name", imageUrl }) => {
       <div className="absolute top-0 left-0 w-full h-full bg-black/50"></div>
 
       {/* Page Title */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
-        <h1 className="text-white text-3xl sm:text-4xl md:text-5xl uppercase font-bold">
+      <ScrollReveal className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center" y={24}>
+        <h1 className="text-3xl font-bold uppercase text-white sm:text-4xl md:text-5xl">
           {title}
         </h1>
-      </div>
+      </ScrollReveal>
     </div>
   );
 };

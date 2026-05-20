@@ -118,7 +118,7 @@ export default function MembershipFlowModal({ isOpen, onClose, plan }) {
                   </div>
 
                   <button
-                    onClick={() => router.push(`/signup?tier=${plan?.id}`)}
+                    onClick={() => router.push(`/login?tab=signup&tier=${plan?.id}`)}
                     className="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 py-4 font-bold text-slate-900 transition-colors duration-200 hover:bg-slate-100 hover:shadow-md"
                   >
                     <HiOutlineUserPlus className="w-5 h-5" />

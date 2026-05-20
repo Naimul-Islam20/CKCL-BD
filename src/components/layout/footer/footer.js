@@ -8,6 +8,11 @@ import {
   FaLinkedinIn,
   FaYoutube,
 } from "react-icons/fa";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+  ScrollRevealStagger,
+} from "@/components/ui/scroll-reveal";
 
 const SOCIAL_LINKS = [
   {
@@ -43,8 +48,11 @@ export default function Footer() {
   return (
     <footer className="w-full overflow-hidden bg-secondary text-white">
       <div className="maaleen-container pt-12 pb-0 md:pt-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12 lg:gap-16">
-          {/* Column 1 — Logo, description, social */}
+        <ScrollRevealStagger
+          className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12 lg:gap-16"
+          stagger={0.14}
+        >
+          <ScrollRevealItem y={28}>
           <div className="flex flex-col gap-5">
             <Link href="/" className="inline-block w-fit">
               <Image
@@ -75,8 +83,9 @@ export default function Footer() {
               ))}
             </div>
           </div>
+          </ScrollRevealItem>
 
-          {/* Column 2 — Contact */}
+          <ScrollRevealItem y={28}>
           <div className="flex flex-col gap-5">
             <h3 className="text-base font-bold uppercase tracking-widest text-white md:text-lg">
               Contact
@@ -114,8 +123,9 @@ export default function Footer() {
               </a>
             </div>
           </div>
+          </ScrollRevealItem>
 
-          {/* Column 3 — Company */}
+          <ScrollRevealItem y={28}>
           <div className="flex flex-col gap-5">
             <h3 className="text-base font-bold uppercase tracking-widest text-white md:text-lg">
               Company
@@ -132,14 +142,17 @@ export default function Footer() {
               ))}
             </nav>
           </div>
-        </div>
+          </ScrollRevealItem>
+        </ScrollRevealStagger>
       </div>
 
       <div className="mt-10 w-full border-t border-white/10 md:mt-12">
         <div className="maaleen-container px-4 pt-4 pb-3 md:pt-5 md:pb-4">
-          <p className="text-center text-sm text-white/50 md:text-base">
-            © 2026 Kingpin. All Rights Reserved.
-          </p>
+          <ScrollReveal y={16}>
+            <p className="text-center text-sm text-white/50 md:text-base">
+              © 2026 Kingpin. All Rights Reserved.
+            </p>
+          </ScrollReveal>
         </div>
       </div>
     </footer>

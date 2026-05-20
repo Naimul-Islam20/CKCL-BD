@@ -2,8 +2,12 @@
 
 import React, { useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { motion } from "framer-motion";
 import { FiCheck, FiAward } from "react-icons/fi";
+import {
+  ScrollReveal,
+  ScrollRevealItem,
+  ScrollRevealStagger,
+} from "@/components/ui/scroll-reveal";
 import AnimatedButton from "@/components/ui/annimation_button";
 import KingpinCardLogo from "@/components/ui/kingpin-card-logo";
 import {
@@ -41,27 +45,22 @@ const Rewards = () => {
     <section className="overflow-hidden bg-gray-50 pt-10 pb-12 font-sans text-[#1a1a1a] md:pt-16 md:pb-16">
       <div className="maaleen-container">
         {/* Header */}
-        <div className="mb-10 text-center md:mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-secondary">
-              KINGPIN REWARD CARD
-            </h2>
-            <h3 className="text-2xl font-bold uppercase leading-tight text-primary sm:text-3xl md:text-4xl">
-              Rewards & Loyalty
-            </h3>
-          </motion.div>
-        </div>
+        <ScrollReveal className="mb-10 text-center md:mb-12">
+          <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-secondary">
+            KINGPIN REWARD CARD
+          </h2>
+          <h3 className="text-2xl font-bold uppercase leading-tight text-primary sm:text-3xl md:text-4xl">
+            Rewards & Loyalty
+          </h3>
+        </ScrollReveal>
 
-        {/* Cards Grid */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <ScrollRevealStagger
+          className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4"
+          stagger={0.12}
+        >
           {REWARD_CARD_TIERS.map((card) => (
+            <ScrollRevealItem key={card.id} y={36}>
             <div
-              key={card.id}
               className="group flex cursor-pointer flex-col overflow-hidden rounded-lg border border-gray-100 bg-white shadow transition-all duration-500"
             >
               {/* Top Card Part */}
@@ -128,8 +127,9 @@ const Rewards = () => {
                 </div>
               </div>
             </div>
+            </ScrollRevealItem>
           ))}
-        </div>
+        </ScrollRevealStagger>
       </div>
 
       <MembershipFlowModal
