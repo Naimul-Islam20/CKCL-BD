@@ -42,7 +42,7 @@ const Rewards = () => {
   };
 
   return (
-    <section className="overflow-hidden bg-gray-50 pt-10 pb-12 font-sans text-[#1a1a1a] md:pt-16 md:pb-16">
+    <section className="min-w-0 overflow-hidden bg-gray-50 pt-8 pb-10 font-sans text-[#1a1a1a] sm:pt-10 sm:pb-12 md:pt-16 md:pb-16">
       <div className="maaleen-container">
         {/* Header */}
         <ScrollReveal className="mb-10 text-center md:mb-12">
@@ -55,7 +55,7 @@ const Rewards = () => {
         </ScrollReveal>
 
         <ScrollRevealStagger
-          className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4"
           stagger={0.12}
         >
           {REWARD_CARD_TIERS.map((card) => (

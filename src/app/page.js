@@ -15,7 +15,7 @@ import Rewards from "@/components/sections/rewards/rewards";
 import ExperienceShop from "@/components/sections/shop/experience-shop";
 export default function Home() {
   return (
-    <main>
+    <main className="min-w-0 overflow-x-clip">
       <HeroSection />
       <ReserveLane />
 

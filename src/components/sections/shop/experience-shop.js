@@ -45,7 +45,7 @@ const products = [
 
 const ExperienceShop = () => {
   return (
-    <section className="overflow-hidden bg-white pb-10 pt-4 font-sans text-[#1a1a1a] md:pb-16 md:pt-6">
+    <section className="min-w-0 overflow-hidden bg-white pb-10 pt-4 font-sans text-[#1a1a1a] md:pb-16 md:pt-6">
       <div className="maaleen-container">
         <div className="mb-4 flex flex-col items-start justify-between gap-8 md:mb-8 md:flex-row md:items-end">
           <ScrollReveal>
@@ -64,30 +64,30 @@ const ExperienceShop = () => {
         </div>
 
         <ScrollRevealStagger
-          className="grid h-auto grid-cols-2 gap-3 md:h-[560px] md:grid-cols-4 md:grid-rows-2"
+          className="grid auto-rows-auto grid-cols-2 gap-3 sm:gap-4 md:h-[560px] md:grid-cols-4 md:grid-rows-2"
           stagger={0.14}
           delayChildren={0.08}
         >
-          <ScrollRevealItem y={32} className="relative col-span-2 h-[300px] cursor-pointer overflow-hidden bg-gray-100 group md:col-span-2 md:row-span-2 md:h-auto">
-            <Image src={products[0].image} alt={products[0].title} fill className="object-cover transition-transform duration-[2000ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105" />
+          <ScrollRevealItem y={32} className="relative col-span-2 h-[260px] cursor-pointer overflow-hidden bg-gray-100 group sm:h-[300px] md:col-span-2 md:row-span-2 md:h-auto">
+            <Image src={products[0].image} alt={products[0].title} fill className="object-cover transition-transform duration-[2000ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105" sizes="(max-width: 768px) 100vw, 50vw" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-80 transition-opacity duration-1000 group-hover:opacity-100" />
-            <div className="absolute inset-x-6 bottom-6 z-10 text-white md:bottom-10 md:left-10">
-              <span className="text-[10px] uppercase font-bold tracking-widest bg-primary px-3 py-1 mb-4 inline-block">{products[0].category}</span>
-              <h4 className="mb-3 translate-x-0 text-xl font-bold uppercase leading-none tracking-tighter transition-transform duration-1000 ease-out group-hover:translate-x-2 md:text-4xl">{products[0].title}</h4>
-              <p className="text-base md:text-lg font-bold opacity-80 mb-6">{products[0].price}</p>
+            <div className="absolute inset-x-4 bottom-4 z-10 text-white sm:inset-x-6 sm:bottom-6 md:bottom-10 md:left-10">
+              <span className="mb-3 inline-block bg-primary px-2 py-1 text-[9px] font-bold uppercase tracking-widest sm:mb-4 sm:px-3 sm:text-[10px]">{products[0].category}</span>
+              <h4 className="mb-2 text-lg font-bold uppercase leading-none tracking-tighter transition-transform duration-1000 ease-out group-hover:translate-x-2 sm:mb-3 sm:text-xl md:text-4xl">{products[0].title}</h4>
+              <p className="mb-4 text-sm font-bold opacity-80 sm:mb-6 sm:text-base md:text-lg">{products[0].price}</p>
               <button type="button" className="flex items-center gap-2 text-[10px] md:text-xs font-bold uppercase tracking-widest group/btn">
                 Shop Now <FiArrowRight className="transition-transform duration-700 group-hover/btn:translate-x-2" />
               </button>
             </div>
           </ScrollRevealItem>
 
-          <ScrollRevealItem y={32} className="relative col-span-2 h-[180px] cursor-pointer overflow-hidden bg-gray-200 group md:col-span-2 md:row-span-1 md:h-auto">
-            <Image src={products[1].image} alt={products[1].title} fill className="object-cover transition-transform duration-[2000ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105" />
+          <ScrollRevealItem y={32} className="relative col-span-2 h-[200px] cursor-pointer overflow-hidden bg-gray-200 group sm:h-[220px] md:col-span-2 md:row-span-1 md:h-auto">
+            <Image src={products[1].image} alt={products[1].title} fill className="object-cover transition-transform duration-[2000ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105" sizes="(max-width: 768px) 100vw, 50vw" />
             <div className="absolute inset-0 bg-black/30 transition-all duration-1000 group-hover:bg-black/50" />
             <div className="absolute inset-x-4 bottom-4 z-10 flex items-end justify-between text-white md:inset-x-8 md:bottom-8">
               <div className="translate-y-0 transition-transform duration-700 group-hover:-translate-y-1">
-                <h4 className="text-base md:text-2xl font-bold uppercase mb-1">{products[1].title}</h4>
-                <p className="text-[10px] md:text-sm font-bold opacity-70">{products[1].price}</p>
+                <h4 className="mb-1 text-sm font-bold uppercase sm:text-base md:text-2xl">{products[1].title}</h4>
+                <p className="text-[10px] font-bold opacity-70 md:text-sm">{products[1].price}</p>
               </div>
               <div className="flex h-8 w-8 md:h-12 md:w-12 items-center justify-center rounded-full border border-white/20 backdrop-blur-sm transition-all duration-700 group-hover:bg-white group-hover:text-black">
                 <FiShoppingBag className="w-3 h-3 md:w-5 md:h-5" />
@@ -95,8 +95,8 @@ const ExperienceShop = () => {
             </div>
           </ScrollRevealItem>
 
-          <ScrollRevealItem y={32} className="relative col-span-1 h-[150px] cursor-pointer overflow-hidden bg-gray-100 group md:col-span-1 md:row-span-1 md:h-auto">
-            <Image src={products[2].image} alt={products[2].title} fill className="object-cover transition-transform duration-[2000ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105" />
+          <ScrollRevealItem y={32} className="relative col-span-1 h-[160px] cursor-pointer overflow-hidden bg-gray-100 group sm:h-[180px] md:col-span-1 md:row-span-1 md:h-auto">
+            <Image src={products[2].image} alt={products[2].title} fill className="object-cover transition-transform duration-[2000ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105" sizes="(max-width: 768px) 50vw, 25vw" />
             <div className="absolute inset-0 bg-gradient-to-b from-black/60 to-transparent opacity-100 transition-opacity duration-1000 group-hover:opacity-80" />
             <div className="absolute top-4 left-4 z-10 text-white md:top-6 md:left-6">
               <h4 className="text-[11px] md:text-[13px] font-bold uppercase leading-tight mb-1 transition-colors duration-500 group-hover:text-primary">{products[2].title}</h4>
@@ -104,10 +104,10 @@ const ExperienceShop = () => {
             </div>
           </ScrollRevealItem>
 
-          <ScrollRevealItem y={32} className="relative col-span-1 h-[150px] cursor-pointer overflow-hidden bg-[#1a1a1a] group md:col-span-1 md:row-span-1 md:h-auto">
-            <Image src={products[3].image} alt={products[3].title} fill className="object-cover opacity-50 transition-transform duration-[2000ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-110 group-hover:opacity-70" />
-            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-2 text-center md:p-4">
-              <h4 className="text-white text-sm md:text-lg font-bold uppercase tracking-tight mb-2 leading-none transition-transform duration-700 group-hover:scale-105">{products[3].title}</h4>
+          <ScrollRevealItem y={32} className="relative col-span-1 h-[160px] cursor-pointer overflow-hidden bg-[#1a1a1a] group sm:h-[180px] md:col-span-1 md:row-span-1 md:h-auto">
+            <Image src={products[3].image} alt={products[3].title} fill className="object-cover opacity-50 transition-transform duration-[2000ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-110 group-hover:opacity-70" sizes="(max-width: 768px) 50vw, 25vw" />
+            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-3 text-center md:p-4">
+              <h4 className="mb-2 text-xs font-bold uppercase leading-none tracking-tight text-white transition-transform duration-700 group-hover:scale-105 sm:text-sm md:text-lg">{products[3].title}</h4>
               <span className="text-primary mt-2 md:mt-4 inline-block translate-y-4 border border-primary px-3 py-1.5 text-[8px] font-bold uppercase tracking-widest opacity-0 transition-all duration-1000 group-hover:translate-y-0 group-hover:opacity-100 md:px-4 md:py-2 md:text-[10px]">
                 View Details
               </span>

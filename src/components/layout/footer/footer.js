@@ -147,7 +147,7 @@ export default function Footer() {
       </div>
 
       <div className="mt-10 w-full border-t border-white/10 md:mt-12">
-        <div className="maaleen-container px-4 pt-4 pb-3 md:pt-5 md:pb-4">
+        <div className="maaleen-container pt-4 pb-3 md:pt-5 md:pb-4">
           <ScrollReveal y={16}>
             <p className="text-center text-sm text-white/50 md:text-base">
               © 2026 Kingpin. All Rights Reserved.

@@ -159,22 +159,22 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
             })}
           </ul>
 
-          <div className="mt-auto space-y-4 pt-8">
+          <div className="mt-auto space-y-4 border-t border-gray-200 pt-6">
             <div className="flex flex-row gap-2">
-              <Link href="#" onClick={onClose} className="flex-1">
+              <Link href="/booking/private-dining" onClick={onClose} className="flex-1">
                 <AnimatedButton className="w-full !px-1 !py-4 !text-[9px]">
                   PRIVATE DINING
                 </AnimatedButton>
               </Link>
 
-              <Link href="#" onClick={onClose} className="flex-1">
+              <Link href="/booking/event" onClick={onClose} className="flex-1">
                 <AnimatedButton variant="secondary" className="w-full !px-2 !py-4 !text-[9px]">
                   BOOK AN EVENT
                 </AnimatedButton>
               </Link>
             </div>
 
-            <div className="pt-2">
+            <div>
               {isAuthenticated ? (
                 <Link href="/dashboard" onClick={onClose}>
                   <AnimatedButton className="w-full !py-4 !text-[10px] uppercase">
@@ -189,6 +189,16 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
                 </Link>
               )}
             </div>
+
+            <p className="text-center text-xs font-normal uppercase tracking-wide text-gray-600 tabular-nums">
+              Hotline:{" "}
+              <a
+                href="tel:+8801822007691"
+                className="font-semibold text-black no-underline hover:text-primary"
+              >
+                01822007691
+              </a>
+            </p>
           </div>
           </div>
         </motion.div>

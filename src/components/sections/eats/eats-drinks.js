@@ -237,7 +237,7 @@ const EatsDrinks = () => {
   const activeBrand = brandData[activeTab];
 
   return (
-    <section className="overflow-hidden bg-white pb-0 pt-4 font-sans md:pb-0 md:pt-12">
+    <section className="min-w-0 overflow-hidden bg-white pb-0 pt-4 font-sans md:pb-0 md:pt-12">
       <div className="maaleen-container">
         <ScrollReveal className="mb-2 text-center md:mb-4">
           <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-secondary">
@@ -265,7 +265,7 @@ const EatsDrinks = () => {
         <div className="relative z-10 maaleen-container">
           {/* Brand tabs */}
           <ScrollRevealStagger
-            className="mb-6 flex flex-wrap items-center justify-start gap-2 sm:gap-3 md:mb-8"
+            className="-mx-1 mb-6 flex flex-wrap items-center justify-center gap-2 px-1 sm:justify-start sm:gap-3 md:mb-8"
             stagger={0.12}
           >
             {brandData.map((brand, index) => (
@@ -312,14 +312,14 @@ const EatsDrinks = () => {
               >
                 <Swiper
                   modules={[Navigation, Autoplay, Pagination]}
-                  spaceBetween={20}
-                  slidesPerView={1}
+                  spaceBetween={12}
+                  slidesPerView={2}
                   autoplay={{ delay: 5000, disableOnInteraction: false }}
                   pagination={{ clickable: true, el: "#eats-menu-pagination" }}
                   navigation={{ prevEl: ".eats-prev", nextEl: ".eats-next" }}
                   breakpoints={{
-                    640: { slidesPerView: 2 },
-                    1024: { slidesPerView: 4 },
+                    640: { slidesPerView: 2, spaceBetween: 16 },
+                    1024: { slidesPerView: 4, spaceBetween: 20 },
                   }}
                   className="eats-swiper !pb-0"
                 >
@@ -338,7 +338,7 @@ const EatsDrinks = () => {
                       ease: [0.16, 1, 0.3, 1],
                     }}
                   >
-                    <div className="relative mb-3 h-64 overflow-hidden rounded-lg border border-gray-100">
+                    <div className="relative mb-2 h-32 overflow-hidden rounded-lg border border-gray-100 sm:mb-3 sm:h-48 md:h-56 lg:h-64">
                       <img
                         src={item.image || DEFAULT_MENU_IMAGE}
                         alt={item.title}
@@ -351,21 +351,21 @@ const EatsDrinks = () => {
                     </div>
 
                     <div className="flex flex-col">
-                      <h4 className="mb-2 line-clamp-2 h-14 text-xl font-semibold uppercase leading-7 text-white sm:h-16 sm:text-2xl sm:leading-8">
+                      <h4 className="mb-1 line-clamp-2 text-[11px] font-semibold uppercase leading-tight text-white sm:mb-2 sm:text-base md:text-lg lg:text-xl">
                         {item.title}
                       </h4>
-                      <p className="mb-4 line-clamp-1 h-5 text-sm leading-5 text-white">
+                      <p className="mb-2 line-clamp-1 hidden text-sm leading-5 text-white sm:mb-4 sm:block">
                         {item.description ??
                           `Enjoy ${item.title} — fresh flavors served hot at your table.`}
                       </p>
 
-                      <div className="mt-auto flex w-full items-center justify-between gap-3">
-                        <span className="shrink-0 text-lg font-semibold text-white sm:text-xl md:text-2xl">
+                      <div className="mt-auto flex w-full flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                        <span className="text-[10px] font-semibold text-white sm:text-base md:text-lg lg:text-xl">
                           300.00 Taka
                         </span>
                         <button
                           type="button"
-                          className="btn-primary shrink-0 rounded-lg px-2 py-1 text-xs font-bold uppercase tracking-widest sm:text-sm"
+                          className="btn-primary w-full rounded-lg px-2 py-1 text-[9px] font-bold uppercase tracking-wider sm:px-3 sm:py-2 sm:text-xs sm:tracking-widest md:text-sm"
                         >
                           Add to Cart
                         </button>

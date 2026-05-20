@@ -52,7 +52,7 @@ const attractions = [
 
 export default function Attractions() {
   return (
-    <section className="overflow-hidden bg-[#f9f9f9] py-3 md:py-6">
+    <section className="min-w-0 overflow-hidden bg-[#f9f9f9] py-6 md:py-10">
       <div className="maaleen-container">
         <ScrollReveal className="mb-3 text-center md:mb-6">
           <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-secondary">
@@ -71,7 +71,7 @@ export default function Attractions() {
           {attractions.map((item, index) => (
             <ScrollRevealItem key={item.title} y={40}>
               <Link href={item.link} className="block outline-none">
-              <div className="relative h-[300px] cursor-pointer overflow-hidden rounded-lg sm:h-[360px] md:h-[450px]">
+              <div className="relative h-[min(72vw,320px)] min-h-[240px] cursor-pointer overflow-hidden rounded-none sm:h-[340px] sm:min-h-0 sm:rounded-lg md:h-[400px] lg:h-[450px]">
                 {/* Background Image */}
                 <div className="absolute inset-0">
                   <Image
@@ -87,9 +87,9 @@ export default function Attractions() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
 
                 {/* Content */}
-                <div className="absolute inset-0 z-10 flex flex-col items-start justify-end p-5 md:p-7">
+                <div className="absolute inset-0 z-10 flex flex-col items-start justify-end p-4 sm:p-5 md:p-7">
                   <motion.h3
-                    className="mb-4 text-xl font-semibold uppercase leading-none tracking-tighter text-white md:text-2xl"
+                    className="mb-3 text-lg font-semibold uppercase leading-none tracking-tighter text-white sm:mb-4 sm:text-xl md:text-2xl"
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}

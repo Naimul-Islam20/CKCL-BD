@@ -65,9 +65,9 @@ export default function ReserveLane() {
     <section className="w-full min-w-0 overflow-x-clip border-t border-gray-200 bg-white pt-3 pb-0 md:pt-4 md:pb-0">
       <div className="grid min-w-0 grid-cols-1 gap-3 md:gap-4 lg:grid-cols-2">
         {/* Private Dining */}
-        <div className="flex min-w-0 flex-col gap-3 bg-secondary px-8 py-4 text-white md:gap-4 md:px-12 md:py-6 lg:px-16 lg:py-8 xl:px-24">
+        <div className="flex min-w-0 flex-col gap-3 bg-secondary px-4 py-5 text-white sm:px-6 sm:py-6 md:gap-4 md:px-8 md:py-7 lg:px-12 lg:py-8 xl:px-16">
           <ScrollReveal>
-            <h2 className="w-full text-center text-xl font-bold uppercase tracking-widest text-white sm:text-2xl md:text-3xl lg:text-4xl">
+            <h2 className="w-full text-center text-lg font-bold uppercase tracking-wide text-white sm:text-xl sm:tracking-widest md:text-2xl lg:text-3xl">
               Private Dining
             </h2>
           </ScrollReveal>
@@ -238,9 +238,9 @@ export default function ReserveLane() {
         </div>
 
         {/* Book an Event */}
-        <div className="flex min-w-0 flex-col gap-3 bg-primary px-8 py-4 text-white md:gap-4 md:px-12 md:py-6 lg:px-16 lg:py-8 xl:px-24">
+        <div className="flex min-w-0 flex-col gap-3 bg-primary px-4 py-5 text-white sm:px-6 sm:py-6 md:gap-4 md:px-8 md:py-7 lg:px-12 lg:py-8 xl:px-16">
           <ScrollReveal>
-            <h2 className="w-full text-center text-xl font-bold uppercase tracking-widest text-white sm:text-2xl md:text-3xl lg:text-4xl">
+            <h2 className="w-full text-center text-lg font-bold uppercase tracking-wide text-white sm:text-xl sm:tracking-widest md:text-2xl lg:text-3xl">
               Book an Event
             </h2>
           </ScrollReveal>

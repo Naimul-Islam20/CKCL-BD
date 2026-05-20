@@ -68,9 +68,9 @@ export default function Header() {
         }`}
       >
         <div className="maaleen-container flex flex-col gap-1 md:gap-1.5">
-          {/* Top row: Sign In · Private Dining · Book an Event · Hotline */}
-          <div className="w-full flex flex-col items-end gap-1.5 sm:gap-2 min-h-[32px] py-0.5">
-            <div className="hidden lg:flex flex-wrap justify-end items-center gap-2 shrink-0">
+          {/* Top row: desktop only — Sign In · Private Dining · Book an Event · Hotline */}
+          <div className="hidden w-full flex-col items-end gap-1.5 py-0.5 lg:flex lg:min-h-[32px] lg:gap-2">
+            <div className="flex w-full flex-wrap items-center justify-end gap-2 shrink-0">
               {isAuthenticated ? (
                 <Link
                   href="/dashboard"
@@ -103,55 +103,6 @@ export default function Header() {
                 Book an Event
               </Link>
               <span className="ml-6 md:ml-8 text-xs xl:text-sm font-normal uppercase tracking-wide text-white whitespace-nowrap tabular-nums shrink-0">
-                Hotline:{" "}
-                <a
-                  href="tel:+8801822007691"
-                  className="text-white no-underline"
-                >
-                  01822007691
-                </a>
-              </span>
-            </div>
-
-            <div className="lg:hidden flex flex-wrap justify-end items-center gap-x-2 gap-y-1 w-full max-w-full">
-              {isAuthenticated ? (
-                <Link
-                  href="/dashboard"
-                  onClick={closeMobileMenu}
-                  className="text-xs font-bold uppercase tracking-widest text-white shrink-0"
-                >
-                  Dashboard
-                </Link>
-              ) : (
-                <Link
-                  href="/login"
-                  onClick={closeMobileMenu}
-                  className="text-xs font-bold uppercase tracking-widest text-white shrink-0"
-                >
-                  Sign In
-                </Link>
-              )}
-              <span className="text-white/40 text-xs select-none" aria-hidden>
-                ·
-              </span>
-              <Link
-                href="/booking/private-dining"
-                onClick={closeMobileMenu}
-                className="text-xs font-bold uppercase tracking-widest text-white shrink-0"
-              >
-                Private Dining
-              </Link>
-              <span className="text-white/40 text-xs select-none" aria-hidden>
-                ·
-              </span>
-              <Link
-                href="/booking/event"
-                onClick={closeMobileMenu}
-                className="text-xs font-bold uppercase tracking-widest text-white shrink-0"
-              >
-                Book an Event
-              </Link>
-              <span className="w-full sm:w-auto sm:ml-6 text-end sm:text-left text-xs font-normal uppercase tracking-wide text-white tabular-nums">
                 Hotline:{" "}
                 <a
                   href="tel:+8801822007691"
