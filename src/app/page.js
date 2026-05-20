@@ -13,9 +13,6 @@ import DiningTeaser from "@/components/sections/dining/dining-teaser";
 import RoyalPage from "@/components/sections/royal/royal";
 import Rewards from "@/components/sections/rewards/rewards";
 import ExperienceShop from "@/components/sections/shop/experience-shop";
-import Newsletter from "@/components/sections/newsletter/newsletter";
-
-
 export default function Home() {
   return (
     <main>
@@ -29,7 +26,6 @@ export default function Home() {
       <Suspense fallback={null}>
         <Rewards />
       </Suspense>
-      <Newsletter />
       {/* <DiningTeaser /> */}
 
       {/* 

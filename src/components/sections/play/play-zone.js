@@ -29,7 +29,7 @@ const features = [
 
 const ChildrenPlayZone = () => {
   return (
-    <section className="py-20 md:py-32 bg-white relative overflow-hidden font-[family-name:var(--font-montserrat)] text-[#1a1a1a]">
+    <section className="py-20 md:py-32 bg-white relative overflow-hidden font-sans text-[#1a1a1a]">
       <div className="maaleen-container">
         <div className="flex flex-col lg:flex-row items-stretch gap-12 lg:gap-24">
           
@@ -53,7 +53,7 @@ const ChildrenPlayZone = () => {
               
               {/* Floating Badge */}
               <div className="absolute bottom-10 left-10 bg-white/90 backdrop-blur-md p-6 rounded-3xl shadow-xl z-20 hidden md:block border border-white/50">
-                <p className="text-primary font-black text-2xl mb-1 tracking-tighter">Safe & Fun</p>
+                <p className="text-primary font-bold text-2xl mb-1 tracking-tighter">Safe & Fun</p>
                 <p className="text-gray-600 text-xs font-bold uppercase tracking-widest">Premium Outdoor Experience</p>
               </div>
             </motion.div>
@@ -69,10 +69,10 @@ const ChildrenPlayZone = () => {
             >
               <div className="flex items-center gap-3 mb-6">
                 <span className="w-12 h-[2px] bg-primary"></span>
-                <span className="text-secondary text-sm font-black uppercase tracking-[0.3em]">Outdoor Adventure</span>
+                <span className="text-secondary text-sm font-bold uppercase tracking-[0.3em]">Outdoor Adventure</span>
               </div>
               
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase leading-[1.1] mb-8 tracking-tighter">
+              <h2 className="text-4xl md:text-5xl font-bold uppercase leading-[1.1] mb-8 tracking-tighter">
                 Children’s Outdoor <br /> 
                 <span className="text-primary">Play Zone</span>
               </h2>
@@ -110,7 +110,7 @@ const ChildrenPlayZone = () => {
               transition={{ duration: 0.6, delay: 0.5 }}
               viewport={{ once: true }}
             >
-              <button className="px-10 py-4 bg-[#1a1a1a] text-white text-xs font-black uppercase tracking-[0.2em] rounded-none hover:bg-primary transition-colors duration-300 shadow-xl shadow-black/10 transition-all duration-300 hover:-translate-y-1">
+              <button className="btn-secondary rounded-lg px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] shadow-xl shadow-black/10 transition-all duration-300 hover:-translate-y-1">
                 Explore The Play Zone
               </button>
             </motion.div>

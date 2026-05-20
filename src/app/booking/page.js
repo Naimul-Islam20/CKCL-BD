@@ -23,7 +23,7 @@ export default function BookingPage() {
               <p className="mt-2 text-sm text-gray-600">{service.description}</p>
               <Link
                 href={service.path}
-                className="mt-5 inline-flex rounded-md bg-black px-4 py-2 text-sm font-medium text-white transition hover:bg-[#C27D2A]"
+                className="btn-secondary mt-5 inline-flex rounded-md px-4 py-2 text-sm font-medium"
               >
                 Start Booking
               </Link>

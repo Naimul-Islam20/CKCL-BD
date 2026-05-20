@@ -7,7 +7,7 @@ import { useDemoCustomer } from "@/context/DemoCustomerContext";
 export default function ProfileDashboard() {
   const { member, patchMember } = useDemoCustomer();
 
-  const labelClass = "text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2 block";
+  const labelClass = "text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2 block";
   const inputClass = "w-full bg-slate-50 border border-slate-100 rounded-xl px-4 py-3 text-sm font-bold text-slate-900 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all";
 
   return (
@@ -22,10 +22,10 @@ export default function ProfileDashboard() {
           <div className="flex flex-col md:flex-row gap-12">
             {/* Avatar Section */}
             <div className="flex flex-col items-center gap-4">
-              <div className="w-32 h-32 rounded-[2rem] bg-slate-900 flex items-center justify-center text-white text-4xl font-black shadow-2xl">
+              <div className="flex h-32 w-32 items-center justify-center rounded-[2rem] bg-primary text-4xl font-bold text-white shadow-2xl">
                 {member?.fullName?.charAt(0) || "G"}
               </div>
-              <button className="text-[10px] font-black text-primary uppercase tracking-widest hover:underline">Change Photo</button>
+              <button className="text-[10px] font-bold text-primary uppercase tracking-widest hover:underline">Change Photo</button>
             </div>
 
             {/* Form Section */}
@@ -78,9 +78,9 @@ export default function ProfileDashboard() {
               <div className="pt-8 border-t border-slate-50 flex items-center justify-between">
                 <div className="flex items-center gap-2 text-emerald-500 bg-emerald-50 px-3 py-1.5 rounded-lg">
                   <HiOutlineShieldCheck size={18} />
-                  <span className="text-[10px] font-black uppercase tracking-widest">Account Verified</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest">Account Verified</span>
                 </div>
-                <button className="px-8 py-3 bg-slate-900 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-primary transition-all shadow-xl shadow-slate-200">
+                <button className="btn-primary rounded-xl px-8 py-3 text-xs font-bold uppercase tracking-widest shadow-xl shadow-primary/20">
                   Save Changes
                 </button>
               </div>

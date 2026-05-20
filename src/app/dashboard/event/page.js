@@ -29,7 +29,7 @@ export default function EventBookingPage() {
                 <input 
                   type="text" 
                   placeholder="e.g. Birthday Party"
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 outline-none transition-all text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/100/10 outline-none transition-all text-sm"
                 />
               </div>
               
@@ -38,7 +38,7 @@ export default function EventBookingPage() {
                 <input 
                   type="number" 
                   placeholder="Number of guests"
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 outline-none transition-all text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/100/10 outline-none transition-all text-sm"
                 />
               </div>
 
@@ -46,13 +46,13 @@ export default function EventBookingPage() {
                 <label className="text-sm font-semibold text-slate-700">Preferred Date</label>
                 <input 
                   type="date" 
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 outline-none transition-all text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/100/10 outline-none transition-all text-sm"
                 />
               </div>
 
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-slate-700">Preferred Time</label>
-                <select className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 outline-none transition-all text-sm bg-white">
+                <select className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/100/10 outline-none transition-all text-sm bg-white">
                   <option>Morning (10:00 AM - 1:00 PM)</option>
                   <option>Afternoon (2:00 PM - 5:00 PM)</option>
                   <option>Evening (6:00 PM - 10:00 PM)</option>
@@ -64,8 +64,8 @@ export default function EventBookingPage() {
               <label className="text-sm font-semibold text-slate-700">Package Preference</label>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {['Basic Party', 'Signature Event', 'VIP Celebration'].map((pkg) => (
-                  <label key={pkg} className="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-blue-500 cursor-pointer transition-all has-[:checked]:bg-blue-50 has-[:checked]:border-blue-500">
-                    <input type="radio" name="package" className="w-4 h-4 text-blue-600 focus:ring-blue-500" />
+                  <label key={pkg} className="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-primary cursor-pointer transition-all has-[:checked]:bg-primary/10 has-[:checked]:border-primary">
+                    <input type="radio" name="package" className="w-4 h-4 text-primary focus:ring-primary/100" />
                     <span className="text-sm font-medium text-slate-700">{pkg}</span>
                   </label>
                 ))}
@@ -77,7 +77,7 @@ export default function EventBookingPage() {
               <textarea 
                 rows={4}
                 placeholder="Any special requests, dietary requirements, or theme details..."
-                className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 outline-none transition-all text-sm"
+                className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/100/10 outline-none transition-all text-sm"
               ></textarea>
             </div>
 
@@ -87,7 +87,7 @@ export default function EventBookingPage() {
               </button>
               <button 
                 type="submit" 
-                className="px-8 py-2.5 text-sm font-bold text-white bg-blue-600 rounded-lg hover:bg-blue-700 shadow-sm transition-all"
+                className="btn-primary rounded-lg px-8 py-2.5 text-sm font-bold shadow-sm"
               >
                 Submit Booking
               </button>
@@ -102,7 +102,7 @@ export default function EventBookingPage() {
             {MOCK_BOOKINGS.filter(b => b.type === 'event').slice(0, 2).map((event) => (
               <div key={event.reference} className="p-4 flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-indigo-50 rounded-lg flex items-center justify-center text-indigo-600">
+                  <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
                     <HiOutlineCalendar size={20} />
                   </div>
                   <div>

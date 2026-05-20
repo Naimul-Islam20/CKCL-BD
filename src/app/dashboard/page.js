@@ -10,14 +10,15 @@ import {
 import { useDemoCustomer } from "@/context/DemoCustomerContext";
 import { MOCK_BOOKINGS, formatBDT, SERVICE_CONFIG, STATUS_STYLES, REWARD_CARD_TIERS } from "@/components/booking/bookingData";
 import Link from "next/link";
+import KingpinCardLogo from "@/components/ui/kingpin-card-logo";
 
 export default function DashboardOverview() {
   const { member } = useDemoCustomer();
 
   const stats = [
-    { name: "Total Bookings", value: MOCK_BOOKINGS.length, icon: HiOutlineClock, color: "text-blue-600", bg: "bg-blue-50" },
-    { name: "Reward Points", value: member?.points || 0, icon: HiOutlineTrophy, color: "text-amber-600", bg: "bg-amber-50" },
-    { name: "Membership Status", value: member?.tier || "Starter", icon: HiOutlineCreditCard, color: "text-purple-600", bg: "bg-purple-50" },
+    { name: "Total Bookings", value: MOCK_BOOKINGS.length, icon: HiOutlineClock, color: "text-primary", bg: "bg-primary/10" },
+    { name: "Reward Points", value: member?.points || 0, icon: HiOutlineTrophy, color: "text-primary", bg: "bg-primary/10" },
+    { name: "Membership Status", value: member?.tier || "Starter", icon: HiOutlineCreditCard, color: "text-primary", bg: "bg-primary/10" },
   ];
 
   return (
@@ -50,7 +51,7 @@ export default function DashboardOverview() {
           <div className="xl:col-span-2 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-slate-900">Recent Bookings</h2>
-              <Link href="/dashboard/dining" className="text-blue-600 text-sm font-semibold hover:text-blue-700">
+              <Link href="/dashboard/dining" className="text-primary text-sm font-semibold hover:text-primary">
                 View All
               </Link>
             </div>
@@ -125,12 +126,12 @@ export default function DashboardOverview() {
                   
                   <div className="relative z-10">
                     <div className="flex justify-between items-start mb-6 sm:mb-8">
-                      <div className="w-8 h-8 opacity-40 border-2 border-current rounded-md flex items-center justify-center font-bold text-xs">K</div>
-                      <p className="text-[10px] font-black uppercase tracking-widest opacity-80">{currentTier.highlight}</p>
+                      <KingpinCardLogo cardId={currentTier.id} className="h-6 w-auto opacity-90 sm:h-7" />
+                      <p className="text-[10px] font-bold uppercase tracking-widest opacity-80">{currentTier.highlight}</p>
                     </div>
                     
                     <div>
-                      <h3 className="text-base sm:text-lg font-black uppercase tracking-tight">{currentTier.title}</h3>
+                      <h3 className="text-base sm:text-lg font-bold uppercase tracking-tight">{currentTier.title}</h3>
                       <p className="text-xs sm:text-sm font-bold opacity-80 break-words">{member?.fullName || "Valued Member"}</p>
                     </div>
                   </div>
@@ -138,20 +139,20 @@ export default function DashboardOverview() {
                   <div className="relative z-10 mt-5 sm:mt-6 flex justify-between items-end gap-2">
                     <div>
                       <p className="text-[8px] font-bold uppercase tracking-widest opacity-60">Member ID</p>
-                      <p className="text-[11px] sm:text-xs font-mono break-all">{member?.id || "KP-102938"}</p>
+                      <p className="break-all font-sans text-[11px] sm:text-xs">{member?.id || "KP-102938"}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-[10px] font-black uppercase tracking-tighter">Kingpin</p>
+                      <KingpinCardLogo cardId={currentTier.id} className="ml-auto h-4 w-auto sm:h-5" />
                     </div>
                   </div>
                 </div>
               );
             })()}
             
-            <div className="bg-blue-50 border border-blue-100 rounded-xl p-4">
-              <h3 className="text-sm font-bold text-blue-900 mb-1">Upgrade your plan</h3>
-              <p className="text-xs text-blue-700 mb-3">Get exclusive access to VIP lounges and priority bookings.</p>
-              <Link href="/dashboard/membership" className="inline-flex w-full sm:w-auto justify-center bg-blue-600 text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+            <div className="bg-primary/10 border border-primary/20 rounded-xl p-4">
+              <h3 className="text-sm font-bold text-secondary mb-1">Upgrade your plan</h3>
+              <p className="text-xs text-primary mb-3">Get exclusive access to VIP lounges and priority bookings.</p>
+              <Link href="/dashboard/membership" className="btn-primary inline-flex w-full justify-center rounded-lg px-4 py-2 text-xs font-bold sm:w-auto">
                 Upgrade Now
               </Link>
             </div>

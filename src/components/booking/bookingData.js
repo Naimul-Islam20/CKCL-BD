@@ -231,7 +231,7 @@ export const TIME_SLOTS = ["10:00", "12:00", "14:00", "16:00", "18:00", "20:00"]
 export const STATUS_STYLES = {
   Pending: "bg-amber-100 text-amber-700",
   Confirmed: "bg-green-100 text-green-700",
-  Completed: "bg-blue-100 text-blue-700",
+  Completed: "bg-primary/10 text-primary",
   Cancelled: "bg-rose-100 text-rose-700",
 };
 

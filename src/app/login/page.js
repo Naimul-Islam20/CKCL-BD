@@ -17,7 +17,9 @@ function LoginPageContent() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const fullName = formData.email ? formData.email.split("@")[0].replace(/[._-]/g, " ") : "Kingpin Member";
+    const fullName = formData.email
+      ? formData.email.split("@")[0].replace(/[._-]/g, " ")
+      : "Kingpin Member";
     completeProfileAfterAuth({
       fullName: fullName
         .split(" ")
@@ -35,14 +37,18 @@ function LoginPageContent() {
     }
     if (fromMembership) {
       const linked = applyPendingAfterAuth();
-      router.push(linked ? "/dashboard/membership?card=activated" : "/dashboard/membership");
+      router.push(
+        linked
+          ? "/dashboard/membership?card=activated"
+          : "/dashboard/membership",
+      );
       return;
     }
     router.push("/dashboard?fromRegistration=1");
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8 font-[family-name:var(--font-montserrat)]">
+    <main className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-md w-full space-y-8 bg-white p-8 md:p-12 shadow border border-gray-100">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -50,18 +56,29 @@ function LoginPageContent() {
           transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <h2 className="text-primary text-xs font-black uppercase tracking-[0.4em] mb-4">Welcome Back</h2>
-          <h1 className="text-4xl font-black uppercase tracking-tighter text-gray-900 mb-2">Member Login</h1>
+          <h2 className="text-primary text-xs font-bold uppercase tracking-[0.4em] mb-4">
+            Welcome Back
+          </h2>
+          <h1 className="text-4xl font-bold uppercase tracking-tighter text-gray-900 mb-2">
+            Member Login
+          </h1>
           <div className="h-1 w-12 bg-primary mx-auto mb-6" />
           {fromMembership && (
-            <p className="text-xs font-semibold text-amber-700">Login to continue your membership request.</p>
+            <p className="text-xs font-semibold text-amber-700">
+              Login to continue your membership request.
+            </p>
           )}
         </motion.div>
 
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
           <div className="space-y-4">
             <div className="relative">
-              <label htmlFor="email" className="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-1 block">Email Address</label>
+              <label
+                htmlFor="email"
+                className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1 block"
+              >
+                Email Address
+              </label>
               <div className="relative">
                 <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
@@ -73,13 +90,20 @@ function LoginPageContent() {
                   className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-sm font-semibold"
                   placeholder="Enter your email"
                   value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
                 />
               </div>
             </div>
 
             <div className="relative">
-              <label htmlFor="password" className="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-1 block">Password</label>
+              <label
+                htmlFor="password"
+                className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1 block"
+              >
+                Password
+              </label>
               <div className="relative">
                 <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
@@ -91,7 +115,9 @@ function LoginPageContent() {
                   className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-sm font-semibold"
                   placeholder="Enter your password"
                   value={formData.password}
-                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, password: e.target.value })
+                  }
                 />
               </div>
             </div>
@@ -105,13 +131,20 @@ function LoginPageContent() {
                 type="checkbox"
                 className="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded"
               />
-              <label htmlFor="remember-me" className="ml-2 block text-[10px] font-bold uppercase tracking-widest text-gray-600">
+              <label
+                htmlFor="remember-me"
+                className="ml-2 block text-[10px] font-bold uppercase tracking-widest text-gray-600"
+              >
                 Remember me
               </label>
             </div>
 
             <div className="text-sm">
-              <Link href="/forgot-password" title="Forgot your password?" className="text-[10px] font-black uppercase tracking-widest text-primary hover:text-primary-hover transition-colors">
+              <Link
+                href="/forgot-password"
+                title="Forgot your password?"
+                className="text-[10px] font-bold uppercase tracking-widest text-primary hover:text-primary-hover transition-colors"
+              >
                 Forgot password?
               </Link>
             </div>
@@ -123,7 +156,7 @@ function LoginPageContent() {
             </AnimatedButton>
             <Link
               href="/signup"
-              className="mt-3 inline-flex w-full items-center justify-center border-2 border-gray-300 bg-white py-3 text-[11px] font-black uppercase tracking-widest text-gray-800 transition hover:border-primary hover:text-primary"
+              className="mt-3 inline-flex w-full items-center justify-center border-2 border-gray-300 bg-white py-3 text-[11px] font-bold uppercase tracking-widest text-gray-800 transition-colors duration-200 hover:border-gray-400 hover:bg-gray-100"
             >
               Sign Up
             </Link>
@@ -133,7 +166,10 @@ function LoginPageContent() {
         <div className="text-center mt-8">
           <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
             Don't have an account?{" "}
-            <Link href="/signup" className="text-primary font-black hover:underline">
+            <Link
+              href="/signup"
+              className="text-primary font-bold hover:underline"
+            >
               Join Now
             </Link>
           </p>
@@ -147,7 +183,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-gray-50 font-[family-name:var(--font-montserrat)] text-sm text-gray-500">
+        <main className="flex min-h-screen items-center justify-center bg-gray-50 font-sans text-sm text-gray-500">
           Loading…
         </main>
       }

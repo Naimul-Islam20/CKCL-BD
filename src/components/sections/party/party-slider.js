@@ -42,14 +42,14 @@ const partyData = [
 
 const PartySlider = () => {
   return (
-    <section className="py-6 md:py-16 bg-white overflow-hidden font-[family-name:var(--font-montserrat)]">
+    <section className="py-6 md:py-16 bg-white overflow-hidden font-sans">
       <div className="maaleen-container relative px-10 sm:px-4">
         {/* Section Heading */}
         <div className="text-center mb-6 md:mb-16">
           <h2 className="text-primary text-xs sm:text-sm font-bold uppercase tracking-[0.4em] mb-4">
             Celebrations Start Here
           </h2>
-          <h3 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase text-black leading-tight">
+          <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase text-black leading-tight">
             Your Spring Party <br className="hidden sm:block" /> Starts Here
           </h3>
           <div className="mt-6 h-[3px] w-20 bg-primary mx-auto" />
@@ -59,10 +59,10 @@ const PartySlider = () => {
         <div className="relative">
           {/* Navigation Buttons - Positioned on sides of the slider area */}
           <div className="absolute top-1/2 left-0 right-0 -translate-y-1/2 flex justify-between px-2 sm:px-6 lg:px-2 z-20 pointer-events-none">
-            <button className="party-prev pointer-events-auto group flex items-center justify-center w-8 h-8 sm:w-12 sm:h-12 bg-white/90 border border-gray-100 hover:border-primary text-black hover:text-white hover:bg-primary transition-all duration-300 shadow-md">
+            <button className="party-prev pointer-events-auto group flex h-8 w-8 items-center justify-center border border-gray-100 bg-white/90 text-black shadow-md transition-colors duration-200 hover:border-gray-300 hover:bg-gray-200 sm:h-12 sm:w-12">
               <FiChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 group-hover:-translate-x-0.5 transition-transform" />
             </button>
-            <button className="party-next pointer-events-auto group flex items-center justify-center w-8 h-8 sm:w-12 sm:h-12 bg-white/90 border border-gray-100 hover:border-primary text-black hover:text-white hover:bg-primary transition-all duration-300 shadow-md">
+            <button className="party-next pointer-events-auto group flex h-8 w-8 items-center justify-center border border-gray-100 bg-white/90 text-black shadow-md transition-colors duration-200 hover:border-gray-300 hover:bg-gray-200 sm:h-12 sm:w-12">
               <FiChevronRight className="w-5 h-5 sm:w-6 sm:h-6 group-hover:translate-x-0.5 transition-transform" />
             </button>
           </div>
@@ -96,7 +96,7 @@ const PartySlider = () => {
 
                   {/* Content */}
                   <div className="px-8 pb-10 flex flex-col flex-grow">
-                    <h4 className="text-2xl font-black uppercase text-black mb-4 group-hover:text-primary transition-colors line-clamp-1 overflow-hidden h-[32px]">
+                    <h4 className="text-2xl font-bold uppercase text-black mb-4 group-hover:text-primary transition-colors line-clamp-1 overflow-hidden h-[32px]">
                       {party.title}
                     </h4>
                     <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-8 flex-grow font-light line-clamp-3 overflow-hidden min-h-[72px]">

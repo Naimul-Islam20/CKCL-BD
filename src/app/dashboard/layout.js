@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function DashboardLayout({ children }) {
   return (
-    <div className="flex bg-[#F9FAFB] min-h-screen">
+    <div className="flex min-h-screen bg-[#F9FAFB] font-sans">
       <DashboardSidebar />
       <main className="flex-1 overflow-y-auto">
         <div className="min-h-full">

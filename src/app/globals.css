@@ -8,11 +8,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-primary: #0ea5e9;
-  --color-primary-hover: #0284c7;
-  --color-secondary: #1a1a1a;
-  --font-sans: var(--font-montserrat);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #f61703;
+  --color-primary-hover: color-mix(in srgb, #f61703 80%, black);
+  --color-secondary: #000000;
+  --color-secondary-hover: color-mix(in srgb, #000000 75%, white);
+  --font-sans: var(--font-poppins);
+  --font-mono: var(--font-poppins);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,10 +23,38 @@
   }
 }
 
+html,
+body {
+  font-family: var(--font-poppins), sans-serif;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-montserrat), sans-serif;
+}
+
+button,
+input,
+textarea,
+select,
+optgroup {
+  font-family: inherit;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white transition-colors duration-200;
+  }
+  .btn-primary:hover:not(:disabled) {
+    @apply bg-primary-hover;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white transition-colors duration-200;
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-secondary-hover);
+  }
 }
 
 .wave-container {
@@ -114,11 +143,13 @@ input[type="date"]::-moz-calendar-picker-indicator {
 @keyframes glow {
   0%,
   100% {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3),
+    box-shadow:
+      0 0 20px rgba(59, 130, 246, 0.3),
       0 0 40px rgba(147, 51, 234, 0.2);
   }
   50% {
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.5),
+    box-shadow:
+      0 0 30px rgba(59, 130, 246, 0.5),
       0 0 60px rgba(147, 51, 234, 0.3);
   }
 }
@@ -184,4 +215,3 @@ input[type="date"]::-moz-calendar-picker-indicator {
 .kingpin-ticker:hover .kingpin-ticker-track {
   animation-play-state: paused;
 }
-

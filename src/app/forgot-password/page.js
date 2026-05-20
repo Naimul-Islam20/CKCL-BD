@@ -39,7 +39,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8 font-[family-name:var(--font-montserrat)]">
+    <main className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-md w-full space-y-8 bg-white p-8 md:p-12 shadow border border-gray-100 overflow-hidden">
         <AnimatePresence mode="wait">
           {/* Step 1: Enter Email */}
@@ -52,8 +52,8 @@ export default function ForgotPasswordPage() {
               className="space-y-6"
             >
               <div className="text-center">
-                <h2 className="text-primary text-xs font-black uppercase tracking-[0.4em] mb-4">Security</h2>
-                <h1 className="text-4xl font-black uppercase tracking-tighter text-gray-900 mb-2">Forgot Password</h1>
+                <h2 className="text-primary text-xs font-bold uppercase tracking-[0.4em] mb-4">Security</h2>
+                <h1 className="text-4xl font-bold uppercase tracking-tighter text-gray-900 mb-2">Forgot Password</h1>
                 <div className="h-1 w-12 bg-primary mx-auto mb-6" />
                 <p className="text-[11px] font-bold uppercase tracking-widest text-gray-500 leading-relaxed">
                   Enter your email address to receive a verification code.
@@ -62,7 +62,7 @@ export default function ForgotPasswordPage() {
 
               <form onSubmit={handleSendCode} className="space-y-6">
                 <div className="relative">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-1 block">Email Address</label>
+                  <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1 block">Email Address</label>
                   <div className="relative">
                     <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
                     <input
@@ -80,7 +80,7 @@ export default function ForgotPasswordPage() {
                   <AnimatedButton type="submit" className="w-full !py-4 text-sm">
                     Send Code
                   </AnimatedButton>
-                  <Link href="/login" className="flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-primary transition-colors">
+                  <Link href="/login" className="flex items-center justify-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-primary transition-colors">
                     <FiArrowLeft /> Back to Login
                   </Link>
                 </div>
@@ -98,8 +98,8 @@ export default function ForgotPasswordPage() {
               className="space-y-6"
             >
               <div className="text-center">
-                <h2 className="text-primary text-xs font-black uppercase tracking-[0.4em] mb-4">Verification</h2>
-                <h1 className="text-4xl font-black uppercase tracking-tighter text-gray-900 mb-2">Enter Code</h1>
+                <h2 className="text-primary text-xs font-bold uppercase tracking-[0.4em] mb-4">Verification</h2>
+                <h1 className="text-4xl font-bold uppercase tracking-tighter text-gray-900 mb-2">Enter Code</h1>
                 <div className="h-1 w-12 bg-primary mx-auto mb-6" />
                 <p className="text-[11px] font-bold uppercase tracking-widest text-gray-500 leading-relaxed">
                   We've sent a 4-digit code to <br/><span className="text-gray-900">{email}</span>
@@ -114,7 +114,7 @@ export default function ForgotPasswordPage() {
                       id={`code-${idx}`}
                       type="text"
                       maxLength={1}
-                      className="w-12 h-14 text-center text-xl font-black bg-gray-50 border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                      className="w-12 h-14 text-center text-xl font-bold bg-gray-50 border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
                       value={digit}
                       onChange={(e) => handleCodeChange(idx, e.target.value)}
                     />
@@ -128,7 +128,7 @@ export default function ForgotPasswordPage() {
                   <button 
                     type="button"
                     onClick={() => setStep(1)}
-                    className="w-full text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-primary transition-colors"
+                    className="w-full text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-primary transition-colors"
                   >
                     Resend Code
                   </button>
@@ -147,15 +147,15 @@ export default function ForgotPasswordPage() {
               className="space-y-6"
             >
               <div className="text-center">
-                <h2 className="text-primary text-xs font-black uppercase tracking-[0.4em] mb-4">New Credentials</h2>
-                <h1 className="text-4xl font-black uppercase tracking-tighter text-gray-900 mb-2">New Password</h1>
+                <h2 className="text-primary text-xs font-bold uppercase tracking-[0.4em] mb-4">New Credentials</h2>
+                <h1 className="text-4xl font-bold uppercase tracking-tighter text-gray-900 mb-2">New Password</h1>
                 <div className="h-1 w-12 bg-primary mx-auto mb-6" />
               </div>
 
               <form onSubmit={handleResetPassword} className="space-y-6">
                 <div className="space-y-4">
                   <div className="relative">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-1 block">New Password</label>
+                    <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1 block">New Password</label>
                     <div className="relative">
                       <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
                       <input
@@ -167,7 +167,7 @@ export default function ForgotPasswordPage() {
                     </div>
                   </div>
                   <div className="relative">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-1 block">Confirm Password</label>
+                    <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1 block">Confirm Password</label>
                     <div className="relative">
                       <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
                       <input
@@ -198,7 +198,7 @@ export default function ForgotPasswordPage() {
               <div className="w-16 h-16 bg-green-50 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
                 <FiCheckCircle size={32} />
               </div>
-              <h2 className="text-2xl font-black uppercase tracking-tighter text-gray-900 mb-2">Password Reset!</h2>
+              <h2 className="text-2xl font-bold uppercase tracking-tighter text-gray-900 mb-2">Password Reset!</h2>
               <p className="text-[11px] font-bold uppercase tracking-widest text-gray-500 leading-relaxed mb-8">
                 Your password has been successfully updated. You can now login with your new credentials.
               </p>

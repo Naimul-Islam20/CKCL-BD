@@ -32,7 +32,7 @@ export default function FaqPage() {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
         {/* Left column */}
         <section className="md:col-span-4">
-          <h1 className="text-3xl uppercase md:text-4xl font-extrabold text-slate-900">
+          <h1 className="text-3xl uppercase md:text-4xl font-bold text-slate-900">
             FREQUENTLY ASKED QUESTIONS ABOUT BOWLING AT KINGPIN
           </h1>
         </section>

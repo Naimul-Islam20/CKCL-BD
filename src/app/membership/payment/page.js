@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { HiOutlineArrowLeft, HiOutlineShieldCheck } from "react-icons/hi2";
 import { FiAward, FiCheck } from "react-icons/fi";
 import { REWARD_CARD_TIERS, formatBDT } from "@/components/booking/bookingData";
+import KingpinCardLogo from "@/components/ui/kingpin-card-logo";
 
 const cardStyles = {
   silver: "from-zinc-500 via-zinc-300 to-zinc-500 text-zinc-900 shadow-zinc-200",
@@ -27,11 +28,11 @@ function PaymentContent() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6 font-[family-name:var(--font-montserrat)]">
+    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6 font-sans">
       {/* Back Button */}
       <button 
         onClick={() => router.back()}
-        className="absolute top-8 left-8 flex items-center gap-2 text-slate-400 hover:text-slate-900 transition-colors text-xs font-black uppercase tracking-widest group"
+        className="absolute top-8 left-8 flex items-center gap-2 text-slate-400 hover:text-slate-900 transition-colors text-xs font-bold uppercase tracking-widest group"
       >
         <HiOutlineArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
         Back
@@ -39,7 +40,7 @@ function PaymentContent() {
 
       <div className="max-w-md w-full space-y-8">
         <div className="text-center space-y-2">
-          <h1 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Complete Membership</h1>
+          <h1 className="text-2xl font-bold text-slate-900 uppercase tracking-tight">Complete Membership</h1>
           <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Selected Tier</p>
         </div>
 
@@ -52,16 +53,14 @@ function PaymentContent() {
           <div className="flex justify-between items-start relative z-10">
             <div className="flex items-center gap-2 opacity-90">
               <FiAward className="w-5 h-5" />
-              <span className="text-[10px] font-black uppercase tracking-widest">{plan.highlight}</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest">{plan.highlight}</span>
             </div>
-            <div className="text-xl font-black uppercase tracking-tighter">
-              Kingpin
-            </div>
+            <KingpinCardLogo cardId={plan.id} className="h-5 w-auto" />
           </div>
 
           <div className="relative z-10">
-            <h4 className="text-2xl font-black uppercase">{plan.title}</h4>
-            <p className="mt-1 text-xs font-black uppercase tracking-wider opacity-90">
+            <h4 className="text-2xl font-bold uppercase">{plan.title}</h4>
+            <p className="mt-1 text-xs font-bold uppercase tracking-wider opacity-90">
               {formatBDT(plan.annualFeeBDT)} / year
             </p>
             <div className="mt-4 text-[10px] font-bold tracking-[4px] uppercase opacity-50">
@@ -72,17 +71,17 @@ function PaymentContent() {
 
         {/* Minimal Payment Buttons */}
         <div className="space-y-6">
-          <p className="text-center text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Pay with</p>
+          <p className="text-center text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Pay with</p>
           <div className="flex justify-center gap-4">
             <button
               onClick={() => handlePaymentInit("bkash")}
-              className="py-3 px-8 bg-[#e2136e] text-white rounded-xl font-bold text-sm hover:scale-105 transition-all shadow-lg shadow-pink-100"
+              className="rounded-xl bg-[#e2136e] px-8 py-3 text-sm font-bold text-white shadow-lg shadow-pink-100 transition-all duration-200 hover:brightness-90"
             >
               bKash
             </button>
             <button
               onClick={() => handlePaymentInit("nagad")}
-              className="py-3 px-8 bg-[#f7941d] text-white rounded-xl font-bold text-sm hover:scale-105 transition-all shadow-lg shadow-orange-100"
+              className="rounded-xl bg-[#f7941d] px-8 py-3 text-sm font-bold text-white shadow-lg shadow-orange-100 transition-all duration-200 hover:brightness-90"
             >
               Nagad
             </button>
@@ -90,7 +89,7 @@ function PaymentContent() {
           
           <div className="pt-4 flex items-center justify-center gap-2 text-slate-300">
              <HiOutlineShieldCheck className="w-4 h-4" />
-             <span className="text-[10px] font-black uppercase tracking-widest">Secured Transaction</span>
+             <span className="text-[10px] font-bold uppercase tracking-widest">Secured Transaction</span>
           </div>
         </div>
       </div>
@@ -101,7 +100,7 @@ function PaymentContent() {
 export default function MembershipPaymentPage() {
   return (
     <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-slate-50">
-      <div className="w-8 h-8 border-4 border-slate-200 border-t-blue-600 rounded-full animate-spin"></div>
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-primary"></div>
     </div>}>
       <PaymentContent />
     </Suspense>

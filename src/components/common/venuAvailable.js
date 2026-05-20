@@ -91,7 +91,7 @@ export default function VenueAvailable() {
                             className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group"
                         >
                             {/* Image */}
-                            <div className="h-40 bg-gradient-to-br from-indigo-400 to-blue-500 flex items-center justify-center text-6xl group-hover:scale-105 transition-transform">
+                            <div className="h-40 bg-gradient-to-br from-indigo-400 to-blue-500 flex items-center justify-center text-5xl group-hover:scale-105 transition-transform">
                                 {venue.image}
                             </div>
 
@@ -126,7 +126,7 @@ export default function VenueAvailable() {
                                     <span className="text-2xl font-bold text-indigo-600">
                                         {venue.price}
                                     </span>
-                                    <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-semibold">
+                                    <button className="btn-primary rounded-lg px-4 py-2 font-semibold">
                                         Book Now
                                     </button>
                                 </div>
@@ -142,7 +142,7 @@ export default function VenueAvailable() {
                 <p className="text-lg mb-6 opacity-90">
                     Contact our team for custom venue options
                 </p>
-                <button className="px-8 py-3 bg-white text-indigo-600 rounded-lg font-bold hover:bg-gray-100 transition-colors">
+                <button className="rounded-lg bg-white px-8 py-3 font-bold text-indigo-600 transition-colors duration-200 hover:bg-gray-100">
                     Get in Touch
                 </button>
             </div>

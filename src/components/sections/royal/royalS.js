@@ -49,7 +49,7 @@ const renderGrid = () => (
 
         {/* Title & Subtitle */}
        <div className="absolute inset-0 flex flex-col ps-4 items-start justify-end mb-6 pointer-events-none z-20 transition-all duration-500 group-hover:-translate-y-40">
-          <h3 className="text-xl md:text-2xl uppercase lg:text-3xl font-extrabold text-white">
+          <h3 className="text-xl md:text-2xl uppercase lg:text-3xl font-bold text-white">
             {img.title}
           </h3>
           <h2 className="text-lg md:text-base uppercase lg:text-2xl font-semibold text-white mt-2">

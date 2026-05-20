@@ -4,15 +4,15 @@ import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import AnimatedButton from "@/components/ui/annimation_button";
-import { FiArrowRight, FiShield, FiActivity, FiHeart, FiStar } from "react-icons/fi";
+import { FiShield, FiActivity, FiHeart, FiStar } from "react-icons/fi";
 import Link from "next/link";
 
 export default function SummerPass() {
   return (
     <section className="bg-white py-6 md:py-16 border-t border-gray-100 overflow-hidden">
       <div className="maaleen-container">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 items-stretch bg-primary overflow-hidden">
-          <div className="relative h-[250px] lg:h-auto min-h-[250px] bg-gray-200 overflow-hidden rounded-none group order-1 lg:order-2">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 items-stretch overflow-hidden rounded-lg bg-primary">
+          <div className="relative order-1 h-[250px] min-h-[250px] overflow-hidden bg-gray-200 lg:order-2 lg:h-auto">
             <Image
               src="/Play.jpg"
               alt="Children's Outdoor Play Zone"
@@ -30,12 +30,10 @@ export default function SummerPass() {
               viewport={{ once: true }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
             >
-              <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-[#1a1a1a] uppercase leading-[0.95] tracking-tighter mb-4">
+              <h2 className="mb-4 text-xl font-bold uppercase leading-tight tracking-tighter text-white sm:text-2xl md:text-4xl">
                 Children’s Outdoor <br /> Play Zone
               </h2>
-              
-              <div className="h-1 w-16 bg-white mb-6"></div>
-              
+
 
               <p className="text-white text-base md:text-lg font-bold leading-relaxed max-w-xl mb-8 opacity-90">
                 Giving your children the freedom to explore, learn, and grow in a naturally inspired environment designed for pure fun and maximum safety.
@@ -48,7 +46,7 @@ export default function SummerPass() {
                     <FiShield className="w-4 h-4 md:w-5 md:h-5" />
                   </div>
                   <div>
-                    <h4 className="text-[#1a1a1a] font-black uppercase tracking-tight text-[10px] md:text-lg mb-1 leading-none">Safe Environment</h4>
+                    <h4 className="text-[#1a1a1a] font-bold uppercase tracking-tight text-[10px] md:text-lg mb-1 leading-none">Safe Environment</h4>
                     <p className="text-white text-[8px] md:text-xs font-medium opacity-90 leading-tight">100% certified safety standard equipment.</p>
                   </div>
                 </div>
@@ -57,7 +55,7 @@ export default function SummerPass() {
                     <FiActivity className="w-4 h-4 md:w-5 md:h-5" />
                   </div>
                   <div>
-                    <h4 className="text-[#1a1a1a] font-black uppercase tracking-tight text-[10px] md:text-lg mb-1 leading-none">Interactive Play</h4>
+                    <h4 className="text-[#1a1a1a] font-bold uppercase tracking-tight text-[10px] md:text-lg mb-1 leading-none">Interactive Play</h4>
                     <p className="text-white text-[8px] md:text-xs font-medium opacity-90 leading-tight">Designed to thrill every little explorer.</p>
                   </div>
                 </div>
@@ -66,7 +64,7 @@ export default function SummerPass() {
                     <FiHeart className="w-4 h-4 md:w-5 md:h-5" />
                   </div>
                   <div>
-                    <h4 className="text-[#1a1a1a] font-black uppercase tracking-tight text-[10px] md:text-lg mb-1 leading-none">Parent's Lounge</h4>
+                    <h4 className="text-[#1a1a1a] font-bold uppercase tracking-tight text-[10px] md:text-lg mb-1 leading-none">Parent's Lounge</h4>
                     <p className="text-white text-[8px] md:text-xs font-medium opacity-90 leading-tight">Relax while watching your kids play safely.</p>
                   </div>
                 </div>
@@ -75,18 +73,18 @@ export default function SummerPass() {
                     <FiStar className="w-4 h-4 md:w-5 md:h-5" />
                   </div>
                   <div>
-                    <h4 className="text-[#1a1a1a] font-black uppercase tracking-tight text-[10px] md:text-lg mb-1 leading-none">Exclusive Zones</h4>
+                    <h4 className="text-[#1a1a1a] font-bold uppercase tracking-tight text-[10px] md:text-lg mb-1 leading-none">Exclusive Zones</h4>
                     <p className="text-white text-[8px] md:text-xs font-medium opacity-90 leading-tight">Separated play areas for all age groups.</p>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-col space-y-6">
-                <AnimatedButton variant="secondary" className="!h-[54px] md:!h-[60px] !w-full sm:!w-[300px] !rounded-none !px-8 !hover:border-white">
-                  <div className="flex items-center justify-between w-full font-black tracking-widest text-xs uppercase">
-                    <span>Explore The Play Zone</span>
-                    <FiArrowRight size={20} />
-                  </div>
+              <div className="flex flex-col items-start space-y-6">
+                <AnimatedButton
+                  variant="secondary"
+                  className="btn-secondary !w-fit !self-start !rounded-lg !px-4 !py-2 !text-white hover:!text-white"
+                >
+                  Explore The Play Zone
                 </AnimatedButton>
               </div>
             </motion.div>

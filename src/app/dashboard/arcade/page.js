@@ -26,7 +26,7 @@ export default function ArcadeBookingPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-slate-700">Gaming Category</label>
-                <select className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 outline-none transition-all text-sm bg-white">
+                <select className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/100/10 outline-none transition-all text-sm bg-white">
                   <option>VR Gaming Zone</option>
                   <option>Retro Arcade</option>
                   <option>PC Gaming Lounge</option>
@@ -40,7 +40,7 @@ export default function ArcadeBookingPage() {
                   type="number" 
                   min="1"
                   placeholder="e.g. 2"
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 outline-none transition-all text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/100/10 outline-none transition-all text-sm"
                 />
               </div>
 
@@ -48,13 +48,13 @@ export default function ArcadeBookingPage() {
                 <label className="text-sm font-semibold text-slate-700">Date</label>
                 <input 
                   type="date" 
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 outline-none transition-all text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/100/10 outline-none transition-all text-sm"
                 />
               </div>
 
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-slate-700">Session Duration</label>
-                <select className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 outline-none transition-all text-sm bg-white">
+                <select className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/100/10 outline-none transition-all text-sm bg-white">
                   <option>30 Minutes</option>
                   <option>1 Hour</option>
                   <option>2 Hours</option>
@@ -67,7 +67,7 @@ export default function ArcadeBookingPage() {
               <label className="text-sm font-semibold text-slate-700">Preferred Start Time</label>
               <input 
                 type="time" 
-                className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 outline-none transition-all text-sm"
+                className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/100/10 outline-none transition-all text-sm"
               />
             </div>
 
@@ -77,7 +77,7 @@ export default function ArcadeBookingPage() {
               </button>
               <button 
                 type="submit" 
-                className="px-8 py-2.5 text-sm font-bold text-white bg-blue-600 rounded-lg hover:bg-blue-700 shadow-sm transition-all"
+                className="btn-primary rounded-lg px-8 py-2.5 text-sm font-bold shadow-sm"
               >
                 Book Slot
               </button>
@@ -92,7 +92,7 @@ export default function ArcadeBookingPage() {
             {MOCK_BOOKINGS.filter(b => b.type === 'arcade').slice(0, 2).map((session) => (
               <div key={session.reference} className="p-4 flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-indigo-50 rounded-lg flex items-center justify-center text-indigo-600">
+                  <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
                     <HiOutlineTicket size={20} />
                   </div>
                   <div>

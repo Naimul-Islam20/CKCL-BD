@@ -18,7 +18,7 @@ export default function ChatWidget() {
         <FaWhatsapp className="w-6 h-6 md:w-8 md:h-8" />
 
         {/* Floating Tooltip */}
-        <span className="absolute right-full mr-3 bg-white text-black text-[9px] md:text-[10px] font-black uppercase tracking-widest py-1.5 px-3 rounded-none shadow-2xl opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-4 group-hover:translate-x-0 whitespace-nowrap pointer-events-none border-2 border-gray-100 italic">
+        <span className="absolute right-full mr-3 bg-white text-black text-[9px] md:text-[10px] font-bold uppercase tracking-widest py-1.5 px-3 rounded-none shadow-2xl opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-4 group-hover:translate-x-0 whitespace-nowrap pointer-events-none border-2 border-gray-100 italic">
           Chat with us
         </span>
       </a>

@@ -69,8 +69,8 @@ export default function DiningTeaser() {
 
               {!isSubmitted ? (
                  <div className="p-12">
-                     <span className="text-[#C27D2A] text-[10px] font-black uppercase tracking-[5px] mb-4 block">Reservation Request</span>
-                     <h2 className="text-4xl font-black italic uppercase tracking-tighter mb-8 leading-none">
+                     <span className="text-[#C27D2A] text-[10px] font-bold uppercase tracking-[5px] mb-4 block">Reservation Request</span>
+                     <h2 className="text-4xl font-bold italic uppercase tracking-tighter mb-8 leading-none">
                        {selectedPackage.title}
                      </h2>
                      <p className="text-gray-400 text-xs font-bold uppercase tracking-widest mb-10 leading-relaxed">
@@ -83,38 +83,38 @@ export default function DiningTeaser() {
                               required
                               type="text" 
                               placeholder="FULL NAME"
-                              className="w-full h-14 bg-gray-50 border-0 px-6 font-black uppercase text-[10px] tracking-widest placeholder:text-gray-300 focus:ring-2 focus:ring-[#C27D2A] transition-all"
+                              className="w-full h-14 bg-gray-50 border-0 px-6 font-bold uppercase text-[10px] tracking-widest placeholder:text-gray-300 focus:ring-2 focus:ring-[#C27D2A] transition-all"
                            />
                            <input 
                               required
                               type="tel" 
                               placeholder="PHONE NUMBER"
-                              className="w-full h-14 bg-gray-50 border-0 px-6 font-black uppercase text-[10px] tracking-widest placeholder:text-gray-300 focus:ring-2 focus:ring-[#C27D2A] transition-all"
+                              className="w-full h-14 bg-gray-50 border-0 px-6 font-bold uppercase text-[10px] tracking-widest placeholder:text-gray-300 focus:ring-2 focus:ring-[#C27D2A] transition-all"
                            />
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                            <input 
                               required
                               type="date" 
-                              className="w-full h-14 bg-gray-50 border-0 px-6 font-black uppercase text-[10px] tracking-widest placeholder:text-gray-300 focus:ring-2 focus:ring-[#C27D2A] transition-all"
+                              className="w-full h-14 bg-gray-50 border-0 px-6 font-bold uppercase text-[10px] tracking-widest placeholder:text-gray-300 focus:ring-2 focus:ring-[#C27D2A] transition-all"
                            />
                            <input 
                               required
                               type="number" 
                               placeholder="NUMBER OF GUESTS"
-                              className="w-full h-14 bg-gray-50 border-0 px-6 font-black uppercase text-[10px] tracking-widest placeholder:text-gray-300 focus:ring-2 focus:ring-[#C27D2A] transition-all"
+                              className="w-full h-14 bg-gray-50 border-0 px-6 font-bold uppercase text-[10px] tracking-widest placeholder:text-gray-300 focus:ring-2 focus:ring-[#C27D2A] transition-all"
                            />
                         </div>
                         <div className="space-y-4">
-                           <span className="text-[10px] font-black uppercase tracking-widest text-[#C27D2A]">What are you craving?</span>
+                           <span className="text-[10px] font-bold uppercase tracking-widest text-[#C27D2A]">What are you craving?</span>
                            <textarea 
                               placeholder="LIST YOUR PREFERRED DISHES OR RESTAURANTS (E.G. TRUFFLE PASTA, RIBEYE STEAK, SUSHI PLATTER)"
-                              className="w-full h-32 bg-gray-50 border-0 p-6 font-black uppercase text-[10px] tracking-widest placeholder:text-gray-300 focus:ring-2 focus:ring-[#C27D2A] transition-all resize-none"
+                              className="w-full h-32 bg-gray-50 border-0 p-6 font-bold uppercase text-[10px] tracking-widest placeholder:text-gray-300 focus:ring-2 focus:ring-[#C27D2A] transition-all resize-none"
                            ></textarea>
                         </div>
 
                         <AnimatedButton type="submit" className="!w-full !h-[64px] !rounded-none">
-                           <div className="flex items-center justify-between w-full font-black tracking-[4px] text-xs">
+                           <div className="flex items-center justify-between w-full font-bold tracking-[4px] text-xs">
                               <span>Submit Request</span>
                               <FiArrowRight size={20} />
                            </div>
@@ -126,7 +126,7 @@ export default function DiningTeaser() {
                     <div className="h-24 w-24 bg-[#C27D2A] flex items-center justify-center text-white mb-10">
                        <FiCheck size={48} />
                     </div>
-                    <h2 className="text-4xl font-black italic uppercase tracking-tighter mb-6 leading-none">
+                    <h2 className="text-4xl font-bold italic uppercase tracking-tighter mb-6 leading-none">
                        Request Received
                     </h2>
                     <p className="text-gray-500 font-bold text-sm uppercase tracking-widest leading-loose max-w-sm">
@@ -134,7 +134,7 @@ export default function DiningTeaser() {
                     </p>
                     <button 
                       onClick={() => setSelectedPackage(null)}
-                      className="mt-12 text-[#C27D2A] font-black text-[10px] uppercase tracking-[5px] hover:tracking-[7px] transition-all border-b-2 border-[#C27D2A] pb-2"
+                      className="mt-12 text-[#C27D2A] font-bold text-[10px] uppercase tracking-[5px] hover:tracking-[7px] transition-all border-b-2 border-[#C27D2A] pb-2"
                     >
                        Done
                     </button>
@@ -146,10 +146,10 @@ export default function DiningTeaser() {
       </AnimatePresence>
 
       <div className="flex flex-col items-center text-center mb-24">
-        <h2 className="text-5xl md:text-8xl font-black italic uppercase tracking-tighter mb-8 leading-none">
+        <h2 className="text-5xl font-bold italic uppercase tracking-tighter mb-8 leading-none">
            Unlimited Flavors. <br /> <span className="text-[#C27D2A]">One Dedicated Lane.</span>
         </h2>
-        <p className="text-gray-500 font-black uppercase tracking-[5px] text-xs max-w-2xl leading-loose">
+        <p className="text-gray-500 font-bold uppercase tracking-[5px] text-xs max-w-2xl leading-loose">
            Select your curation level. We fetch food from the city's finest restaurants and serve it directly to your lane while you bowl.
         </p>
       </div>
@@ -165,7 +165,7 @@ export default function DiningTeaser() {
             className={`flex flex-col relative h-full ${pkg.featured ? 'bg-[#1a1a1a] text-white lg:translate-y-[-20px] shadow-2xl' : 'bg-white border border-gray-100'}`}
           >
             {pkg.featured && (
-              <div className="absolute top-0 left-0 bg-[#C27D2A] text-white px-6 py-2 z-20 text-[10px] font-black uppercase tracking-widest -mt-4 ml-6">
+              <div className="absolute top-0 left-0 bg-[#C27D2A] text-white px-6 py-2 z-20 text-[10px] font-bold uppercase tracking-widest -mt-4 ml-6">
                 Most Immersive
               </div>
             )}
@@ -182,17 +182,17 @@ export default function DiningTeaser() {
 
             <div className="p-8 md:p-12 space-y-8 flex flex-col flex-grow">
               <div>
-                <span className={`text-xs font-black uppercase tracking-[4px] mb-4 block ${pkg.featured ? 'text-[#C27D2A]' : 'text-gray-400'}`}>
+                <span className={`text-xs font-bold uppercase tracking-[4px] mb-4 block ${pkg.featured ? 'text-[#C27D2A]' : 'text-gray-400'}`}>
                   {pkg.subtitle}
                 </span>
-                <h3 className="text-3xl md:text-4xl font-black italic uppercase leading-none tracking-tighter mb-4 leading-none">
+                <h3 className="text-3xl md:text-4xl font-bold italic uppercase leading-none tracking-tighter mb-4 leading-none">
                   {pkg.title}
                 </h3>
               </div>
 
               <ul className="space-y-4 pt-8 border-t border-gray-100/20 flex-grow">
                 {pkg.features.map((feat, fIdx) => (
-                  <li key={fIdx} className="flex items-start gap-3 text-[10px] font-black uppercase tracking-widest leading-none">
+                  <li key={fIdx} className="flex items-start gap-3 text-[10px] font-bold uppercase tracking-widest leading-none">
                     <FiCheck className="text-[#C27D2A] text-lg shrink-0" />
                     <span>{feat}</span>
                   </li>
@@ -204,7 +204,7 @@ export default function DiningTeaser() {
                   onClick={() => setSelectedPackage(pkg)}
                   className={`!w-full !rounded-none !h-[60px] ${pkg.featured ? '!bg-white !text-[#1a1a1a]' : '!bg-[#1a1a1a] !text-white'}`}
                 >
-                  <div className="flex items-center justify-between w-full font-black tracking-[4px] text-xs">
+                  <div className="flex items-center justify-between w-full font-bold tracking-[4px] text-xs">
                     <span>Select Package</span>
                     <FiArrowRight size={20} />
                   </div>

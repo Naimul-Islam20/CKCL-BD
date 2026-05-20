@@ -4,7 +4,14 @@ import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import AnimatedButton from "@/components/ui/annimation_button";
 import { motion } from "framer-motion";
-import { FiMail, FiLock, FiUser, FiPhone, FiCalendar, FiArrowRight } from "react-icons/fi";
+import {
+  FiMail,
+  FiLock,
+  FiUser,
+  FiPhone,
+  FiCalendar,
+  FiArrowRight,
+} from "react-icons/fi";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useDemoCustomer } from "@/context/DemoCustomerContext";
 
@@ -12,15 +19,19 @@ function SignupPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const fromMembership = searchParams.get("fromMembership") === "1";
-  const { pendingApplication, applyPendingAfterAuth, completeProfileAfterAuth } = useDemoCustomer();
-  const [formData, setFormData] = useState({ 
-    firstName: "", 
+  const {
+    pendingApplication,
+    applyPendingAfterAuth,
+    completeProfileAfterAuth,
+  } = useDemoCustomer();
+  const [formData, setFormData] = useState({
+    firstName: "",
     lastName: "",
-    email: "", 
+    email: "",
     phone: "",
     dob: "",
     password: "",
-    confirmPassword: ""
+    confirmPassword: "",
   });
 
   useEffect(() => {
@@ -50,17 +61,23 @@ function SignupPageContent() {
     }
     if (fromMembership) {
       const linked = applyPendingAfterAuth();
-      router.push(linked ? "/dashboard/membership?card=activated" : "/dashboard/membership");
+      router.push(
+        linked
+          ? "/dashboard/membership?card=activated"
+          : "/dashboard/membership",
+      );
       return;
     }
     router.push("/dashboard?fromRegistration=1");
   };
 
-  const inputClass = "w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-sm font-semibold";
-  const labelClass = "text-[10px] font-black uppercase tracking-widest text-gray-500 mb-1 block";
+  const inputClass =
+    "w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-sm font-semibold";
+  const labelClass =
+    "text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1 block";
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8 font-[family-name:var(--font-montserrat)]">
+    <main className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-2xl w-full space-y-8 bg-white p-8 md:p-12 shadow border border-gray-100">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -68,12 +85,17 @@ function SignupPageContent() {
           transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <h2 className="text-primary text-xs font-black uppercase tracking-[0.4em] mb-4">The Kingpin Club</h2>
-          <h1 className="text-4xl font-black uppercase tracking-tighter text-gray-900 mb-2">Create Account</h1>
+          <h2 className="text-primary text-xs font-bold uppercase tracking-[0.4em] mb-4">
+            The Kingpin Club
+          </h2>
+          <h1 className="text-4xl font-bold uppercase tracking-tighter text-gray-900 mb-2">
+            Create Account
+          </h1>
           <div className="h-1 w-12 bg-primary mx-auto mb-6" />
           {fromMembership && (
             <p className="text-xs font-semibold text-amber-700">
-              Membership details pre-filled. Complete account to submit membership.
+              Membership details pre-filled. Complete account to submit
+              membership.
             </p>
           )}
         </motion.div>
@@ -91,7 +113,9 @@ function SignupPageContent() {
                   className={inputClass}
                   placeholder="John"
                   value={formData.firstName}
-                  onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, firstName: e.target.value })
+                  }
                 />
               </div>
             </div>
@@ -107,7 +131,9 @@ function SignupPageContent() {
                   className={inputClass}
                   placeholder="Doe"
                   value={formData.lastName}
-                  onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, lastName: e.target.value })
+                  }
                 />
               </div>
             </div>
@@ -123,7 +149,9 @@ function SignupPageContent() {
                   className={inputClass}
                   placeholder="you@example.com"
                   value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
                 />
               </div>
             </div>
@@ -139,7 +167,9 @@ function SignupPageContent() {
                   className={inputClass}
                   placeholder="+8801XXXXXXXXX"
                   value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, phone: e.target.value })
+                  }
                 />
               </div>
             </div>
@@ -154,7 +184,9 @@ function SignupPageContent() {
                   required
                   className={inputClass}
                   value={formData.dob}
-                  onChange={(e) => setFormData({ ...formData, dob: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, dob: e.target.value })
+                  }
                 />
               </div>
             </div>
@@ -170,7 +202,9 @@ function SignupPageContent() {
                   className={inputClass}
                   placeholder="••••••••"
                   value={formData.password}
-                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, password: e.target.value })
+                  }
                 />
               </div>
             </div>
@@ -186,7 +220,12 @@ function SignupPageContent() {
                   className={inputClass}
                   placeholder="••••••••"
                   value={formData.confirmPassword}
-                  onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      confirmPassword: e.target.value,
+                    })
+                  }
                 />
               </div>
             </div>
@@ -200,9 +239,15 @@ function SignupPageContent() {
               required
               className="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded mt-1"
             />
-            <label htmlFor="terms" className="ml-2 block text-[10px] font-bold uppercase tracking-widest text-gray-600 leading-relaxed">
+            <label
+              htmlFor="terms"
+              className="ml-2 block text-[10px] font-bold uppercase tracking-widest text-gray-600 leading-relaxed"
+            >
               I agree to the{" "}
-              <Link href="#" className="text-primary hover:underline">Terms & Conditions</Link> ebong Kingpin-er promo updates pete op-in korchi.
+              <Link href="#" className="text-primary hover:underline">
+                Terms & Conditions
+              </Link>{" "}
+              ebong Kingpin-er promo updates pete op-in korchi.
             </label>
           </div>
 
@@ -216,7 +261,10 @@ function SignupPageContent() {
         <div className="text-center mt-8">
           <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
             Already have an account?{" "}
-            <Link href="/login" className="text-primary font-black hover:underline">
+            <Link
+              href="/login"
+              className="text-primary font-bold hover:underline"
+            >
               Sign In
             </Link>
           </p>
@@ -230,7 +278,7 @@ export default function SignupPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-gray-50 font-[family-name:var(--font-montserrat)] text-sm text-gray-500">
+        <main className="flex min-h-screen items-center justify-center bg-gray-50 font-sans text-sm text-gray-500">
           Loading…
         </main>
       }

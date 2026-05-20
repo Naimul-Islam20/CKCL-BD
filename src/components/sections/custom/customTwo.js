@@ -15,7 +15,7 @@ export default function CustomTwoPage() {
       {/* Centered Title & Description */}
       <h1
         className="text-2xl sm:text-2xl md:text-4xl 
-        font-bold md:font-extrabold text-gray-900 pt-4 uppercase text-center"
+        font-bold text-gray-900 pt-4 uppercase text-center"
       >
         Celebrate like royal!
       </h1>

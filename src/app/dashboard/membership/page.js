@@ -8,6 +8,7 @@ import { FiCheck, FiAward } from "react-icons/fi";
 import { useDemoCustomer } from "@/context/DemoCustomerContext";
 import { MOCK_LEDGER, LEDGER_EVENT, REWARD_CARD_TIERS, formatBDT } from "@/components/booking/bookingData";
 import MembershipFlowModal from "@/components/membership/membership-flow-modal";
+import KingpinCardLogo from "@/components/ui/kingpin-card-logo";
 
 const cardStyles = {
   silver: "from-zinc-500 via-zinc-300 to-zinc-500 text-zinc-900",
@@ -40,18 +41,18 @@ export default function MembershipPage() {
       <div className="p-6 md:p-8 space-y-12 max-w-7xl mx-auto">
         {hasActivePlan && (
           <div className="space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-blue-100 shadow-sm border-l-4 border-l-blue-600">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-primary/20 shadow-sm border-l-4 border-l-primary">
               <div>
-                <p className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-1">Current Membership</p>
-                <h2 className="text-2xl font-black text-slate-900">{member?.tier}</h2>
+                <p className="text-[10px] font-bold text-primary uppercase tracking-widest mb-1">Current Membership</p>
+                <h2 className="text-2xl font-bold text-slate-900">{member?.tier}</h2>
               </div>
               <div className="flex items-center gap-6">
                 <div className="text-right">
                   <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Reward Points</p>
                   <p className="text-xl font-bold text-slate-900">{member?.points || 0}</p>
                 </div>
-                <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center font-bold">
-                  K
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 p-2">
+                  <KingpinCardLogo variant="light" className="h-full w-auto" />
                 </div>
               </div>
             </div>
@@ -94,25 +95,23 @@ export default function MembershipPage() {
               return (
                 <div
                   key={card.id}
-                  className={`flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-all duration-300 border ${activeMatch ? 'border-blue-500 ring-2 ring-blue-50 scale-[1.02]' : 'border-slate-200 hover:shadow-md'}`}
+                  className={`flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-all duration-300 border ${activeMatch ? 'border-primary ring-2 ring-primary/10 scale-[1.02]' : 'border-slate-200 hover:shadow-md'}`}
                 >
                   {/* Top Card Part */}
                   <div className={`relative h-44 bg-gradient-to-tr ${cardStyles[card.id]} p-6 flex flex-col justify-between overflow-hidden shrink-0`}>
                     <div className="flex justify-between items-start relative z-10">
                       <div className="flex items-center gap-2 opacity-90">
                         <FiAward className="w-4 h-4" />
-                        <span className="text-[9px] font-black uppercase tracking-widest">{card.highlight}</span>
+                        <span className="text-[9px] font-bold uppercase tracking-widest">{card.highlight}</span>
                       </div>
-                      <div className="text-base font-black uppercase tracking-tighter">
-                        Kingpin
-                      </div>
+                      <KingpinCardLogo cardId={card.id} className="h-4 w-auto" />
                     </div>
 
                     <div className="relative z-10">
-                      <h4 className="text-xl font-black uppercase">
+                      <h4 className="text-xl font-bold uppercase">
                         {card.title}
                       </h4>
-                      <p className="mt-0.5 text-[10px] font-black uppercase tracking-wider opacity-90">
+                      <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wider opacity-90">
                         {formatBDT(card.annualFeeBDT)} / year
                       </p>
                     </div>
@@ -120,7 +119,7 @@ export default function MembershipPage() {
 
                   {/* Bottom Details Part */}
                   <div className="p-6 flex flex-col flex-grow bg-white">
-                    <h5 className="text-[9px] font-black uppercase tracking-[0.2em] mb-4 text-blue-600">Benefits</h5>
+                    <h5 className="text-[9px] font-bold uppercase tracking-[0.2em] mb-4 text-primary">Benefits</h5>
                     <ul className="space-y-3 mb-8">
                       {[card.discountLabel, card.bonusLabel, card.facilityLabel]
                         .filter(Boolean)
@@ -135,10 +134,10 @@ export default function MembershipPage() {
                     <button 
                       onClick={() => handleApply(card)}
                       disabled={activeMatch}
-                      className={`mt-auto w-full py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all
+                      className={`mt-auto w-full py-2.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all
                         ${activeMatch 
                           ? 'bg-slate-100 text-slate-400 cursor-not-allowed' 
-                          : 'bg-slate-900 text-white hover:bg-blue-600 shadow-sm'}
+                          : 'btn-primary shadow-sm'}
                       `}
                     >
                       {activeMatch ? 'Current Plan' : `Apply ${card.title}`}

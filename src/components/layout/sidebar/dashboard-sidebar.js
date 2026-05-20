@@ -84,17 +84,7 @@ export default function DashboardSidebar() {
           isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
-        <div className="p-5 border-b border-slate-50">
-          <div className="mt-12 flex items-center justify-between gap-3">
-            <Link href="/dashboard" className="flex items-center gap-2 group">
-              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-lg group-hover:bg-blue-700 transition-colors">
-                K
-              </div>
-            </Link>
-          </div>
-        </div>
-
-        <div className="flex-1 overflow-y-auto py-4 px-3 space-y-6">
+        <div className="flex-1 overflow-y-auto space-y-6 px-3 pb-4 pt-16 lg:pt-4">
           <div>
             <nav className="space-y-1">
               {NAV_ITEMS.map((item) => {
@@ -105,11 +95,11 @@ export default function DashboardSidebar() {
                     href={item.href}
                     className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200
                       ${isActive 
-                        ? "bg-blue-50 text-blue-700 font-semibold" 
+                        ? "bg-primary/10 text-primary font-semibold" 
                         : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"}
                     `}
                   >
-                    <item.icon size={20} className={`${isActive ? "text-blue-600" : "text-slate-400"} shrink-0`} />
+                    <item.icon size={20} className={`${isActive ? "text-primary" : "text-slate-400"} shrink-0`} />
                     <span className="text-sm">{item.name}</span>
                   </Link>
                 );
@@ -130,11 +120,11 @@ export default function DashboardSidebar() {
                     href={item.href}
                     className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200
                       ${isActive 
-                        ? "bg-blue-50 text-blue-700 font-semibold" 
+                        ? "bg-primary/10 text-primary font-semibold" 
                         : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"}
                     `}
                   >
-                    <item.icon size={20} className={`${isActive ? "text-blue-600" : "text-slate-400"} shrink-0`} />
+                    <item.icon size={20} className={`${isActive ? "text-primary" : "text-slate-400"} shrink-0`} />
                     <span className="text-sm">{item.name}</span>
                   </Link>
                 );
@@ -142,7 +132,7 @@ export default function DashboardSidebar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-red-50 hover:text-red-700 transition-all duration-200"
+                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 transition-all duration-200 hover:bg-primary/10 hover:text-primary"
               >
                 <HiOutlineArrowLeftOnRectangle size={20} className="shrink-0" />
                 <span className="text-sm font-medium">Log out</span>

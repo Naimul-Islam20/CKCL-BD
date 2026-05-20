@@ -29,7 +29,7 @@ export default function ReusableGalleryPage({ images }) {
 
           {/* title + subtitle (TAB এ ছোট) */}
           <div className="absolute inset-0 flex flex-col pl-4 items-start justify-end mb-20 pointer-events-none z-20 transition-all duration-500 group-hover:-translate-y-50">
-            <h3 className="text-xl md:text-2xl uppercase lg:text-3xl font-extrabold text-white">
+            <h3 className="text-xl md:text-2xl uppercase lg:text-3xl font-bold text-white">
               {img.title}
             </h3>
             <h2 className="text-lg md:text-lg uppercase lg:text-2xl font-semibold text-white mt-1">

@@ -2,13 +2,16 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { GoChevronUp, GoChevronDown } from "react-icons/go";
 import AnimatedButton from "@/components/ui/annimation_button";
 
 import { useDemoCustomer } from "@/context/DemoCustomerContext";
+import { isNavItemActive, pathMatches } from "@/lib/navActive";
 
 const MobileMenu = ({ isOpen, onClose, menus }) => {
+  const pathname = usePathname();
   const { isAuthenticated } = useDemoCustomer();
   const [activeMenu, setActiveMenu] = useState(null);
   const menuRef = useRef(null);
@@ -66,26 +69,37 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
           <ul className="space-y-0 flex-grow">
             {menus.map((menu) => {
               const hasChildren = menu.has_child === 1 && Array.isArray(menu.child);
+              const menuActive = isNavItemActive(menu, pathname);
 
               return (
                 <li
                   key={menu.id}
-                  className="border-b border-gray-300 py-2 uppercase"
+                  className={`mb-2 rounded-lg border-[1.5px] px-1.5 py-0.5 uppercase last:mb-0 ${
+                    menuActive ? "border-primary bg-primary" : "border-gray-300"
+                  }`}
                 >
                   {hasChildren ? (
                     <>
                       <button
                         type="button"
-                        className="flex w-full cursor-pointer items-center justify-between py-2 text-left uppercase"
+                        className="flex w-full cursor-pointer items-center justify-between py-1.5 text-left uppercase"
                         onClick={() => toggleMenu(menu.id)}
                       >
-                        <span className="text-sm font-medium text-black">
+                        <span
+                          className={`text-base font-medium ${
+                            menuActive ? "text-white" : "text-black"
+                          }`}
+                        >
                           {menu.menu_name}
                         </span>
                         {activeMenu === menu.id ? (
-                          <GoChevronUp className="shrink-0 text-black" />
+                          <GoChevronUp
+                            className={`shrink-0 ${menuActive ? "text-white" : "text-black"}`}
+                          />
                         ) : (
-                          <GoChevronDown className="shrink-0 text-black" />
+                          <GoChevronDown
+                            className={`shrink-0 ${menuActive ? "text-white" : "text-black"}`}
+                          />
                         )}
                       </button>
 
@@ -98,7 +112,10 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
                             transition={{ duration: 0.3, ease: "easeInOut" }}
                             className="mt-1 space-y-0 pl-4 overflow-hidden"
                           >
-                            {menu.child.map((child, idx) => (
+                            {menu.child.map((child, idx) => {
+                              const childActive =
+                                child.path && pathMatches(pathname, child.path);
+                              return (
                               <li key={idx}>
                                 <Link
                                   href={
@@ -107,12 +124,19 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
                                       : "#"
                                   }
                                   onClick={onClose}
-                                  className="block py-2 text-xs font-semibold text-gray-600 hover:text-primary transition-colors"
+                                  className={`block rounded py-1.5 text-sm font-semibold transition-colors ${
+                                    childActive
+                                      ? "bg-primary text-white"
+                                      : menuActive
+                                        ? "text-white/90 hover:text-white"
+                                        : "text-gray-600 hover:text-primary"
+                                  }`}
                                 >
                                   {child.name}
                                 </Link>
                               </li>
-                            ))}
+                              );
+                            })}
                           </motion.ul>
                         )}
                       </AnimatePresence>
@@ -122,7 +146,9 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
                       href={
                         menu.path && menu.path !== "" ? menu.path : "#"
                       }
-                      className="block py-2 text-sm text-gray-800"
+                      className={`block py-1.5 text-base ${
+                        menuActive ? "text-white" : "text-gray-800"
+                      }`}
                       onClick={onClose}
                     >
                       {menu.menu_name}
@@ -156,9 +182,9 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
                   </AnimatedButton>
                 </Link>
               ) : (
-                <Link href="/signup" onClick={onClose}>
+                <Link href="/login" onClick={onClose}>
                   <AnimatedButton className="w-full !py-4 !text-[10px] uppercase">
-                    Sign Up
+                    Sign In
                   </AnimatedButton>
                 </Link>
               )}

@@ -14,10 +14,10 @@ function RedirectionLogic() {
   }, [router, searchParams]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 font-[family-name:var(--font-montserrat)]">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 font-sans">
       <div className="text-center space-y-4">
         <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
-        <p className="text-xs font-black uppercase tracking-widest text-gray-500">Redirecting to Rewards...</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-gray-500">Redirecting to Rewards...</p>
       </div>
     </div>
   );

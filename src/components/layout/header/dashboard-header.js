@@ -16,7 +16,7 @@ export default function DashboardHeader({ title, subtitle }) {
       <div className="flex items-center gap-4">
         <button className="relative p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded-lg transition-all">
           <HiOutlineBell size={20} />
-          <span className="absolute top-2 right-2.5 w-2 h-2 bg-blue-600 rounded-full border-2 border-white"></span>
+          <span className="absolute top-2 right-2.5 w-2 h-2 bg-primary rounded-full border-2 border-white"></span>
         </button>
 
         <div className="flex items-center gap-3 pl-4 border-l border-slate-200">
@@ -24,7 +24,7 @@ export default function DashboardHeader({ title, subtitle }) {
             <p className="text-xs font-semibold text-slate-900">{member?.fullName || "Guest"}</p>
             <p className="text-[10px] text-slate-400 uppercase tracking-wider">{member?.tier || "Bronze"}</p>
           </div>
-          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-xs shadow-sm uppercase">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-xs font-bold uppercase text-white shadow-sm">
             {member?.fullName?.charAt(0) || "G"}
           </div>
         </div>

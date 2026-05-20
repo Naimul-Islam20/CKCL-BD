@@ -15,7 +15,7 @@ export default function CustomPage() {
       {/* Title */}
       <h1
         className="text-2xl sm:text-2xl md:text-4xl 
-        font-bold md:font-extrabold text-gray-900 uppercase text-center"
+        font-bold text-gray-900 uppercase text-center"
       >
         EAT LIKE A KING!
       </h1>
