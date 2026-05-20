@@ -365,7 +365,7 @@ const EatsDrinks = () => {
                         </span>
                         <button
                           type="button"
-                          className="btn-primary w-full rounded-lg px-2 py-1 text-[9px] font-bold uppercase tracking-wider sm:px-3 sm:py-2 sm:text-xs sm:tracking-widest md:text-sm"
+                          className="btn-primary inline-flex w-full shrink-0 items-center justify-center rounded-lg px-2 py-1.5 text-[9px] font-bold uppercase leading-none tracking-wide sm:w-auto sm:px-3 sm:py-2 sm:text-xs md:px-4 md:py-2 md:text-xs"
                         >
                           Add to Cart
                         </button>
