@@ -39,7 +39,7 @@ const attractions = [
   {
     title: "Bowling Zone",
     image:
-      "https://images.unsplash.com/photo-1538388149343-8d931b1662c2?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2070&auto=format&fit=crop",
     link: "#",
   },
   {
