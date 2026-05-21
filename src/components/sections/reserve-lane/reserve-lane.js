@@ -9,6 +9,7 @@ import {
   ScrollRevealItem,
   ScrollRevealStagger,
 } from "@/components/ui/scroll-reveal";
+import { RESERVE_SECTIONS, scrollToSection } from "@/lib/scrollToSection";
 
 const reserveDropdownItemClass = (active) =>
   `block w-full py-2.5 px-4 text-left text-[15px] font-normal tracking-wide transition-[background-color] duration-200 outline-none ${
@@ -61,11 +62,32 @@ export default function ReserveLane() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  useEffect(() => {
+    const scrollFromHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (!Object.values(RESERVE_SECTIONS).includes(hash)) return;
+
+      const attempt = (retries = 0) => {
+        if (scrollToSection(hash) || retries >= 12) return;
+        setTimeout(() => attempt(retries + 1), 80);
+      };
+
+      requestAnimationFrame(() => attempt());
+    };
+
+    scrollFromHash();
+    window.addEventListener("hashchange", scrollFromHash);
+    return () => window.removeEventListener("hashchange", scrollFromHash);
+  }, []);
+
   return (
     <section className="w-full min-w-0 overflow-x-clip border-t border-gray-200 bg-white pt-3 pb-0 md:pt-4 md:pb-0">
       <div className="grid min-w-0 grid-cols-1 gap-3 md:gap-4 lg:grid-cols-2">
         {/* Private Dining */}
-        <div className="flex min-w-0 flex-col gap-3 bg-secondary px-4 py-5 text-white sm:px-6 sm:py-6 md:gap-4 md:px-8 md:py-7 lg:px-12 lg:py-8 xl:px-16">
+        <div
+          id={RESERVE_SECTIONS.privateDining}
+          className="flex min-w-0 flex-col gap-3 scroll-mt-24 bg-secondary px-4 py-5 text-white sm:px-6 sm:py-6 md:gap-4 md:px-8 md:py-7 lg:px-12 lg:py-8 xl:px-16"
+        >
           <ScrollReveal>
             <h2 className="w-full text-center text-lg font-bold uppercase tracking-wide text-white sm:text-xl sm:tracking-widest md:text-2xl lg:text-3xl">
               Private Dining
@@ -86,7 +108,9 @@ export default function ReserveLane() {
                   />
                 </div>
               </div>
+              </ScrollRevealItem>
 
+              <ScrollRevealItem y={20}>
               <div ref={resTypeRef}>
                 <div className="relative group">
                   <button
@@ -238,7 +262,10 @@ export default function ReserveLane() {
         </div>
 
         {/* Book an Event */}
-        <div className="flex min-w-0 flex-col gap-3 bg-primary px-4 py-5 text-white sm:px-6 sm:py-6 md:gap-4 md:px-8 md:py-7 lg:px-12 lg:py-8 xl:px-16">
+        <div
+          id={RESERVE_SECTIONS.bookEvent}
+          className="flex min-w-0 flex-col gap-3 scroll-mt-24 bg-primary px-4 py-5 text-white sm:px-6 sm:py-6 md:gap-4 md:px-8 md:py-7 lg:px-12 lg:py-8 xl:px-16"
+        >
           <ScrollReveal>
             <h2 className="w-full text-center text-lg font-bold uppercase tracking-wide text-white sm:text-xl sm:tracking-widest md:text-2xl lg:text-3xl">
               Book an Event

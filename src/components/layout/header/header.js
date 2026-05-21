@@ -10,6 +10,7 @@ import { AnimatePresence, motion } from "framer-motion";
 
 import { useDemoCustomer } from "@/context/DemoCustomerContext";
 import { isNavItemActive, pathMatches } from "@/lib/navActive";
+import { RESERVE_SECTIONS, scrollToSection } from "@/lib/scrollToSection";
 
 export default function Header() {
   const { isAuthenticated } = useDemoCustomer();
@@ -22,6 +23,18 @@ export default function Header() {
   const hasHeaderBg = !isHomePage || isScrolled || isMobileOpen;
 
   const closeMobileMenu = useCallback(() => setIsMobileOpen(false), []);
+
+  const handleReserveNav = useCallback(
+    (e, sectionId) => {
+      closeMobileMenu();
+      if (isHomePage) {
+        e.preventDefault();
+        window.history.replaceState(null, "", `/#${sectionId}`);
+        scrollToSection(sectionId);
+      }
+    },
+    [closeMobileMenu, isHomePage]
+  );
 
   useEffect(() => {
     setIsMobileOpen(false);
@@ -89,15 +102,15 @@ export default function Header() {
                 </Link>
               )}
               <Link
-                href="/booking/private-dining"
-                onClick={closeMobileMenu}
+                href={`/#${RESERVE_SECTIONS.privateDining}`}
+                onClick={(e) => handleReserveNav(e, RESERVE_SECTIONS.privateDining)}
                 className={simpleHeaderBtn}
               >
                 Private Dining
               </Link>
               <Link
-                href="/booking/event"
-                onClick={closeMobileMenu}
+                href={`/#${RESERVE_SECTIONS.bookEvent}`}
+                onClick={(e) => handleReserveNav(e, RESERVE_SECTIONS.bookEvent)}
                 className={simpleHeaderBtn}
               >
                 Book an Event

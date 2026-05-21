@@ -9,9 +9,20 @@ import AnimatedButton from "@/components/ui/annimation_button";
 
 import { useDemoCustomer } from "@/context/DemoCustomerContext";
 import { isNavItemActive, pathMatches } from "@/lib/navActive";
+import { RESERVE_SECTIONS, scrollToSection } from "@/lib/scrollToSection";
 
 const MobileMenu = ({ isOpen, onClose, menus }) => {
   const pathname = usePathname();
+  const isHomePage = pathname === "/";
+
+  const handleReserveNav = (e, sectionId) => {
+    onClose();
+    if (isHomePage) {
+      e.preventDefault();
+      window.history.replaceState(null, "", `/#${sectionId}`);
+      scrollToSection(sectionId);
+    }
+  };
   const { isAuthenticated } = useDemoCustomer();
   const [activeMenu, setActiveMenu] = useState(null);
   const menuRef = useRef(null);
@@ -161,13 +172,21 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
 
           <div className="mt-auto space-y-4 border-t border-gray-200 pt-6">
             <div className="flex flex-row gap-2">
-              <Link href="/booking/private-dining" onClick={onClose} className="flex-1">
+              <Link
+                href={`/#${RESERVE_SECTIONS.privateDining}`}
+                onClick={(e) => handleReserveNav(e, RESERVE_SECTIONS.privateDining)}
+                className="flex-1"
+              >
                 <AnimatedButton className="w-full !px-1 !py-4 !text-[9px]">
                   PRIVATE DINING
                 </AnimatedButton>
               </Link>
 
-              <Link href="/booking/event" onClick={onClose} className="flex-1">
+              <Link
+                href={`/#${RESERVE_SECTIONS.bookEvent}`}
+                onClick={(e) => handleReserveNav(e, RESERVE_SECTIONS.bookEvent)}
+                className="flex-1"
+              >
                 <AnimatedButton variant="secondary" className="w-full !px-2 !py-4 !text-[9px]">
                   BOOK AN EVENT
                 </AnimatedButton>
