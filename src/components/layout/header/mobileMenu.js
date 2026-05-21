@@ -5,8 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { GoChevronUp, GoChevronDown } from "react-icons/go";
-import AnimatedButton from "@/components/ui/annimation_button";
-
 import { useDemoCustomer } from "@/context/DemoCustomerContext";
 import { isNavItemActive, pathMatches } from "@/lib/navActive";
 import { RESERVE_SECTIONS, scrollToSection } from "@/lib/scrollToSection";
@@ -23,9 +21,24 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
       scrollToSection(sectionId);
     }
   };
+
+  const handleNavClick = (e, href) => {
+    if (href && href !== "#" && pathMatches(pathname, href)) {
+      e.preventDefault();
+    }
+    onClose();
+  };
+
+  const mobileBtnClass =
+    "font-bold uppercase tracking-widest rounded-xl px-6 py-3 cursor-pointer flex w-full items-center justify-center";
   const { isAuthenticated } = useDemoCustomer();
   const [activeMenu, setActiveMenu] = useState(null);
+  const [navReady, setNavReady] = useState(false);
   const menuRef = useRef(null);
+
+  useEffect(() => {
+    setNavReady(true);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -80,13 +93,13 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
           <ul className="space-y-0 flex-grow">
             {menus.map((menu) => {
               const hasChildren = menu.has_child === 1 && Array.isArray(menu.child);
-              const menuActive = isNavItemActive(menu, pathname);
+              const menuActive = navReady && isNavItemActive(menu, pathname);
 
               return (
                 <li
                   key={menu.id}
-                  className={`mb-2 rounded-lg border-[1.5px] px-1.5 py-0.5 uppercase last:mb-0 ${
-                    menuActive ? "border-primary bg-primary" : "border-gray-300"
+                  className={`nav-menu-item nav-menu-item--mobile mb-2 px-1.5 py-0.5 uppercase last:mb-0 ${
+                    menuActive ? "nav-menu-item--active" : ""
                   }`}
                 >
                   {hasChildren ? (
@@ -129,12 +142,9 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
                               return (
                               <li key={idx}>
                                 <Link
-                                  href={
-                                    child.path && child.path !== ""
-                                      ? child.path
-                                      : "#"
-                                  }
-                                  onClick={onClose}
+                                  href={child.path}
+                                  scroll={!childActive}
+                                  onClick={(e) => handleNavClick(e, child.path)}
                                   className={`block rounded py-1.5 text-sm font-semibold transition-colors ${
                                     childActive
                                       ? "bg-primary text-white"
@@ -152,18 +162,25 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
                         )}
                       </AnimatePresence>
                     </>
-                  ) : (
+                  ) : menu.path && menu.path !== "#" ? (
                     <Link
-                      href={
-                        menu.path && menu.path !== "" ? menu.path : "#"
-                      }
+                      href={menu.path}
+                      scroll={!pathMatches(pathname, menu.path)}
                       className={`block py-1.5 text-base ${
                         menuActive ? "text-white" : "text-gray-800"
                       }`}
-                      onClick={onClose}
+                      onClick={(e) => handleNavClick(e, menu.path)}
                     >
                       {menu.menu_name}
                     </Link>
+                  ) : (
+                    <span
+                      className={`block py-1.5 text-base ${
+                        menuActive ? "text-white" : "text-gray-800"
+                      }`}
+                    >
+                      {menu.menu_name}
+                    </span>
                   )}
                 </li>
               );
@@ -175,36 +192,38 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
               <Link
                 href={`/#${RESERVE_SECTIONS.privateDining}`}
                 onClick={(e) => handleReserveNav(e, RESERVE_SECTIONS.privateDining)}
-                className="flex-1"
+                className={`btn-primary ${mobileBtnClass} flex-1 !px-1 !py-4 !text-[9px]`}
               >
-                <AnimatedButton className="w-full !px-1 !py-4 !text-[9px]">
-                  PRIVATE DINING
-                </AnimatedButton>
+                PRIVATE DINING
               </Link>
 
               <Link
                 href={`/#${RESERVE_SECTIONS.bookEvent}`}
                 onClick={(e) => handleReserveNav(e, RESERVE_SECTIONS.bookEvent)}
-                className="flex-1"
+                className={`btn-secondary ${mobileBtnClass} flex-1 !px-2 !py-4 !text-[9px]`}
               >
-                <AnimatedButton variant="secondary" className="w-full !px-2 !py-4 !text-[9px]">
-                  BOOK AN EVENT
-                </AnimatedButton>
+                BOOK AN EVENT
               </Link>
             </div>
 
             <div>
               {isAuthenticated ? (
-                <Link href="/dashboard" onClick={onClose}>
-                  <AnimatedButton className="w-full !py-4 !text-[10px] uppercase">
-                    Dashboard
-                  </AnimatedButton>
+                <Link
+                  href="/dashboard"
+                  scroll={!pathMatches(pathname, "/dashboard")}
+                  onClick={(e) => handleNavClick(e, "/dashboard")}
+                  className={`btn-primary ${mobileBtnClass} !py-4 !text-[10px]`}
+                >
+                  Dashboard
                 </Link>
               ) : (
-                <Link href="/login" onClick={onClose}>
-                  <AnimatedButton className="w-full !py-4 !text-[10px] uppercase">
-                    Sign In
-                  </AnimatedButton>
+                <Link
+                  href="/login"
+                  scroll={!pathMatches(pathname, "/login")}
+                  onClick={(e) => handleNavClick(e, "/login")}
+                  className={`btn-primary ${mobileBtnClass} !py-4 !text-[10px]`}
+                >
+                  Sign In
                 </Link>
               )}
             </div>

@@ -19,8 +19,13 @@ export default function Header() {
   const [openMenu, setOpenMenu] = useState(null);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [navReady, setNavReady] = useState(false);
 
   const hasHeaderBg = !isHomePage || isScrolled || isMobileOpen;
+
+  useEffect(() => {
+    setNavReady(true);
+  }, []);
 
   const closeMobileMenu = useCallback(() => setIsMobileOpen(false), []);
 
@@ -35,6 +40,13 @@ export default function Header() {
     },
     [closeMobileMenu, isHomePage]
   );
+
+  const handleNavClick = useCallback((e, href) => {
+    if (href && href !== "#" && pathMatches(pathname, href)) {
+      e.preventDefault();
+    }
+    closeMobileMenu();
+  }, [closeMobileMenu, pathname]);
 
   useEffect(() => {
     setIsMobileOpen(false);
@@ -171,25 +183,49 @@ export default function Header() {
               */}
 
               {navMenus.map((item) => {
-                const active = isNavItemActive(item, pathname);
+                const active = navReady && isNavItemActive(item, pathname);
+                const canNavigate = item.path && item.path !== "#";
+                const labelClass =
+                  "px-1.5 lg:px-2.5 py-1 text-[15px] xl:text-[17px] font-normal text-white tracking-wide flex items-center gap-1";
+                const label = (
+                  <>
+                    {item.menu_name}
+                    {item.has_child === 1 && (
+                      <FaChevronDown
+                        className={`text-[11px] mt-[2px] transition-transform duration-300 ${openMenu === item.id ? "rotate-180" : ""}`}
+                      />
+                    )}
+                  </>
+                );
+
                 return (
                 <div
                   key={item.id}
-                  className={`relative group h-full flex items-center rounded-lg border-[1.5px] ${
-                    active ? "border-primary bg-primary" : "border-white"
-                  }`}
+                  className={`nav-menu-item group ${active ? "nav-menu-item--active" : ""}`}
                   onMouseEnter={() => item.has_child && setOpenMenu(item.id)}
                   onMouseLeave={() => item.has_child && setOpenMenu(null)}
                 >
-                  <Link
-                    href={item.path}
-                    className="px-1.5 lg:px-2.5 py-1 text-[15px] xl:text-[17px] font-normal text-white tracking-wide flex items-center gap-1"
-                  >
-                    {item.menu_name}
-                    {item.has_child === 1 && (
-                      <FaChevronDown className={`text-[11px] mt-[2px] transition-transform duration-300 ${openMenu === item.id ? 'rotate-180' : ''}`} />
-                    )}
-                  </Link>
+                  {item.has_child === 1 ? (
+                    <button
+                      type="button"
+                      aria-expanded={openMenu === item.id}
+                      className={`${labelClass} cursor-default bg-transparent border-0`}
+                      onClick={() => setOpenMenu((prev) => (prev === item.id ? null : item.id))}
+                    >
+                      {label}
+                    </button>
+                  ) : canNavigate ? (
+                    <Link
+                      href={item.path}
+                      scroll={!pathMatches(pathname, item.path)}
+                      onClick={(e) => handleNavClick(e, item.path)}
+                      className={labelClass}
+                    >
+                      {label}
+                    </Link>
+                  ) : (
+                    <span className={labelClass}>{label}</span>
+                  )}
 
                   {/* Dropdown Menu */}
                   {item.has_child === 1 && (
@@ -212,6 +248,8 @@ export default function Header() {
                               <Link
                                 key={subItem.path}
                                 href={subItem.path}
+                                scroll={!subActive}
+                                onClick={(e) => handleNavClick(e, subItem.path)}
                                 className={`block w-full py-2.5 px-4 text-left text-[15px] xl:text-[17px] font-normal tracking-wide no-underline transition-[background-color] duration-200 outline-none hover:no-underline focus-visible:outline-none ${
                                   subActive
                                     ? "bg-primary text-white"

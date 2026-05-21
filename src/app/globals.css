@@ -56,6 +56,23 @@ optgroup {
   .btn-secondary:hover:not(:disabled) {
     background-color: var(--color-secondary-hover);
   }
+
+  /* Header nav — explicit classes so production/Vercel always ship active styles */
+  .nav-menu-item {
+    @apply relative flex h-full items-center rounded-lg border-[1.5px] border-white;
+  }
+
+  .nav-menu-item--active {
+    @apply border-primary bg-primary;
+  }
+
+  .nav-menu-item--mobile {
+    @apply rounded-lg border-[1.5px] border-gray-300;
+  }
+
+  .nav-menu-item--mobile.nav-menu-item--active {
+    @apply border-primary bg-primary;
+  }
 }
 
 .wave-container {
