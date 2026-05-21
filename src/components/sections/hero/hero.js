@@ -32,9 +32,7 @@ const heroContent = {
 
 const HeroSection = () => {
   return (
-    <section
-      className="relative z-0 -mt-[5.5rem] flex min-h-[70vh] w-full min-w-0 flex-col overflow-hidden bg-black pt-[5.5rem] font-sans sm:-mt-24 sm:min-h-[78vh] sm:pt-24 md:min-h-[85vh] md:pt-24 lg:-mt-[7.25rem] lg:min-h-[92vh] lg:pt-[7.25rem]"
-    >
+    <section className="relative z-0 -mt-[5.5rem] flex min-h-[70vh] w-full min-w-0 flex-col overflow-hidden bg-black pt-[5.5rem] font-sans sm:-mt-24 sm:min-h-[78vh] sm:pt-24 md:min-h-[85vh] md:pt-24 lg:-mt-[7.25rem] lg:min-h-[92vh] lg:pt-[7.25rem]">
       {/* Background: fills full section (including area under sticky header) */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-black">
         <iframe
@@ -60,8 +58,12 @@ const HeroSection = () => {
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 max-w-xl text-2xl font-semibold leading-tight text-white drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)] sm:mt-10 sm:max-w-2xl sm:text-3xl md:mt-14 md:text-4xl lg:mt-16 lg:text-5xl"
+              transition={{
+                duration: 0.6,
+                delay: 0.05,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="mt-6 w-full max-w-full text-2xl font-semibold leading-tight text-white drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)] sm:mt-10 sm:text-3xl md:mt-14 md:text-4xl md:whitespace-nowrap lg:mt-16 lg:text-5xl"
             >
               {heroContent.title}
             </motion.h1>
@@ -69,8 +71,12 @@ const HeroSection = () => {
             <motion.h3
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.95, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-2 max-w-lg text-sm font-semibold text-white sm:mt-3 sm:text-base md:text-xl lg:text-2xl"
+              transition={{
+                duration: 0.95,
+                delay: 0.22,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="mt-2 w-full max-w-full text-sm font-semibold text-white sm:mt-3 sm:text-base sm:whitespace-nowrap md:text-xl lg:text-2xl"
             >
               {heroContent.subtitle}
             </motion.h3>
@@ -83,7 +89,11 @@ const HeroSection = () => {
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.95, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
+              transition={{
+                duration: 0.95,
+                delay: 0.34,
+                ease: [0.16, 1, 0.3, 1],
+              }}
               className="max-w-xl text-xs font-semibold leading-relaxed text-white/95 sm:max-w-2xl sm:text-sm md:text-base lg:text-lg"
             >
               {heroContent.description}

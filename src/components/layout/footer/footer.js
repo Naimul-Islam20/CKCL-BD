@@ -49,7 +49,7 @@ export default function Footer() {
     <footer className="w-full overflow-hidden bg-secondary text-white">
       <div className="maaleen-container pt-12 pb-0 md:pt-16">
         <ScrollRevealStagger
-          className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12 lg:gap-16"
+          className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-8 "
           stagger={0.14}
         >
           <ScrollRevealItem y={28}>
