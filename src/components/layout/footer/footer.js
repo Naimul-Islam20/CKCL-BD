@@ -87,37 +87,37 @@ export default function Footer() {
 
           <ScrollRevealItem y={28}>
           <div className="flex flex-col gap-5">
-            <h3 className="text-base font-bold uppercase tracking-widest text-white md:text-lg">
+            <h3 className="text-sm font-bold uppercase tracking-widest text-white md:text-base">
               Contact
             </h3>
             <div>
-              <p className="mb-2 text-base font-bold text-white md:text-lg">
+              <p className="mb-2 text-sm font-bold text-white md:text-base">
                 Address
               </p>
-              <address className="not-italic text-base leading-relaxed text-white/70 md:text-lg">
+              <address className="not-italic text-sm leading-relaxed text-white/70 md:text-base">
                 Shahid Saifuddin Khaled Road, Stadium Chattar
                 <br />
                 Chattogram, Bangladesh-4000
               </address>
             </div>
             <div>
-              <p className="mb-2 text-base font-bold text-white md:text-lg">
+              <p className="mb-2 text-sm font-bold text-white md:text-base">
                 Phone number
               </p>
               <a
                 href="tel:+8801822007691"
-                className="text-base text-white/70 transition-colors hover:text-primary md:text-lg"
+                className="text-sm text-white/70 transition-colors hover:text-primary md:text-base"
               >
                 01822-007691
               </a>
             </div>
             <div>
-              <p className="mb-2 text-base font-bold text-white md:text-lg">
+              <p className="mb-2 text-sm font-bold text-white md:text-base">
                 Email
               </p>
               <a
                 href="mailto:info@kingpin.com"
-                className="text-base text-white/70 transition-colors hover:text-primary md:text-lg"
+                className="text-sm text-white/70 transition-colors hover:text-primary md:text-base"
               >
                 info@kingpin.com
               </a>
@@ -127,7 +127,7 @@ export default function Footer() {
 
           <ScrollRevealItem y={28}>
           <div className="flex flex-col gap-5">
-            <h3 className="text-base font-bold uppercase tracking-widest text-white md:text-lg">
+            <h3 className="text-sm font-bold uppercase tracking-widest text-white md:text-base">
               Company
             </h3>
             <nav className="flex flex-col gap-4">
@@ -135,7 +135,7 @@ export default function Footer() {
                 <Link
                   key={label}
                   href={href}
-                  className="text-base text-white/70 transition-colors hover:text-primary md:text-lg"
+                  className="text-sm text-white/70 transition-colors hover:text-primary md:text-base"
                 >
                   {label}
                 </Link>
