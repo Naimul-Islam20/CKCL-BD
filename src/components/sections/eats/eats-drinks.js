@@ -18,219 +18,58 @@ const DEFAULT_MENU_IMAGE =
 
 const brandDataRaw = [
   {
-    title: "Burger King",
-    menu: [
-      {
-        title: "Flame-Grilled Whopper",
-        image:
-          "https://images.unsplash.com/photo-1571091718767-18b5b1457add?q=80&w=2072&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Chicken Royale",
-        image:
-          "https://images.unsplash.com/photo-1606755962773-55265edce2f6?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Crispy Chicken Burger",
-        image:
-          "https://images.unsplash.com/photo-1568900137310-74eca2aecaec?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Onion Rings",
-        image:
-          "https://images.unsplash.com/photo-1586190848861-99aa4a171e09?w=800&q=80&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Bacon King",
-        image:
-          "https://images.unsplash.com/photo-1553979459-d2229ba7433b?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Chicken Fries",
-        image:
-          "https://images.unsplash.com/photo-1562967810-6088869f4554?w=800&q=80&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-    ],
+    title: "Cruncho",
+    menu: ["Loaded Nachos", "Crispy Chicken Bites", "Cheese Fries", "Spicy Wings", "Onion Rings", "Snack Platter"],
   },
   {
-    title: "KFC",
-    menu: [
-      {
-        title: "Original Recipe Chicken",
-        image:
-          "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Zinger Burger",
-        image:
-          "https://images.unsplash.com/photo-1626082927389-6be093506abd?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Popcorn Chicken",
-        image:
-          "https://images.unsplash.com/photo-1626645738196-c58a9bf511ca?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Coleslaw & Fries",
-        image:
-          "https://images.unsplash.com/photo-1574481773807-0e8a4540a4d0?w=800&q=80&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Hot Wings Bucket",
-        image:
-          "https://images.unsplash.com/photo-1567620832904-9fe5cf7bcfe6?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Gravy & Mashed",
-        image:
-          "https://images.unsplash.com/photo-1518977828814-7e294fb08ada?w=800&q=80&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-    ],
+    title: "Pizza & More",
+    menu: ["Margherita Pizza", "Pepperoni Feast", "BBQ Chicken Pizza", "Four Cheese Slice", "Garlic Bread", "Veggie Supreme"],
   },
   {
-    title: "Pizza Hut",
-    menu: [
-      {
-        title: "Pan Pizza",
-        image:
-          "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Meat Lovers",
-        image:
-          "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Margherita",
-        image:
-          "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Garlic Bread",
-        image:
-          "https://images.unsplash.com/photo-1619535857851-f44e856d9e6e?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "BBQ Chicken Pizza",
-        image:
-          "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Stuffed Crust Supreme",
-        image:
-          "https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-    ],
+    title: "Masala Chawk",
+    menu: ["Butter Chicken", "Chicken Biryani", "Paneer Tikka", "Mutton Korma", "Dal Makhani", "Garlic Naan"],
   },
   {
-    title: "Nando's",
-    menu: [
-      {
-        title: "PERi-PERi Chicken",
-        image:
-          "https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Chicken Butterfly",
-        image:
-          "https://images.unsplash.com/photo-1598103442097-8b3629ae0f66?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "PERi Chips",
-        image:
-          "https://images.unsplash.com/photo-1585109649139-1214d52f3c9b?w=800&q=80&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Halloumi Burger",
-        image:
-          "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=800&q=80&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Full Platter",
-        image:
-          "https://images.unsplash.com/photo-1604908176997-431dfa8a0c86?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Spicy Rice Bowl",
-        image:
-          "https://images.unsplash.com/photo-1512058564366-63ea31deb40d?w=800&q=80&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-    ],
+    title: "Station Omega3",
+    menu: ["Grilled Salmon", "Fish & Chips", "Omega Bowl", "Seafood Pasta", "Prawn Tempura", "Lemon Herb Fish"],
   },
   {
-    title: "Taco Bell",
-    menu: [
-      {
-        title: "Crunchy Taco Supreme",
-        image:
-          "https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?q=80&w=2071&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Burrito Bowl",
-        image:
-          "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Quesadilla",
-        image:
-          "https://images.unsplash.com/photo-1618040996337-56904da8241f?q=80&w=2070&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Nachos BellGrande",
-        image:
-          "https://images.unsplash.com/photo-1582169376193-8789d21437ff?w=800&q=80&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Crunchwrap Supreme",
-        image:
-          "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=800&q=80&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-      {
-        title: "Chalupa Box",
-        image:
-          "https://images.unsplash.com/photo-1599974426106-65e44b1030c3?w=800&q=80&auto=format&fit=crop",
-        cta: "Order Menu",
-      },
-    ],
+    title: "Tokyo Corner",
+    menu: ["Chicken Ramen", "Salmon Sushi Roll", "Katsu Curry", "Gyoza Platter", "Teriyaki Bowl", "Miso Soup"],
   },
-];
-
-const brandData = brandDataRaw.map((brand) => ({
-  ...brand,
-  menu: brand.menu.map((item) => ({
-    ...item,
+  {
+    title: "Juice Vibes",
+    menu: ["Mango Splash", "Berry Blast", "Green Detox", "Tropical Punch", "Citrus Cooler", "Watermelon Fresh"],
+  },
+  {
+    title: "Waffle Time & Gourmet Burger",
+    menu: ["Classic Waffle", "Chocolate Waffle", "Gourmet Beef Burger", "Chicken Burger", "Loaded Fries", "Milkshake"],
+  },
+  {
+    title: "Thai Bean",
+    menu: ["Pad Thai", "Green Curry", "Tom Yum Soup", "Thai Fried Rice", "Spring Rolls", "Basil Chicken"],
+  },
+  {
+    title: "Turkish Delight",
+    menu: ["Doner Kebab", "Lamb Shawarma", "Turkish Pide", "Hummus Plate", "Baklava", "Grilled Kofta"],
+  },
+  {
+    title: "Runcha",
+    menu: ["Breakfast Platter", "Avocado Toast", "Pancake Stack", "Eggs Benedict", "Fresh Fruit Bowl", "Brunch Combo"],
+  },
+  {
+    title: "Polar Ice-cream",
+    menu: ["Vanilla Scoop", "Chocolate Sundae", "Strawberry Cone", "Mango Sorbet", "Cookies & Cream", "Ice Cream Float"],
+  },
+].map((brand) => ({
+  title: brand.title,
+  menu: brand.menu.map((title) => ({
+    title,
     image: DEFAULT_MENU_IMAGE,
   })),
 }));
+
+const brandData = brandDataRaw;
 
 const EatsDrinks = () => {
   const [activeTab, setActiveTab] = useState(0);
@@ -354,22 +193,10 @@ const EatsDrinks = () => {
                       <h4 className="mb-1 line-clamp-2 text-[11px] font-semibold uppercase leading-tight text-white sm:mb-2 sm:text-base md:text-lg lg:text-xl">
                         {item.title}
                       </h4>
-                      <p className="mb-2 line-clamp-1 hidden text-sm leading-5 text-white sm:mb-4 sm:block">
+                      <p className="line-clamp-1 hidden text-sm leading-5 text-white sm:block">
                         {item.description ??
                           `Enjoy ${item.title} — fresh flavors served hot at your table.`}
                       </p>
-
-                      <div className="mt-auto flex w-full flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-                        <span className="text-[10px] font-semibold text-white sm:text-base md:text-lg lg:text-xl">
-                          300.00 Taka
-                        </span>
-                        <button
-                          type="button"
-                          className="btn-primary inline-flex w-full shrink-0 items-center justify-center rounded-lg px-2 py-1.5 text-[9px] font-bold uppercase leading-none tracking-wide sm:w-auto sm:px-3 sm:py-2 sm:text-xs md:px-4 md:py-2 md:text-xs"
-                        >
-                          Add to Cart
-                        </button>
-                      </div>
                     </div>
                   </motion.div>
                 </SwiperSlide>

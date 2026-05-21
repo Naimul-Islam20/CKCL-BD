@@ -79,9 +79,9 @@ export default function Header() {
         { name: "Meetings", path: "/meetings" },
       ],
     },
-    { id: 3, menu_name: "kingpin fastivals", path: "#", has_child: 0 },
     { id: 4, menu_name: "Eat & Drink", path: "#", has_child: 0 },
     { id: 5, menu_name: "Gaming", path: "/gaming", has_child: 0 },
+    { id: 3, menu_name: "kingpin fastivals", path: "#", has_child: 0 },
     { id: 6, menu_name: "Shop", path: "/shop", has_child: 0 },
   ];
 

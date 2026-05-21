@@ -15,14 +15,14 @@ export default function EventBookingPage() {
         subtitle="Reserve our venue for your special occasions." 
       />
 
-      <div className="p-6 md:p-8 space-y-8 max-w-4xl mx-auto">
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="p-6 border-b border-slate-100 bg-slate-50/50">
+      <div className="mx-auto max-w-4xl space-y-8 p-4 pt-2 sm:p-6 md:p-8">
+        <div className="md:overflow-hidden md:rounded-xl md:border md:border-slate-200 md:bg-white md:shadow-sm">
+          <div className="mb-5 md:mb-0 md:border-b md:border-slate-100 md:bg-slate-50/50 md:p-6">
             <h2 className="text-base font-bold text-slate-900">New Event Request</h2>
-            <p className="text-xs text-slate-500 mt-1">Fill in the details below and our team will get back to you.</p>
+            <p className="mt-1 text-xs text-slate-500">Fill in the details below and our team will get back to you.</p>
           </div>
-          
-          <form className="p-6 space-y-6">
+
+          <form className="space-y-6 md:p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-slate-700">Event Name</label>
@@ -81,13 +81,16 @@ export default function EventBookingPage() {
               ></textarea>
             </div>
 
-            <div className="pt-4 flex items-center justify-end gap-4 border-t border-slate-100">
-              <button type="button" className="px-6 py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">
+            <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-end sm:gap-4">
+              <button
+                type="button"
+                className="w-full px-6 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:text-slate-900 sm:w-auto"
+              >
                 Cancel
               </button>
-              <button 
-                type="submit" 
-                className="btn-primary rounded-lg px-8 py-2.5 text-sm font-bold shadow-sm"
+              <button
+                type="submit"
+                className="btn-primary w-full rounded-lg px-8 py-2.5 text-sm font-bold shadow-sm sm:w-auto"
               >
                 Submit Booking
               </button>

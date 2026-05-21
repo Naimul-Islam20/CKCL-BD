@@ -95,9 +95,9 @@ export default function Footer() {
                 Address
               </p>
               <address className="not-italic text-base leading-relaxed text-white/70 md:text-lg">
-                Plot 12, Block C, Bashundhara R/A
+                Shahid Saifuddin Khaled Road, Stadium Chattar
                 <br />
-                Dhaka 1229, Bangladesh
+                Chattogram, Bangladesh-4000
               </address>
             </div>
             <div>
