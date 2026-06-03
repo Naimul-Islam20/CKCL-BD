@@ -9,11 +9,13 @@ import {
   ScrollRevealItem,
   ScrollRevealStagger,
 } from "@/components/ui/scroll-reveal";
-import { RESERVE_SECTIONS, scrollToSection } from "@/lib/scrollToSection";
+import { RESERVE_SECTIONS } from "@/lib/scrollToSection";
 
 const reserveDropdownItemClass = (active) =>
   `block w-full py-2.5 px-4 text-left text-[15px] font-normal tracking-wide transition-[background-color] duration-200 outline-none ${
-    active ? "bg-primary text-white" : "text-white/90 hover:bg-white/10 hover:text-white"
+    active
+      ? "bg-primary text-white"
+      : "text-white/90 hover:bg-white/10 hover:text-white"
   }`;
 
 export default function ReserveLane() {
@@ -62,24 +64,6 @@ export default function ReserveLane() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  useEffect(() => {
-    const scrollFromHash = () => {
-      const hash = window.location.hash.replace("#", "");
-      if (!Object.values(RESERVE_SECTIONS).includes(hash)) return;
-
-      const attempt = (retries = 0) => {
-        if (scrollToSection(hash) || retries >= 12) return;
-        setTimeout(() => attempt(retries + 1), 80);
-      };
-
-      requestAnimationFrame(() => attempt());
-    };
-
-    scrollFromHash();
-    window.addEventListener("hashchange", scrollFromHash);
-    return () => window.removeEventListener("hashchange", scrollFromHash);
-  }, []);
-
   return (
     <section className="w-full min-w-0 overflow-x-clip border-t border-gray-200 bg-white pt-3 pb-0 md:pt-4 md:pb-0">
       <div className="grid min-w-0 grid-cols-1 gap-3 md:gap-4 lg:grid-cols-2">
@@ -95,7 +79,7 @@ export default function ReserveLane() {
           </ScrollReveal>
 
           <ScrollRevealStagger className="flex w-full flex-col gap-3 md:gap-4">
-              <ScrollRevealItem y={20}>
+            <ScrollRevealItem y={20}>
               <div className="relative group">
                 <div className="relative flex h-[50px] items-center justify-center rounded-none border-2 border-white/50 bg-transparent px-4 md:h-[60px] md:px-6">
                   <input
@@ -108,9 +92,9 @@ export default function ReserveLane() {
                   />
                 </div>
               </div>
-              </ScrollRevealItem>
+            </ScrollRevealItem>
 
-              <ScrollRevealItem y={20}>
+            <ScrollRevealItem y={20}>
               <div ref={resTypeRef}>
                 <div className="relative group">
                   <button
@@ -151,7 +135,9 @@ export default function ReserveLane() {
                                   setResType(type);
                                   setIsResTypeOpen(false);
                                 }}
-                                className={reserveDropdownItemClass(resType === type)}
+                                className={reserveDropdownItemClass(
+                                  resType === type,
+                                )}
                               >
                                 {type}
                               </button>
@@ -163,9 +149,9 @@ export default function ReserveLane() {
                   </AnimatePresence>
                 </div>
               </div>
-              </ScrollRevealItem>
+            </ScrollRevealItem>
 
-              <ScrollRevealItem y={20}>
+            <ScrollRevealItem y={20}>
               <div ref={guestDiningRef}>
                 <div className="relative">
                   <button
@@ -203,7 +189,7 @@ export default function ReserveLane() {
                                     setIsGuestDiningOpen(false);
                                   }}
                                   className={reserveDropdownItemClass(
-                                    guestsDining === i + 1
+                                    guestsDining === i + 1,
                                   )}
                                 >
                                   {i + 1} {i + 1 === 1 ? "Guest" : "Guests"}
@@ -217,9 +203,9 @@ export default function ReserveLane() {
                   </AnimatePresence>
                 </div>
               </div>
-              </ScrollRevealItem>
+            </ScrollRevealItem>
 
-              <ScrollRevealItem y={20}>
+            <ScrollRevealItem y={20}>
               <div className="relative">
                 <label className="group relative flex h-[50px] cursor-pointer items-center justify-center rounded-none border-2 border-white/50 bg-transparent px-4 text-center transition-colors hover:border-primary md:h-[60px]">
                   <div className="w-full text-center">
@@ -249,15 +235,15 @@ export default function ReserveLane() {
                   />
                 </label>
               </div>
-              </ScrollRevealItem>
+            </ScrollRevealItem>
 
-              <ScrollRevealItem y={20}>
+            <ScrollRevealItem y={20}>
               <AnimatedButton className="!h-[52px] !w-full !rounded-none !bg-white !px-3 !text-secondary !shadow-none transition-colors duration-200 hover:!bg-gray-200 hover:!text-secondary md:!h-[58px] md:!px-4">
                 <span className="whitespace-nowrap text-sm font-bold uppercase tracking-widest md:text-base">
                   Private Dining
                 </span>
               </AnimatedButton>
-              </ScrollRevealItem>
+            </ScrollRevealItem>
           </ScrollRevealStagger>
         </div>
 
@@ -273,7 +259,7 @@ export default function ReserveLane() {
           </ScrollReveal>
 
           <ScrollRevealStagger className="flex w-full flex-col gap-3 md:gap-4">
-              <ScrollRevealItem y={20}>
+            <ScrollRevealItem y={20}>
               <div className="relative group">
                 <div className="relative flex h-[50px] items-center justify-center rounded-none border-2 border-white/50 bg-transparent px-4 transition-colors focus-within:border-secondary md:h-[60px] md:px-6">
                   <input
@@ -286,9 +272,9 @@ export default function ReserveLane() {
                   />
                 </div>
               </div>
-              </ScrollRevealItem>
+            </ScrollRevealItem>
 
-              <ScrollRevealItem y={20}>
+            <ScrollRevealItem y={20}>
               <div ref={eventTypeRef}>
                 <div className="relative group">
                   <div
@@ -343,7 +329,7 @@ export default function ReserveLane() {
                                   setIsEventTypeOpen(false);
                                 }}
                                 className={reserveDropdownItemClass(
-                                  eventType === opt.label
+                                  eventType === opt.label,
                                 )}
                               >
                                 {opt.label}
@@ -356,9 +342,9 @@ export default function ReserveLane() {
                   </AnimatePresence>
                 </div>
               </div>
-              </ScrollRevealItem>
+            </ScrollRevealItem>
 
-              <ScrollRevealItem y={20}>
+            <ScrollRevealItem y={20}>
               <div ref={guestEventRef}>
                 <div className="relative group">
                   <div
@@ -403,7 +389,7 @@ export default function ReserveLane() {
                                     setIsGuestEventOpen(false);
                                   }}
                                   className={reserveDropdownItemClass(
-                                    guestsEvent === i + 1
+                                    guestsEvent === i + 1,
                                   )}
                                 >
                                   {i + 1} {i + 1 === 1 ? "Guest" : "Guests"}
@@ -417,9 +403,9 @@ export default function ReserveLane() {
                   </AnimatePresence>
                 </div>
               </div>
-              </ScrollRevealItem>
+            </ScrollRevealItem>
 
-              <ScrollRevealItem y={20}>
+            <ScrollRevealItem y={20}>
               <div className="relative">
                 <label className="group relative flex h-[50px] cursor-pointer items-center justify-center rounded-none border-2 border-white/50 bg-transparent px-4 text-center transition-colors focus-within:border-secondary md:h-[60px]">
                   <div className="w-full text-center">
@@ -449,15 +435,15 @@ export default function ReserveLane() {
                   />
                 </label>
               </div>
-              </ScrollRevealItem>
+            </ScrollRevealItem>
 
-              <ScrollRevealItem y={20}>
+            <ScrollRevealItem y={20}>
               <AnimatedButton className="!h-[52px] !w-full !rounded-none !bg-white !px-3 !text-secondary !shadow-none transition-colors duration-200 hover:!bg-gray-200 hover:!text-secondary md:!h-[58px] md:!px-4">
                 <span className="whitespace-nowrap text-sm font-bold uppercase tracking-widest md:text-base">
                   Book an Event
                 </span>
               </AnimatedButton>
-              </ScrollRevealItem>
+            </ScrollRevealItem>
           </ScrollRevealStagger>
         </div>
       </div>

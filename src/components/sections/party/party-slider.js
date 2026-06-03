@@ -12,34 +12,44 @@ import "swiper/css/pagination";
 const partyData = [
   {
     title: "Kids Parties",
-    description: "Our bowling parties for kids are fun and easy to plan! Design the perfect birthday party for your kids, their friends, and yourself.",
-    image: "https://images.unsplash.com/photo-1544144433-d50aff500b91?q=80&w=2000&auto=format&fit=crop",
-    cta: "Explore Kids Parties"
+    description:
+      "Our bowling parties for kids are fun and easy to plan! Design the perfect birthday party for your kids, their friends, and yourself.",
+    image:
+      "https://images.unsplash.com/photo-1544144433-d50aff500b91?q=80&w=2000&auto=format&fit=crop",
+    cta: "Explore Kids Parties",
   },
   {
     title: "Teen Parties",
-    description: "Bowl on blacklight lanes, relax on your own reserved lane, and dig into insta-worthy treats perfect for teen birthdays!",
-    image: "https://images.unsplash.com/photo-1517263904808-5dc91e3e7044?q=80&w=1976&auto=format&fit=crop",
-    cta: "Explore Teen Parties"
+    description:
+      "Bowl on blacklight lanes, relax on your own reserved lane, and dig into insta-worthy treats perfect for teen birthdays!",
+    image:
+      "https://images.unsplash.com/photo-1517263904808-5dc91e3e7044?q=80&w=1976&auto=format&fit=crop",
+    cta: "Explore Teen Parties",
   },
   {
     title: "Corporate Events",
-    description: "Elevate your next corporate outing! We make planning office parties and corporate events easy and completely stress-free.",
-    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=2070&auto=format&fit=crop",
-    cta: "Explore Corporate Events"
+    description:
+      "Elevate your next corporate outing! We make planning office parties and corporate events easy and completely stress-free.",
+    image:
+      "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=2070&auto=format&fit=crop",
+    cta: "Explore Corporate Events",
   },
   {
     title: "Adult Social Events",
-    description: "The perfect backdrop for every occasion. Birthdays, bachelorette parties, reunions, and any occasion you can think of!",
-    image: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=2000&auto=format&fit=crop",
-    cta: "Explore Adult Social Events"
+    description:
+      "The perfect backdrop for every occasion. Birthdays, bachelorette parties, reunions, and any occasion you can think of!",
+    image:
+      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=2000&auto=format&fit=crop",
+    cta: "Explore Adult Social Events",
   },
   {
     title: "Contact a Planner",
-    description: "Get in touch with our expert party planners and let us bring your event to life! We handle all the details for you.",
-    image: "https://images.unsplash.com/photo-1520333789090-1afc82db536a?q=80&w=2071&auto=format&fit=crop",
-    cta: "Contact an Event Planner"
-  }
+    description:
+      "Get in touch with our expert party planners and let us bring your event to life! We handle all the details for you.",
+    image:
+      "https://images.unsplash.com/photo-1520333789090-1afc82db536a?q=80&w=2071&auto=format&fit=crop",
+    cta: "Contact an Event Planner",
+  },
 ];
 
 const PartySlider = () => {
@@ -79,7 +89,7 @@ const PartySlider = () => {
             navigation={{ prevEl: ".party-prev", nextEl: ".party-next" }}
             breakpoints={{
               640: { slidesPerView: 2 },
-              1024: { slidesPerView: 3 }
+              1024: { slidesPerView: 3 },
             }}
             className="pb-12"
           >

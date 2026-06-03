@@ -7,6 +7,7 @@ import {
   ScrollRevealItem,
   ScrollRevealStagger,
 } from "@/components/ui/scroll-reveal";
+import { HOME_NAV_SECTIONS } from "@/lib/scrollToSection";
 
 const products = [
   {
@@ -45,7 +46,10 @@ const products = [
 
 const ExperienceShop = () => {
   return (
-    <section className="min-w-0 overflow-hidden bg-white pb-10 pt-4 font-sans text-[#1a1a1a] md:pb-16 md:pt-6">
+    <section
+      id={HOME_NAV_SECTIONS.shop}
+      className="min-w-0 scroll-mt-24 overflow-hidden bg-white pb-10 pt-4 font-sans text-[#1a1a1a] md:pb-16 md:pt-6"
+    >
       <div className="maaleen-container">
         <div className="mb-4 flex flex-col items-start justify-between gap-8 md:mb-8 md:flex-row md:items-end">
           <ScrollReveal>

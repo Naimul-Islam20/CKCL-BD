@@ -12,6 +12,7 @@ import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import { HOME_NAV_SECTIONS } from "@/lib/scrollToSection";
 
 const DEFAULT_MENU_IMAGE =
   "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80&auto=format&fit=crop";
@@ -76,7 +77,10 @@ const EatsDrinks = () => {
   const activeBrand = brandData[activeTab];
 
   return (
-    <section className="min-w-0 overflow-hidden bg-white pb-0 pt-4 font-sans md:pb-0 md:pt-12">
+    <section
+      id={HOME_NAV_SECTIONS.eatDrink}
+      className="min-w-0 scroll-mt-24 overflow-hidden bg-white pb-0 pt-4 font-sans md:pb-0 md:pt-12"
+    >
       <div className="maaleen-container">
         <ScrollReveal className="mb-2 text-center md:mb-4">
           <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-secondary">

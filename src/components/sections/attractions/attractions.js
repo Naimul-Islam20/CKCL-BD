@@ -10,6 +10,7 @@ import {
   ScrollRevealItem,
   ScrollRevealStagger,
 } from "@/components/ui/scroll-reveal";
+import { HOME_NAV_SECTIONS } from "@/lib/scrollToSection";
 
 const attractions = [
   {
@@ -52,7 +53,10 @@ const attractions = [
 
 export default function Attractions() {
   return (
-    <section className="min-w-0 overflow-hidden bg-[#f9f9f9] py-6 md:py-10">
+    <section
+      id={HOME_NAV_SECTIONS.gaming}
+      className="min-w-0 scroll-mt-24 overflow-hidden bg-[#f9f9f9] py-6 md:py-10"
+    >
       <div className="maaleen-container">
         <ScrollReveal className="mb-3 text-center md:mb-6">
           <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-secondary">

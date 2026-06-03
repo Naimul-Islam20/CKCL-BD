@@ -67,11 +67,17 @@ optgroup {
   }
 
   .nav-menu-item--mobile {
-    @apply rounded-lg border-[1.5px] border-gray-300;
+    @apply relative flex h-auto min-h-0 w-full flex-none flex-col items-stretch self-start rounded-lg border-[1.5px] border-gray-300;
   }
 
   .nav-menu-item--mobile.nav-menu-item--active {
     @apply border-primary bg-primary;
+  }
+
+  .nav-menu-item--mobile > a,
+  .nav-menu-item--mobile > button,
+  .nav-menu-item--mobile > span {
+    @apply w-full px-3 py-2.5;
   }
 }
 

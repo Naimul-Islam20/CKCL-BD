@@ -9,6 +9,7 @@ import {
   ScrollRevealItem,
   ScrollRevealStagger,
 } from "@/components/ui/scroll-reveal";
+import { HOME_NAV_SECTIONS } from "@/lib/scrollToSection";
 
 const features = [
   {
@@ -35,7 +36,10 @@ const features = [
 
 export default function SummerPass() {
   return (
-    <section className="min-w-0 overflow-hidden border-t border-gray-100 bg-white py-6 md:py-12 lg:py-16">
+    <section
+      id={HOME_NAV_SECTIONS.festivals}
+      className="min-w-0 scroll-mt-24 overflow-hidden border-t border-gray-100 bg-white py-6 md:py-12 lg:py-16"
+    >
       <div className="maaleen-container">
         <div className="grid grid-cols-1 items-stretch gap-0 overflow-hidden rounded-lg bg-primary lg:grid-cols-2">
           <ScrollReveal className="relative order-1 h-[220px] min-h-[220px] overflow-hidden bg-gray-200 sm:h-[280px] sm:min-h-[280px] md:h-[340px] lg:order-2 lg:min-h-[420px] lg:h-auto" y={40}>

@@ -10,7 +10,11 @@ import { AnimatePresence, motion } from "framer-motion";
 
 import { useDemoCustomer } from "@/context/DemoCustomerContext";
 import { isNavItemActive, pathMatches } from "@/lib/navActive";
-import { RESERVE_SECTIONS, scrollToSection } from "@/lib/scrollToSection";
+import {
+  HOME_NAV_SECTIONS,
+  RESERVE_SECTIONS,
+  scrollToSection,
+} from "@/lib/scrollToSection";
 
 export default function Header() {
   const { isAuthenticated } = useDemoCustomer();
@@ -29,7 +33,7 @@ export default function Header() {
 
   const closeMobileMenu = useCallback(() => setIsMobileOpen(false), []);
 
-  const handleReserveNav = useCallback(
+  const handleSectionNav = useCallback(
     (e, sectionId) => {
       closeMobileMenu();
       if (isHomePage) {
@@ -38,15 +42,18 @@ export default function Header() {
         scrollToSection(sectionId);
       }
     },
-    [closeMobileMenu, isHomePage]
+    [closeMobileMenu, isHomePage],
   );
 
-  const handleNavClick = useCallback((e, href) => {
-    if (href && href !== "#" && pathMatches(pathname, href)) {
-      e.preventDefault();
-    }
-    closeMobileMenu();
-  }, [closeMobileMenu, pathname]);
+  const handleNavClick = useCallback(
+    (e, href) => {
+      if (href && href !== "#" && pathMatches(pathname, href)) {
+        e.preventDefault();
+      }
+      closeMobileMenu();
+    },
+    [closeMobileMenu, pathname],
+  );
 
   useEffect(() => {
     setIsMobileOpen(false);
@@ -79,10 +86,34 @@ export default function Header() {
         { name: "Meetings", path: "/meetings" },
       ],
     },
-    { id: 4, menu_name: "Eat & Drink", path: "#", has_child: 0 },
-    { id: 5, menu_name: "Gaming", path: "/gaming", has_child: 0 },
-    { id: 3, menu_name: "kingpin fastivals", path: "#", has_child: 0 },
-    { id: 6, menu_name: "Shop", path: "/shop", has_child: 0 },
+    {
+      id: 4,
+      menu_name: "Eat & Drink",
+      path: "#",
+      sectionId: HOME_NAV_SECTIONS.eatDrink,
+      has_child: 0,
+    },
+    {
+      id: 5,
+      menu_name: "Gaming",
+      path: "#",
+      sectionId: HOME_NAV_SECTIONS.gaming,
+      has_child: 0,
+    },
+    {
+      id: 3,
+      menu_name: "kingpin fastivals",
+      path: "#",
+      sectionId: HOME_NAV_SECTIONS.festivals,
+      has_child: 0,
+    },
+    {
+      id: 6,
+      menu_name: "Shop",
+      path: "#",
+      sectionId: HOME_NAV_SECTIONS.shop,
+      has_child: 0,
+    },
   ];
 
   return (
@@ -115,14 +146,16 @@ export default function Header() {
               )}
               <Link
                 href={`/#${RESERVE_SECTIONS.privateDining}`}
-                onClick={(e) => handleReserveNav(e, RESERVE_SECTIONS.privateDining)}
+                onClick={(e) =>
+                  handleSectionNav(e, RESERVE_SECTIONS.privateDining)
+                }
                 className={simpleHeaderBtn}
               >
                 Private Dining
               </Link>
               <Link
                 href={`/#${RESERVE_SECTIONS.bookEvent}`}
-                onClick={(e) => handleReserveNav(e, RESERVE_SECTIONS.bookEvent)}
+                onClick={(e) => handleSectionNav(e, RESERVE_SECTIONS.bookEvent)}
                 className={simpleHeaderBtn}
               >
                 Book an Event
@@ -160,7 +193,7 @@ export default function Header() {
 
             <div className="hidden lg:flex items-center gap-4 xl:gap-5 shrink-0">
               <nav className="flex items-center justify-end space-x-2 lg:space-x-4 xl:space-x-4 uppercase">
-              {/* 
+                {/* 
               {menus.map((menu) => (
                 <div
                   key={menu.id}
@@ -182,94 +215,111 @@ export default function Header() {
               ))}
               */}
 
-              {navMenus.map((item) => {
-                const active = navReady && isNavItemActive(item, pathname);
-                const canNavigate = item.path && item.path !== "#";
-                const labelClass =
-                  "px-1.5 lg:px-2.5 py-1 text-[15px] xl:text-[17px] font-normal text-white tracking-wide flex items-center gap-1";
-                const label = (
-                  <>
-                    {item.menu_name}
-                    {item.has_child === 1 && (
-                      <FaChevronDown
-                        className={`text-[11px] mt-[2px] transition-transform duration-300 ${openMenu === item.id ? "rotate-180" : ""}`}
-                      />
-                    )}
-                  </>
-                );
-
-                return (
-                <div
-                  key={item.id}
-                  className={`nav-menu-item group ${active ? "nav-menu-item--active" : ""}`}
-                  onMouseEnter={() => item.has_child && setOpenMenu(item.id)}
-                  onMouseLeave={() => item.has_child && setOpenMenu(null)}
-                >
-                  {item.has_child === 1 ? (
-                    <button
-                      type="button"
-                      aria-expanded={openMenu === item.id}
-                      className={`${labelClass} cursor-default bg-transparent border-0`}
-                      onClick={() => setOpenMenu((prev) => (prev === item.id ? null : item.id))}
-                    >
-                      {label}
-                    </button>
-                  ) : canNavigate ? (
-                    <Link
-                      href={item.path}
-                      scroll={!pathMatches(pathname, item.path)}
-                      onClick={(e) => handleNavClick(e, item.path)}
-                      className={labelClass}
-                    >
-                      {label}
-                    </Link>
-                  ) : (
-                    <span className={labelClass}>{label}</span>
-                  )}
-
-                  {/* Dropdown Menu */}
-                  {item.has_child === 1 && (
-                    <AnimatePresence>
-                      {openMenu === item.id && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 10 }}
-                          transition={{ duration: 0.2 }}
-                          className="absolute left-0 top-full z-[100] w-64 pt-2"
-                        >
-                          <div className="overflow-hidden rounded-lg bg-black shadow-2xl">
-                            <div className="flex flex-col divide-y divide-white/15">
-                            {item.child.map((subItem) => {
-                              const subActive =
-                                subItem.path &&
-                                pathMatches(pathname, subItem.path);
-                              return (
-                              <Link
-                                key={subItem.path}
-                                href={subItem.path}
-                                scroll={!subActive}
-                                onClick={(e) => handleNavClick(e, subItem.path)}
-                                className={`block w-full py-2.5 px-4 text-left text-[15px] xl:text-[17px] font-normal tracking-wide no-underline transition-[background-color] duration-200 outline-none hover:no-underline focus-visible:outline-none ${
-                                  subActive
-                                    ? "bg-primary text-white"
-                                    : "text-white/90 hover:bg-white/10 hover:text-white"
-                                }`}
-                              >
-                                {subItem.name}
-                              </Link>
-                              );
-                            })}
-                            </div>
-                          </div>
-                        </motion.div>
+                {navMenus.map((item) => {
+                  const active = navReady && isNavItemActive(item, pathname);
+                  const canNavigate = item.path && item.path !== "#";
+                  const sectionId = item.sectionId;
+                  const labelClass =
+                    "px-1.5 lg:px-2.5 py-1 text-[15px] xl:text-[17px] font-normal text-white tracking-wide flex items-center gap-1";
+                  const label = (
+                    <>
+                      {item.menu_name}
+                      {item.has_child === 1 && (
+                        <FaChevronDown
+                          className={`text-[11px] mt-[2px] transition-transform duration-300 ${openMenu === item.id ? "rotate-180" : ""}`}
+                        />
                       )}
-                    </AnimatePresence>
-                  )}
-                </div>
-                );
-              })}
-            </nav>
+                    </>
+                  );
+
+                  return (
+                    <div
+                      key={item.id}
+                      className={`nav-menu-item group ${active ? "nav-menu-item--active" : ""}`}
+                      onMouseEnter={() =>
+                        item.has_child && setOpenMenu(item.id)
+                      }
+                      onMouseLeave={() => item.has_child && setOpenMenu(null)}
+                    >
+                      {item.has_child === 1 ? (
+                        <button
+                          type="button"
+                          aria-expanded={openMenu === item.id}
+                          className={`${labelClass} cursor-default bg-transparent border-0`}
+                          onClick={() =>
+                            setOpenMenu((prev) =>
+                              prev === item.id ? null : item.id,
+                            )
+                          }
+                        >
+                          {label}
+                        </button>
+                      ) : sectionId ? (
+                        <Link
+                          href={`/#${sectionId}`}
+                          onClick={(e) => handleSectionNav(e, sectionId)}
+                          className={labelClass}
+                        >
+                          {label}
+                        </Link>
+                      ) : canNavigate ? (
+                        <Link
+                          href={item.path}
+                          scroll={!pathMatches(pathname, item.path)}
+                          onClick={(e) => handleNavClick(e, item.path)}
+                          className={labelClass}
+                        >
+                          {label}
+                        </Link>
+                      ) : (
+                        <span className={labelClass}>{label}</span>
+                      )}
+
+                      {/* Dropdown Menu */}
+                      {item.has_child === 1 && (
+                        <AnimatePresence>
+                          {openMenu === item.id && (
+                            <motion.div
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: 10 }}
+                              transition={{ duration: 0.2 }}
+                              className="absolute left-0 top-full z-[100] w-64 pt-2"
+                            >
+                              <div className="overflow-hidden rounded-lg bg-black shadow-2xl">
+                                <div className="flex flex-col divide-y divide-white/15">
+                                  {item.child.map((subItem) => {
+                                    const subActive =
+                                      subItem.path &&
+                                      pathMatches(pathname, subItem.path);
+                                    return (
+                                      <Link
+                                        key={subItem.path}
+                                        href={subItem.path}
+                                        scroll={!subActive}
+                                        onClick={(e) =>
+                                          handleNavClick(e, subItem.path)
+                                        }
+                                        className={`block w-full py-2.5 px-4 text-left text-[15px] xl:text-[17px] font-normal tracking-wide no-underline transition-[background-color] duration-200 outline-none hover:no-underline focus-visible:outline-none ${
+                                          subActive
+                                            ? "bg-primary text-white"
+                                            : "text-white/90 hover:bg-white/10 hover:text-white"
+                                        }`}
+                                      >
+                                        {subItem.name}
+                                      </Link>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      )}
+                    </div>
+                  );
+                })}
+              </nav>
             </div>
 
             <div className="lg:hidden">
