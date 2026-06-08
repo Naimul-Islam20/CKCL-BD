@@ -1,19 +1,12 @@
-export const RESERVE_SECTIONS = {
-  privateDining: "private-dining",
-  bookEvent: "book-an-event",
-};
-
 export const HOME_NAV_SECTIONS = {
-  eatDrink: "eat-drink",
-  gaming: "gaming",
-  festivals: "kingpin-festivals",
-  shop: "shop",
+  facilities: "facilities",
+  ourMembers: "our-members",
+  gallery: "gallery",
+  foundingCommittee: "founding-committee",
+  newsEvents: "news-events",
 };
 
-export const ALL_HOME_SECTION_IDS = [
-  ...Object.values(RESERVE_SECTIONS),
-  ...Object.values(HOME_NAV_SECTIONS),
-];
+export const ALL_HOME_SECTION_IDS = [...Object.values(HOME_NAV_SECTIONS)];
 
 export function scrollToSection(
   id,

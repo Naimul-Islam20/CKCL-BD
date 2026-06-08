@@ -4,8 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { FiHome, FiArrowLeft } from "react-icons/fi";
-import { RESERVE_SECTIONS } from "@/lib/scrollToSection";
-
 const EASE = [0.16, 1, 0.3, 1];
 
 const floatingPins = [
@@ -155,11 +153,11 @@ export default function NotFound() {
             Back to Home
           </Link>
           <Link
-            href={`/#${RESERVE_SECTIONS.privateDining}`}
+            href="/contact-us"
             className="btn-secondary inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-xl border border-white/20 px-6 text-sm font-bold uppercase tracking-widest sm:flex-initial"
           >
             <FiArrowLeft className="text-base" />
-            Reserve Now
+            Contact Us
           </Link>
         </motion.div>
 

@@ -2,19 +2,16 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { FaChevronDown, FaBars } from "react-icons/fa";
+import { SOCIAL_LINKS } from "@/lib/socialLinks";
 import MobileMenu from "./mobileMenu";
 import { AnimatePresence, motion } from "framer-motion";
 
 import { useDemoCustomer } from "@/context/DemoCustomerContext";
 import { isNavItemActive, pathMatches } from "@/lib/navActive";
-import {
-  HOME_NAV_SECTIONS,
-  RESERVE_SECTIONS,
-  scrollToSection,
-} from "@/lib/scrollToSection";
+import { scrollToSection } from "@/lib/scrollToSection";
+import ClubLogo from "@/components/ui/club-logo";
 
 export default function Header() {
   const { isAuthenticated } = useDemoCustomer();
@@ -25,7 +22,8 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [navReady, setNavReady] = useState(false);
 
-  const hasHeaderBg = !isHomePage || isScrolled || isMobileOpen;
+  const showTopRow = !isScrolled && !isMobileOpen;
+  const headerShadow = isScrolled || isMobileOpen;
 
   useEffect(() => {
     setNavReady(true);
@@ -61,7 +59,7 @@ export default function Header() {
 
   useEffect(() => {
     const onScroll = () => {
-      setIsScrolled(window.scrollY > 32);
+      setIsScrolled(window.scrollY > 40);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -70,163 +68,110 @@ export default function Header() {
 
   const simpleHeaderBtn =
     "btn-primary inline-flex min-w-0 shrink-0 items-center justify-center rounded-lg px-2 py-1 text-xs font-bold uppercase tracking-widest xl:text-sm";
+  const simpleHeaderBtnSecondary =
+    "btn-secondary inline-flex min-w-0 shrink-0 items-center justify-center rounded-lg px-2 py-1 text-xs font-bold uppercase tracking-widest xl:text-sm";
+  const headerSocialBtn =
+    "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-gray-50 text-secondary transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white";
 
-  // New Menu Items
   const navMenus = [
     { id: 1, menu_name: "Home", path: "/", has_child: 0 },
-    {
-      id: 2,
-      menu_name: "Parties & Events",
-      path: "#",
-      has_child: 1,
-      child: [
-        { name: "Birthday Parties", path: "/birthday-parties" },
-        { name: "Class Party", path: "/class-party" },
-        { name: "Work Gatherings", path: "/work-gatherings" },
-        { name: "Meetings", path: "/meetings" },
-      ],
-    },
-    {
-      id: 4,
-      menu_name: "Eat & Drink",
-      path: "#",
-      sectionId: HOME_NAV_SECTIONS.eatDrink,
-      has_child: 0,
-    },
-    {
-      id: 5,
-      menu_name: "Gaming",
-      path: "#",
-      sectionId: HOME_NAV_SECTIONS.gaming,
-      has_child: 0,
-    },
-    {
-      id: 3,
-      menu_name: "kingpin fastivals",
-      path: "#",
-      sectionId: HOME_NAV_SECTIONS.festivals,
-      has_child: 0,
-    },
-    {
-      id: 6,
-      menu_name: "Shop",
-      path: "#",
-      sectionId: HOME_NAV_SECTIONS.shop,
-      has_child: 0,
-    },
+    { id: 2, menu_name: "About us", path: "/about-us", has_child: 0 },
+    { id: 3, menu_name: "Facilities", path: "/facilities", has_child: 0 },
+    { id: 4, menu_name: "Membership", path: "/membership", has_child: 0 },
+    { id: 5, menu_name: "Media Center", path: "/media-center", has_child: 0 },
+    { id: 6, menu_name: "Resource", path: "/resource", has_child: 0 },
+    { id: 7, menu_name: "Contact Us", path: "/contact-us", has_child: 0 },
   ];
+
+  const headerHeightClass = isScrolled
+    ? "h-14 sm:h-[3.75rem]"
+    : "h-[4.25rem] sm:h-20 lg:h-[6.5rem]";
+
+  const logoSizeClass = isScrolled
+    ? "h-9 sm:h-10"
+    : "h-12 sm:h-14 lg:h-[4.5rem]";
 
   return (
     <>
       <header
-        className={`sticky top-0 z-50 py-1 text-white transition-[background-color,box-shadow] duration-300 md:py-2 ${
-          hasHeaderBg ? "bg-black shadow-md" : "bg-transparent shadow-none"
+        className={`fixed top-0 left-0 right-0 z-50 bg-white text-secondary transition-[height,box-shadow] duration-300 ease-in-out ${headerHeightClass} ${
+          headerShadow ? "shadow-sm" : ""
         }`}
       >
-        <div className="maaleen-container flex flex-col gap-1 md:gap-1.5">
-          {/* Top row: desktop only — Sign In · Private Dining · Book an Event · Hotline */}
-          <div className="hidden w-full flex-col items-end gap-1.5 py-0.5 lg:flex lg:min-h-[32px] lg:gap-2">
-            <div className="flex w-full flex-wrap items-center justify-end gap-2 shrink-0">
-              {isAuthenticated ? (
-                <Link
-                  href="/dashboard"
-                  onClick={closeMobileMenu}
-                  className={simpleHeaderBtn}
-                >
-                  Dashboard
-                </Link>
-              ) : (
-                <Link
-                  href="/login"
-                  onClick={closeMobileMenu}
-                  className={simpleHeaderBtn}
-                >
-                  Sign In
-                </Link>
-              )}
-              <Link
-                href={`/#${RESERVE_SECTIONS.privateDining}`}
-                onClick={(e) =>
-                  handleSectionNav(e, RESERVE_SECTIONS.privateDining)
-                }
-                className={simpleHeaderBtn}
-              >
-                Private Dining
-              </Link>
-              <Link
-                href={`/#${RESERVE_SECTIONS.bookEvent}`}
-                onClick={(e) => handleSectionNav(e, RESERVE_SECTIONS.bookEvent)}
-                className={simpleHeaderBtn}
-              >
-                Book an Event
-              </Link>
-              <span className="ml-6 md:ml-8 text-xs xl:text-sm font-normal uppercase tracking-wide text-white whitespace-nowrap tabular-nums shrink-0">
-                Hotline:{" "}
-                <a
-                  href="tel:+8801822007691"
-                  className="text-white no-underline"
-                >
-                  01822007691
-                </a>
-              </span>
-            </div>
-          </div>
+        <div className="maaleen-container flex h-full gap-3 sm:gap-4">
+          <ClubLogo
+            onClick={closeMobileMenu}
+            className={logoSizeClass}
+          />
 
-          {/* Main row: logo left · nav */}
-          <div className="w-full flex items-center justify-between min-h-[48px] md:min-h-[56px]">
-            <div className="select-none shrink-0">
-              <Link
-                href="/"
-                onClick={closeMobileMenu}
-                className="relative block leading-none"
-              >
-                <Image
-                  src="/KingPin-Logo-White.png"
-                  alt="Kingpin"
-                  width={280}
-                  height={91}
-                  className="h-10 w-auto sm:h-11 md:h-12 lg:h-14 max-w-[200px] sm:max-w-[228px] lg:max-w-[280px] object-contain object-left"
-                  priority
-                />
-              </Link>
-            </div>
-
-            <div className="hidden lg:flex items-center gap-4 xl:gap-5 shrink-0">
-              <nav className="flex items-center justify-end space-x-2 lg:space-x-4 xl:space-x-4 uppercase">
-                {/* 
-              {menus.map((menu) => (
-                <div
-                  key={menu.id}
-                  className="relative"
-                  onMouseEnter={() => setOpenMenu(menu.id)}
-                  onMouseLeave={() => setOpenMenu(null)}
-                >
-                  <Link
-                    href={menu.path && menu.path !== "" ? menu.path : "#"}
-                    className="flex items-center gap-1 px-2 py-2 text-white hover:text-[#C27D2A] transition"
-                  >
-                    {menu.menu_name}
-                    {menu.has_child === 1 && (
-                      <FaChevronDown className="text-[10px] mt-[2px]" />
-                    )}
-                  </Link>
-                  ...
+          <div className="flex min-w-0 flex-1 flex-col justify-center">
+            {/* Top row — social + auth, hides on scroll */}
+            <div
+              className={`hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out lg:block ${
+                showTopRow ? "max-h-9 opacity-100" : "max-h-0 opacity-0"
+              }`}
+              aria-hidden={!showTopRow}
+            >
+              <div className="flex h-9 items-center justify-end gap-2">
+                <div className="flex items-center gap-1.5">
+                  {SOCIAL_LINKS.map(({ Icon, href, label }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className={headerSocialBtn}
+                    >
+                      <Icon className="text-sm" />
+                    </a>
+                  ))}
                 </div>
-              ))}
-              */}
+                {isAuthenticated ? (
+                  <Link
+                    href="/dashboard"
+                    onClick={closeMobileMenu}
+                    className={simpleHeaderBtn}
+                  >
+                    Dashboard
+                  </Link>
+                ) : (
+                  <>
+                    <Link
+                      href="/login"
+                      onClick={closeMobileMenu}
+                      className={simpleHeaderBtn}
+                    >
+                      Sign In
+                    </Link>
+                    <Link
+                      href="/signup"
+                      onClick={closeMobileMenu}
+                      className={simpleHeaderBtnSecondary}
+                    >
+                      New Member
+                    </Link>
+                  </>
+                )}
+              </div>
+            </div>
 
+            {/* Menu row */}
+            <div className="flex min-h-0 flex-1 items-center justify-end">
+              <nav className="hidden items-center gap-1 uppercase lg:flex lg:gap-2 xl:gap-2.5">
                 {navMenus.map((item) => {
                   const active = navReady && isNavItemActive(item, pathname);
                   const canNavigate = item.path && item.path !== "#";
                   const sectionId = item.sectionId;
-                  const labelClass =
-                    "px-1.5 lg:px-2.5 py-1 text-[15px] xl:text-[17px] font-normal text-white tracking-wide flex items-center gap-1";
+                  const labelClass = `flex items-center gap-1 px-1.5 py-1 text-[15px] font-normal tracking-wide lg:px-2 xl:text-[17px] ${
+                    active ? "text-white" : "text-secondary"
+                  }`;
                   const label = (
                     <>
                       {item.menu_name}
                       {item.has_child === 1 && (
                         <FaChevronDown
-                          className={`text-[11px] mt-[2px] transition-transform duration-300 ${openMenu === item.id ? "rotate-180" : ""}`}
+                          className={`mt-[2px] text-[11px] transition-transform duration-300 ${openMenu === item.id ? "rotate-180" : ""}`}
                         />
                       )}
                     </>
@@ -245,7 +190,7 @@ export default function Header() {
                         <button
                           type="button"
                           aria-expanded={openMenu === item.id}
-                          className={`${labelClass} cursor-default bg-transparent border-0`}
+                          className={`${labelClass} cursor-default border-0 bg-transparent`}
                           onClick={() =>
                             setOpenMenu((prev) =>
                               prev === item.id ? null : item.id,
@@ -275,7 +220,6 @@ export default function Header() {
                         <span className={labelClass}>{label}</span>
                       )}
 
-                      {/* Dropdown Menu */}
                       {item.has_child === 1 && (
                         <AnimatePresence>
                           {openMenu === item.id && (
@@ -300,7 +244,7 @@ export default function Header() {
                                         onClick={(e) =>
                                           handleNavClick(e, subItem.path)
                                         }
-                                        className={`block w-full py-2.5 px-4 text-left text-[15px] xl:text-[17px] font-normal tracking-wide no-underline transition-[background-color] duration-200 outline-none hover:no-underline focus-visible:outline-none ${
+                                        className={`block w-full px-4 py-2.5 text-left text-[15px] font-normal tracking-wide no-underline outline-none transition-[background-color] duration-200 hover:no-underline focus-visible:outline-none xl:text-[17px] ${
                                           subActive
                                             ? "bg-primary text-white"
                                             : "text-white/90 hover:bg-white/10 hover:text-white"
@@ -320,13 +264,11 @@ export default function Header() {
                   );
                 })}
               </nav>
-            </div>
 
-            <div className="lg:hidden">
               <button
                 type="button"
                 onClick={() => setIsMobileOpen(true)}
-                className="flex items-center justify-center p-2 text-white"
+                className="flex items-center justify-center p-2 text-secondary lg:hidden"
                 aria-label="Open menu"
               >
                 <FaBars size={23} />
@@ -336,7 +278,11 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile Sidebar Menu */}
+      <div
+        className={`transition-[height] duration-300 ease-in-out ${headerHeightClass}`}
+        aria-hidden="true"
+      />
+
       <MobileMenu
         isOpen={isMobileOpen}
         onClose={closeMobileMenu}

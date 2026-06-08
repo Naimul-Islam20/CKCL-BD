@@ -12,8 +12,9 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title: "kingpin",
-  description: "kingpin Group of Companies",
+  title: "CKCL | Entertainment Club",
+  description:
+    "CKCL Entertainment Club — dining, leisure, events, and member facilities in Chattogram.",
 };
 
 export default function RootLayout({ children }) {

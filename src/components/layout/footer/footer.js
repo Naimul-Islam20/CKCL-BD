@@ -1,74 +1,34 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-  FaYoutube,
-} from "react-icons/fa";
-import {
-  ScrollReveal,
-  ScrollRevealItem,
-  ScrollRevealStagger,
-} from "@/components/ui/scroll-reveal";
+import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { SOCIAL_LINKS } from "@/lib/socialLinks";
+import ClubLogo from "@/components/ui/club-logo";
 
-const SOCIAL_LINKS = [
-  {
-    Icon: FaFacebookF,
-    href: "https://www.facebook.com/Kingpin",
-    label: "Facebook",
-  },
-  {
-    Icon: FaInstagram,
-    href: "https://www.instagram.com/kingpin_play/",
-    label: "Instagram",
-  },
-  {
-    Icon: FaLinkedinIn,
-    href: "https://www.linkedin.com/company/kingpin",
-    label: "LinkedIn",
-  },
-  {
-    Icon: FaYoutube,
-    href: "https://www.youtube.com/user/KingpinBowlingAus",
-    label: "YouTube",
-  },
-];
-
-const COMPANY_LINKS = [
-  { label: "Blog", href: "/blog" },
-  { label: "Careers", href: "/careers" },
-  { label: "Press", href: "/press" },
-  { label: "Investors", href: "/investors" },
+const QUICK_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "About us", href: "/about-us" },
+  { label: "Facilities", href: "/facilities" },
+  { label: "Membership", href: "/membership" },
+  { label: "Media Center", href: "/media-center" },
+  { label: "Resource", href: "/resource" },
+  { label: "Notices", href: "/notices" },
+  { label: "Contact Us", href: "/contact-us" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="w-full overflow-hidden bg-secondary text-white">
-      <div className="maaleen-container pt-12 pb-0 md:pt-16">
-        <ScrollRevealStagger
-          className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6 "
-          stagger={0.14}
-        >
-          <ScrollRevealItem y={28}>
-          <div className="flex flex-col gap-5">
-            <Link href="/" className="inline-block w-fit">
-              <Image
-                src="/KingPin-Logo-White.png"
-                alt="Kingpin"
-                width={280}
-                height={91}
-                className="h-14 w-auto object-contain object-left sm:h-16 md:h-[4.5rem]"
-              />
-            </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-white/70">
-              Kingpin is your ultimate destination for high-energy entertainment
-              and premium hospitality — bowling, gaming, dining, and
-              unforgettable experiences for everyone.
+    <footer className="border-t-4 border-primary bg-white">
+      <div className="maaleen-container py-12 md:py-14">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <ClubLogo className="h-12 sm:h-14" />
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-black/60">
+              Chittagong Khulshi Club Ltd. — dining, leisure, events, and member
+              facilities in Chattogram.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-2">
               {SOCIAL_LINKS.map(({ Icon, href, label }) => (
                 <Link
                   key={label}
@@ -76,84 +36,76 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition-colors duration-200 hover:border-primary hover:bg-primary-hover hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-gray-50 text-secondary transition-colors hover:border-primary hover:bg-primary hover:text-white"
                 >
-                  <Icon className="text-base" />
+                  <Icon className="text-sm" />
                 </Link>
               ))}
             </div>
           </div>
-          </ScrollRevealItem>
 
-          <ScrollRevealItem y={28}>
-          <div className="flex flex-col gap-5">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-white md:text-base">
-              Contact
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-bold uppercase tracking-[0.25em] text-primary">
+              Quick Links
             </h3>
-            <div>
-              <p className="mb-2 text-sm font-bold text-white md:text-base">
-                Address
-              </p>
-              <address className="not-italic text-sm leading-relaxed text-white/70 md:text-base">
-                Shahid Saifuddin Khaled Road, Stadium Chattar
-                <br />
-                Chattogram, Bangladesh-4000
-              </address>
-            </div>
-            <div>
-              <p className="mb-2 text-sm font-bold text-white md:text-base">
-                Phone number
-              </p>
-              <a
-                href="tel:+8801822007691"
-                className="text-sm text-white/70 transition-colors hover:text-primary md:text-base"
-              >
-                01822-007691
-              </a>
-            </div>
-            <div>
-              <p className="mb-2 text-sm font-bold text-white md:text-base">
-                Email
-              </p>
-              <a
-                href="mailto:info@kingpin.com"
-                className="text-sm text-white/70 transition-colors hover:text-primary md:text-base"
-              >
-                info@kingpin.com
-              </a>
-            </div>
-          </div>
-          </ScrollRevealItem>
-
-          <ScrollRevealItem y={28}>
-          <div className="flex flex-col gap-5">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-white md:text-base">
-              Company
-            </h3>
-            <nav className="flex flex-col gap-4">
-              {COMPANY_LINKS.map(({ label, href }) => (
+            <nav className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5">
+              {QUICK_LINKS.map(({ label, href }) => (
                 <Link
                   key={label}
                   href={href}
-                  className="text-sm text-white/70 transition-colors hover:text-primary md:text-base"
+                  className="text-sm text-secondary/80 transition-colors hover:text-primary"
                 >
                   {label}
                 </Link>
               ))}
             </nav>
           </div>
-          </ScrollRevealItem>
-        </ScrollRevealStagger>
-      </div>
 
-      <div className="mt-10 w-full border-t border-white/10 md:mt-12">
-        <div className="maaleen-container pt-4 pb-3 md:pt-5 md:pb-4">
-          <ScrollReveal y={16}>
-            <p className="text-center text-sm text-white/50 md:text-base">
-              © 2026 Kingpin. All Rights Reserved.
-            </p>
-          </ScrollReveal>
+          <div className="lg:col-span-4">
+            <h3 className="text-xs font-bold uppercase tracking-[0.25em] text-primary">
+              Contact
+            </h3>
+            <address className="mt-4 space-y-4 text-sm not-italic text-secondary/80">
+              <p className="flex gap-3">
+                <FiMapPin className="mt-0.5 shrink-0 text-primary" />
+                <span>
+                  Shahid Saifuddin Khaled Road
+                  <br />
+                  Stadium Chattar, Chattogram 4000
+                </span>
+              </p>
+              <p className="flex items-center gap-3">
+                <FiPhone className="shrink-0 text-primary" />
+                <a
+                  href="tel:+8801822007691"
+                  className="transition-colors hover:text-primary"
+                >
+                  01822-007691
+                </a>
+              </p>
+              <p className="flex items-center gap-3">
+                <FiMail className="shrink-0 text-primary" />
+                <a
+                  href="mailto:info@ckcl.org"
+                  className="transition-colors hover:text-primary"
+                >
+                  info@ckcl.org
+                </a>
+              </p>
+            </address>
+          </div>
         </div>
+
+        <ScrollReveal>
+          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gray-100 pt-6 sm:flex-row">
+            <p className="text-xs text-black/45">
+              © 2026 Chittagong Khulshi Club Ltd. All rights reserved.
+            </p>
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-black/35">
+              Eat · Play · Relax
+            </p>
+          </div>
+        </ScrollReveal>
       </div>
     </footer>
   );

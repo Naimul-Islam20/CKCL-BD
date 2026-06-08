@@ -3,26 +3,18 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { 
-  HiOutlineSquares2X2, 
-  HiOutlineCalendarDays, 
-  HiOutlineTicket, 
-  HiOutlineCake, 
-  HiOutlineCreditCard,
+import {
+  HiOutlineSquares2X2,
   HiOutlineUser,
   HiOutlineArrowLeftOnRectangle,
   HiBars3BottomLeft,
-  HiXMark
+  HiXMark,
 } from "react-icons/hi2";
 import { useState, useEffect } from "react";
 import { useDemoCustomer } from "@/context/DemoCustomerContext";
 
 const NAV_ITEMS = [
   { name: "Dashboard Overview", href: "/dashboard", icon: HiOutlineSquares2X2 },
-  { name: "Event Booking", href: "/dashboard/event", icon: HiOutlineCake },
-  { name: "Dining Booking", href: "/dashboard/dining", icon: HiOutlineCalendarDays },
-  { name: "Arcade Booking", href: "/dashboard/arcade", icon: HiOutlineTicket },
-  { name: "Membership", href: "/dashboard/membership", icon: HiOutlineCreditCard },
 ];
 
 const SECONDARY_NAV = [
@@ -60,7 +52,7 @@ export default function DashboardSidebar() {
           <button
             type="button"
             onClick={() => setIsMobileOpen(true)}
-            className="rounded-xl border border-primary bg-white p-2.5 text-primary  transition-colors hover:text-primary/80"
+            className="rounded-xl border border-primary bg-white p-2.5 text-primary transition-colors hover:text-primary/80"
             aria-label="Open menu"
             aria-expanded={false}
           >
@@ -89,7 +81,7 @@ export default function DashboardSidebar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsMobileOpen(false)}
-            className="fixed inset-0 bg-slate-900/20 backdrop-blur-[2px] z-40 lg:hidden"
+            className="fixed inset-0 z-40 bg-slate-900/20 backdrop-blur-[2px] lg:hidden"
           />
         )}
       </AnimatePresence>
@@ -119,13 +111,16 @@ export default function DashboardSidebar() {
                   <Link
                     key={item.name}
                     href={item.href}
-                    className={`flex items-center gap-3 rounded-lg px-3 py-2.5 font-semibold transition-all duration-200
-                      ${isActive 
-                        ? "bg-primary text-white" 
-                        : "text-white/85 hover:bg-white/10 hover:text-white"}
-                    `}
+                    className={`flex items-center gap-3 rounded-lg px-3 py-2.5 font-semibold transition-all duration-200 ${
+                      isActive
+                        ? "bg-primary text-white"
+                        : "text-white/85 hover:bg-white/10 hover:text-white"
+                    }`}
                   >
-                    <item.icon size={22} className={`${isActive ? "text-white" : "text-white/60"} shrink-0`} />
+                    <item.icon
+                      size={22}
+                      className={`${isActive ? "text-white" : "text-white/60"} shrink-0`}
+                    />
                     <span className="text-base font-semibold">{item.name}</span>
                   </Link>
                 );
@@ -144,13 +139,16 @@ export default function DashboardSidebar() {
                   <Link
                     key={item.name}
                     href={item.href}
-                    className={`flex items-center gap-3 rounded-lg px-3 py-2.5 font-semibold transition-all duration-200
-                      ${isActive 
-                        ? "bg-primary text-white" 
-                        : "text-white/85 hover:bg-white/10 hover:text-white"}
-                    `}
+                    className={`flex items-center gap-3 rounded-lg px-3 py-2.5 font-semibold transition-all duration-200 ${
+                      isActive
+                        ? "bg-primary text-white"
+                        : "text-white/85 hover:bg-white/10 hover:text-white"
+                    }`}
                   >
-                    <item.icon size={22} className={`${isActive ? "text-white" : "text-white/60"} shrink-0`} />
+                    <item.icon
+                      size={22}
+                      className={`${isActive ? "text-white" : "text-white/60"} shrink-0`}
+                    />
                     <span className="text-base font-semibold">{item.name}</span>
                   </Link>
                 );
@@ -160,8 +158,13 @@ export default function DashboardSidebar() {
                 onClick={handleLogout}
                 className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 font-semibold text-[#f61703] transition-all duration-200 hover:bg-[#f61703]/15 hover:text-[#f61703]"
               >
-                <HiOutlineArrowLeftOnRectangle size={22} className="shrink-0 text-[#f61703]" />
-                <span className="text-base font-semibold text-[#f61703]">Log out</span>
+                <HiOutlineArrowLeftOnRectangle
+                  size={22}
+                  className="shrink-0 text-[#f61703]"
+                />
+                <span className="text-base font-semibold text-[#f61703]">
+                  Log out
+                </span>
               </button>
             </nav>
           </div>

@@ -9,9 +9,13 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: #f61703;
-  --color-primary-hover: color-mix(in srgb, #f61703 80%, black);
+  --color-primary-hover: color-mix(in srgb, #f61703 82%, black);
   --color-secondary: #000000;
-  --color-secondary-hover: color-mix(in srgb, #000000 75%, white);
+  --color-secondary-hover: #1a1a1a;
+  --color-club-green: #000000;
+  --color-club-green-light: #333333;
+  --color-club-cream: #f9f9f9;
+  --color-club-gold: #c27d2a;
   --font-sans: var(--font-poppins);
   --font-mono: var(--font-poppins);
 }
@@ -43,6 +47,30 @@ optgroup {
 }
 
 @layer components {
+  .maaleen-container {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 100%;
+    padding-inline: 0.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .maaleen-container {
+      padding-inline: 1rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .maaleen-container {
+      max-width: 86rem;
+      padding-inline: 2rem;
+    }
+  }
+
+  .club-section {
+    @apply w-full min-w-0 scroll-mt-24 py-10 md:py-14;
+  }
+
   .btn-primary {
     @apply bg-primary text-white transition-colors duration-200;
   }
@@ -57,203 +85,89 @@ optgroup {
     background-color: var(--color-secondary-hover);
   }
 
-  /* Header nav — explicit classes so production/Vercel always ship active styles */
   .nav-menu-item {
-    @apply relative flex h-full items-center rounded-lg border-[1.5px] border-white;
+    @apply relative flex h-full items-center rounded-lg;
   }
 
   .nav-menu-item--active {
-    @apply border-primary bg-primary;
+    @apply bg-primary;
   }
 
   .nav-menu-item--mobile {
-    @apply relative flex h-auto min-h-0 w-full flex-none flex-col items-stretch self-start rounded-lg border-[1.5px] border-gray-300;
+    @apply relative flex h-auto min-w-0 w-full flex-none flex-col items-stretch self-start rounded-lg;
   }
 
   .nav-menu-item--mobile.nav-menu-item--active {
-    @apply border-primary bg-primary;
+    @apply bg-primary;
   }
 
   .nav-menu-item--mobile > a,
   .nav-menu-item--mobile > button,
   .nav-menu-item--mobile > span {
-    @apply w-full px-3 py-2.5;
+    @apply w-full px-2.5 py-2.5;
   }
-}
 
-.wave-container {
-  position: relative;
-  width: 100%;
-  height: 200px;
-  overflow: hidden;
-}
-
-input[type="date"]::-webkit-calendar-picker-indicator {
-  display: none;
-  -webkit-appearance: none;
-  appearance: none;
-}
-input[type="date"]::-moz-calendar-picker-indicator {
-  display: none;
-}
-
-.swiper-pagination-bullet {
-  background: #b8b3b3 !important; /* inactive dot */
-  opacity: 0.5 !important;
-}
-
-.swiper-pagination-bullet-active {
-  background: var(--color-primary) !important; /* active dot */
-  opacity: 1 !important;
-}
-
-/* Dropdown Animation */
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
+  .swiper-nav-btn {
+    @apply flex h-10 w-10 items-center justify-center border border-gray-100 bg-white/90 text-black shadow-md transition-colors hover:border-gray-300 hover:bg-white sm:h-12 sm:w-12;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .hero-swiper .swiper-slide-active .hero-slide-img {
+    animation: hero-zoom 6s ease-out forwards;
   }
-}
 
-.animate-fade-in {
-  animation: fadeInDown 0.3s ease-in-out;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1);
+    }
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .hero-progress-bar {
+    width: 0;
+    animation-name: hero-progress-fill;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
   }
-}
 
-.animate-fade-in {
-  animation: fadeInUp 0.4s ease-out;
-}
-
-.animate-bounce-slow {
-  animation: bounce 2s infinite;
-}
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-20px) scale(0.95);
+  @keyframes hero-progress-fill {
+    from {
+      width: 0%;
+    }
+    to {
+      width: 100%;
+    }
   }
-  to {
-    opacity: 1;
-    transform: translateX(0) scale(1);
+
+  .hero-dock-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
   }
-}
 
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(20px) scale(0.95);
+  .hero-dock-btn:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
   }
-  to {
-    opacity: 1;
-    transform: translateX(0) scale(1);
+
+  @media (min-width: 640px) {
+    .hero-dock-btn {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
   }
-}
 
-@keyframes glow {
-  0%,
-  100% {
-    box-shadow:
-      0 0 20px rgba(59, 130, 246, 0.3),
-      0 0 40px rgba(147, 51, 234, 0.2);
+  .hero-prev.swiper-button-disabled,
+  .hero-next.swiper-button-disabled {
+    opacity: 0.3;
+    pointer-events: none;
   }
-  50% {
-    box-shadow:
-      0 0 30px rgba(59, 130, 246, 0.5),
-      0 0 60px rgba(147, 51, 234, 0.3);
-  }
-}
-
-.animate-slide-in-left {
-  animation: slideInLeft 0.4s ease-out;
-}
-
-.animate-slide-in-right {
-  animation: slideInRight 0.4s ease-out;
-}
-
-.animate-glow {
-  animation: glow 2s ease-in-out infinite;
-}
-
-/* Line clamp utility */
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Site container — used as .maaleen-container across the site */
-.maaleen-container {
-  width: 100%;
-  margin: 0 auto;
-  max-width: 1360px;
-  padding-left: 0.7rem;
-  padding-right: 0.7rem;
-  box-sizing: border-box;
-}
-
-@media (min-width: 640px) {
-  .maaleen-container {
-    width: calc(100% - 4rem);
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .maaleen-container {
-    width: calc(100% - 3rem);
-    max-width: 1200px;
-    padding-left: 0;
-    padding-right: 0;
-  }
-}
-
-@media (min-width: 1280px) {
-  .maaleen-container {
-    width: calc(100% - 4rem);
-    max-width: 1360px;
-  }
-}
-
-@media (min-width: 1536px) {
-  .maaleen-container {
-    width: calc(100% - 6rem);
-    max-width: 1480px;
-  }
-}
-
-/* Kingpin Ticker Animation */
-@keyframes kingpin-ticker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.kingpin-ticker-track {
-  animation: kingpin-ticker 40s linear infinite;
-  will-change: transform;
-}
-
-.kingpin-ticker:hover .kingpin-ticker-track {
-  animation-play-state: paused;
 }

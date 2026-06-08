@@ -49,7 +49,7 @@ function AuthTabs({ activeTab, onTabChange }) {
   );
 }
 
-function LoginForm({ fromMembership, searchParams, router, onSwitchToSignup }) {
+function LoginForm({ fromMembership, router, onSwitchToSignup }) {
   const { applyPendingAfterAuth, completeProfileAfterAuth } = useDemoCustomer();
   const [formData, setFormData] = useState({ email: "", password: "" });
 
@@ -57,7 +57,7 @@ function LoginForm({ fromMembership, searchParams, router, onSwitchToSignup }) {
     e.preventDefault();
     const fullName = formData.email
       ? formData.email.split("@")[0].replace(/[._-]/g, " ")
-      : "Kingpin Member";
+      : "CKCL Member";
     completeProfileAfterAuth({
       fullName: fullName
         .split(" ")
@@ -68,18 +68,7 @@ function LoginForm({ fromMembership, searchParams, router, onSwitchToSignup }) {
       phone: "",
       city: "",
     });
-    const tier = searchParams.get("tier");
-    if (tier) {
-      router.push(`/membership/payment?plan=${tier}`);
-      return;
-    }
-    if (fromMembership) {
-      const linked = applyPendingAfterAuth();
-      router.push(
-        linked ? "/dashboard/membership?card=activated" : "/dashboard/membership"
-      );
-      return;
-    }
+    if (fromMembership) applyPendingAfterAuth();
     router.push("/dashboard?fromRegistration=1");
   };
 
@@ -176,7 +165,7 @@ function LoginForm({ fromMembership, searchParams, router, onSwitchToSignup }) {
   );
 }
 
-function SignupForm({ fromMembership, searchParams, router, onSwitchToLogin }) {
+function SignupForm({ fromMembership, router, onSwitchToLogin }) {
   const { pendingApplication, applyPendingAfterAuth, completeProfileAfterAuth } =
     useDemoCustomer();
   const [formData, setFormData] = useState({
@@ -209,18 +198,7 @@ function SignupForm({ fromMembership, searchParams, router, onSwitchToLogin }) {
       phone: formData.phone,
       city: "",
     });
-    const tier = searchParams.get("tier");
-    if (tier) {
-      router.push(`/membership/payment?plan=${tier}`);
-      return;
-    }
-    if (fromMembership) {
-      const linked = applyPendingAfterAuth();
-      router.push(
-        linked ? "/dashboard/membership?card=activated" : "/dashboard/membership"
-      );
-      return;
-    }
+    if (fromMembership) applyPendingAfterAuth();
     router.push("/dashboard?fromRegistration=1");
   };
 
@@ -429,7 +407,7 @@ function AuthPageContent({ defaultTab = "login" }) {
               {!isLogin && (
                 <div className="mb-6 text-center">
                   <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-secondary">
-                    The Kingpin Club
+                    CKCL Membership
                   </h2>
                   <h1 className="mb-2 text-3xl font-bold uppercase tracking-tighter text-primary sm:text-4xl">
                     Create Account
@@ -452,14 +430,12 @@ function AuthPageContent({ defaultTab = "login" }) {
               {isLogin ? (
                 <LoginForm
                   fromMembership={fromMembership}
-                  searchParams={searchParams}
                   router={router}
                   onSwitchToSignup={() => setActiveTab("signup")}
                 />
               ) : (
                 <SignupForm
                   fromMembership={fromMembership}
-                  searchParams={searchParams}
                   router={router}
                   onSwitchToLogin={() => setActiveTab("login")}
                 />

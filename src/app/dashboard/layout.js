@@ -1,8 +1,8 @@
 import DashboardSidebar from "@/components/layout/sidebar/dashboard-sidebar";
 
 export const metadata = {
-  title: "Dashboard | Kingpin",
-  description: "Manage your bookings and membership at Kingpin",
+  title: "Dashboard | CKCL",
+  description: "Manage your CKCL member account",
 };
 
 export default function DashboardLayout({ children }) {

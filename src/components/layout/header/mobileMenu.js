@@ -7,7 +7,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { GoChevronUp, GoChevronDown } from "react-icons/go";
 import { useDemoCustomer } from "@/context/DemoCustomerContext";
 import { isNavItemActive, pathMatches } from "@/lib/navActive";
-import { RESERVE_SECTIONS, scrollToSection } from "@/lib/scrollToSection";
+import { scrollToSection } from "@/lib/scrollToSection";
+import { SOCIAL_LINKS } from "@/lib/socialLinks";
 
 const MobileMenu = ({ isOpen, onClose, menus }) => {
   const pathname = usePathname();
@@ -90,7 +91,7 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
               </div>
 
               <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
-                <ul className="min-w-0 shrink-0 space-y-2 p-4 pb-2">
+                <ul className="min-w-0 shrink-0 space-y-1.5 p-4 pb-2">
                   {menus.map((menu) => {
                     const hasChildren =
                       menu.has_child === 1 && Array.isArray(menu.child);
@@ -206,59 +207,51 @@ const MobileMenu = ({ isOpen, onClose, menus }) => {
                 </ul>
 
                 <div className="mt-auto shrink-0 space-y-3 border-t border-gray-200 p-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:space-y-4">
-                  <div className="grid min-w-0 grid-cols-2 gap-2">
-                    <Link
-                      href={`/#${RESERVE_SECTIONS.privateDining}`}
-                      onClick={(e) =>
-                        handleSectionNav(e, RESERVE_SECTIONS.privateDining)
-                      }
-                      className={`btn-primary ${mobileActionBtn}`}
-                    >
-                      Private Dining
-                    </Link>
-
-                    <Link
-                      href={`/#${RESERVE_SECTIONS.bookEvent}`}
-                      onClick={(e) =>
-                        handleSectionNav(e, RESERVE_SECTIONS.bookEvent)
-                      }
-                      className={`btn-secondary ${mobileActionBtn}`}
-                    >
-                      Book an Event
-                    </Link>
-                  </div>
-
-                  <div className="min-w-0">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {SOCIAL_LINKS.map(({ Icon, href, label }) => (
+                        <a
+                          key={label}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={label}
+                          className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-gray-50 text-gray-800 transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white"
+                        >
+                          <Icon className="text-sm" />
+                        </a>
+                      ))}
+                    </div>
                     {isAuthenticated ? (
                       <Link
                         href="/dashboard"
                         scroll={!pathMatches(pathname, "/dashboard")}
                         onClick={(e) => handleNavClick(e, "/dashboard")}
-                        className={`btn-primary ${mobileActionBtn}`}
+                        className={`btn-primary min-w-0 flex-1 ${mobileActionBtn}`}
                       >
                         Dashboard
                       </Link>
                     ) : (
-                      <Link
-                        href="/login"
-                        scroll={!pathMatches(pathname, "/login")}
-                        onClick={(e) => handleNavClick(e, "/login")}
-                        className={`btn-primary ${mobileActionBtn}`}
-                      >
-                        Sign In
-                      </Link>
+                      <div className="grid min-w-0 flex-1 grid-cols-2 gap-2">
+                        <Link
+                          href="/login"
+                          scroll={!pathMatches(pathname, "/login")}
+                          onClick={(e) => handleNavClick(e, "/login")}
+                          className={`btn-primary ${mobileActionBtn}`}
+                        >
+                          Sign In
+                        </Link>
+                        <Link
+                          href="/signup"
+                          scroll={!pathMatches(pathname, "/signup")}
+                          onClick={(e) => handleNavClick(e, "/signup")}
+                          className={`btn-secondary ${mobileActionBtn}`}
+                        >
+                          New Member
+                        </Link>
+                      </div>
                     )}
                   </div>
-
-                  <p className="text-center text-xs font-normal uppercase tracking-wide text-gray-600 tabular-nums">
-                    Hotline:{" "}
-                    <a
-                      href="tel:+8801822007691"
-                      className="font-semibold text-black no-underline hover:text-primary"
-                    >
-                      01822007691
-                    </a>
-                  </p>
                 </div>
               </div>
             </motion.div>

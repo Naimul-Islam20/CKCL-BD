@@ -1,6 +1,4 @@
 export const SERVICE_TYPES = {
-  event: "event",
-  dining: "dining",
   arcade: "arcade",
 };
 
@@ -121,52 +119,6 @@ export function calculateEarnablePoints(serviceType, amountBDT) {
 }
 
 export const SERVICE_CONFIG = {
-  [SERVICE_TYPES.event]: {
-    key: SERVICE_TYPES.event,
-    label: "Book an Event",
-    shortLabel: "Events",
-    path: "/booking/event",
-    description: "Birthdays, corporate nights, and custom gatherings.",
-    extensionFields: [
-      {
-        key: "eventPackage",
-        label: "Package",
-        type: "select",
-        options: ["Birthday Party", "Corporate Event", "Class Party", "Business Meeting"],
-      },
-      {
-        key: "budgetRange",
-        label: "Budget",
-        type: "select",
-        options: ["Under $500", "$500 - $1200", "$1200 - $2500", "Custom"],
-      },
-      { key: "specialRequests", label: "Special Requests", type: "textarea" },
-    ],
-    estimateAmount: 12000,
-  },
-  [SERVICE_TYPES.dining]: {
-    key: SERVICE_TYPES.dining,
-    label: "Private Dining",
-    shortLabel: "Dining",
-    path: "/booking/private-dining",
-    description: "Premium seating with curated food and beverage service.",
-    extensionFields: [
-      {
-        key: "diningPackage",
-        label: "Dining Package",
-        type: "select",
-        options: ["The Dynamic Duo", "The Triple Threat", "The Grand Tour"],
-      },
-      {
-        key: "seatingPreference",
-        label: "Seating Preference",
-        type: "select",
-        options: ["Window side", "Private booth", "Near stage", "No preference"],
-      },
-      { key: "dietaryNotes", label: "Dietary Notes", type: "textarea" },
-    ],
-    estimateAmount: 6500,
-  },
   [SERVICE_TYPES.arcade]: {
     key: SERVICE_TYPES.arcade,
     label: "Digital Arcade",
@@ -198,18 +150,6 @@ export const SERVICE_CONFIG = {
 };
 
 export const REWARD_RULES = {
-  [SERVICE_TYPES.event]: {
-    service: SERVICE_TYPES.event,
-    minSpend: 5000,
-    earnRate: 0.03,
-    fixedBonus: 60,
-  },
-  [SERVICE_TYPES.dining]: {
-    service: SERVICE_TYPES.dining,
-    minSpend: 3000,
-    earnRate: 0.025,
-    fixedBonus: 40,
-  },
   [SERVICE_TYPES.arcade]: {
     service: SERVICE_TYPES.arcade,
     minSpend: 1000,
@@ -236,24 +176,6 @@ export const STATUS_STYLES = {
 };
 
 export const MOCK_BOOKINGS = [
-  {
-    reference: "KP-23811",
-    type: SERVICE_TYPES.event,
-    status: "Pending",
-    dateTime: "2026-05-24 18:00",
-    partySize: 30,
-    amountBDT: 18000,
-    meta: { eventPackage: "Corporate Event", budgetRange: "$1200 - $2500" },
-  },
-  {
-    reference: "KP-23812",
-    type: SERVICE_TYPES.dining,
-    status: "Confirmed",
-    dateTime: "2026-05-20 20:00",
-    partySize: 4,
-    amountBDT: 6800,
-    meta: { diningPackage: "The Triple Threat", seatingPreference: "Private booth" },
-  },
   {
     reference: "KP-23813",
     type: SERVICE_TYPES.arcade,
@@ -291,15 +213,6 @@ export const MOCK_MEMBER = {
 };
 
 export const MOCK_LEDGER = [
-  {
-    id: "LED-1",
-    bookingReference: "KP-23812",
-    event: LEDGER_EVENT.EARNED,
-    points: 210,
-    note: "Private Dining confirmed booking",
-    createdAt: "2026-05-20",
-    idempotencyKey: "KP-23812:EARNED",
-  },
   {
     id: "LED-2",
     bookingReference: "KP-10090",

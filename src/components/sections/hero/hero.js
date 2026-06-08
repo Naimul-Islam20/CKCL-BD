@@ -1,108 +1,162 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import Image from "next/image";
+import { useRef, useState, useCallback } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Navigation, Parallax } from "swiper/modules";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/parallax";
 
-/** YouTube watch URL থেকে শুধু ভিডিও আইডি (যেমন `youtube.com/watch?v=XXXX` → `XXXX`). */
-const HERO_YOUTUBE_VIDEO_ID = "MAdLCPRehI4";
+const AUTOPLAY_MS = 6000;
 
-function heroYouTubeEmbedSrc(videoId) {
-  const q = new URLSearchParams({
-    autoplay: "1",
-    mute: "1",
-    controls: "0",
-    loop: "1",
-    playlist: videoId,
-    playsinline: "1",
-    rel: "0",
-    modestbranding: "1",
-    iv_load_policy: "3",
-    fs: "0",
-    disablekb: "1",
-  });
-  return `https://www.youtube-nocookie.com/embed/${videoId}?${q.toString()}`;
-}
+const HERO_SLIDES = [
+  { src: "/home/hero.jpg", alt: "CKCL venue" },
+  { src: "/second-hero.jpg", alt: "Club lounge" },
+  { src: "/play-zone.jpg", alt: "Play zone" },
+  { src: "/home/royal1.jpg", alt: "Guest house" },
+  { src: "/home/deals2.jpg", alt: "Convention hall" },
+  { src: "/home/bite1.jpg", alt: "Dining" },
+];
 
-const heroContent = {
-  title: "Your All-In-One Playground",
-  subtitle: "Join the festival of food and fun",
-  description:
-    "KingPin is your ultimate destination for high-energy entertainment and premium hospitality. We blend a vibrant social atmosphere with diverse entertainment options to create unforgettable experiences for friends, families, and colleagues.",
-};
+export default function HeroSection() {
+  const swiperRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-const HeroSection = () => {
+  const goToSlide = useCallback((index) => {
+    swiperRef.current?.slideToLoop(index);
+  }, []);
+
   return (
-    <section className="relative z-0 -mt-[5.5rem] flex min-h-[70vh] w-full min-w-0 flex-col overflow-hidden bg-black pt-[5.5rem] font-sans sm:-mt-24 sm:min-h-[78vh] sm:pt-24 md:min-h-[85vh] md:pt-24 lg:-mt-[7.25rem] lg:min-h-[92vh] lg:pt-[7.25rem]">
-      {/* Background: fills full section (including area under sticky header) */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-black">
-        <iframe
-          title="Hero background"
-          src={heroYouTubeEmbedSrc(HERO_YOUTUBE_VIDEO_ID)}
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 border-0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerPolicy="strict-origin-when-cross-origin"
-          loading="eager"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent" />
-        <div className="absolute inset-0 bg-black/25" />
-      </div>
+    <section className="relative -mt-[4.25rem] w-full overflow-hidden bg-black pt-[4.25rem] sm:-mt-20 sm:pt-20 lg:-mt-[6.5rem] lg:pt-[6.5rem]">
+      <div className="group/hero relative h-[72vh] min-h-[380px] w-full max-h-[880px] sm:h-[78vh] md:h-[82vh]">
+        <Swiper
+          modules={[Autoplay, Navigation, Parallax]}
+          parallax
+          speed={750}
+          slidesPerView={1}
+          loop
+          autoplay={{
+            delay: AUTOPLAY_MS,
+            disableOnInteraction: false,
+          }}
+          navigation={{ prevEl: ".hero-prev", nextEl: ".hero-next" }}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+          }}
+          onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
+          className="hero-swiper !absolute inset-0 h-full w-full"
+        >
+          {HERO_SLIDES.map((slide, index) => (
+            <SwiperSlide key={slide.src} className="!h-full overflow-hidden">
+              <div
+                className="relative h-[120%] w-full"
+                data-swiper-parallax="-18%"
+              >
+                <Image
+                  src={slide.src}
+                  alt={slide.alt}
+                  fill
+                  priority={index === 0}
+                  className="hero-slide-img object-cover"
+                  sizes="100vw"
+                />
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
 
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-        <div className="maaleen-container flex min-w-0 flex-1 flex-col py-6 sm:py-10 md:py-12">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.95 }}
-            className="flex flex-1 flex-col"
-          >
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: 0.05,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="mt-6 w-full max-w-full text-2xl font-semibold leading-tight text-white drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)] sm:mt-10 sm:text-3xl md:mt-14 md:text-4xl md:whitespace-nowrap lg:mt-16 lg:text-5xl"
-            >
-              {heroContent.title}
-            </motion.h1>
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/55 via-transparent to-black/15" />
 
-            <motion.h3
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.95,
-                delay: 0.22,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="mt-2 w-full max-w-full text-sm font-semibold text-white sm:mt-3 sm:text-base sm:whitespace-nowrap md:text-xl lg:text-2xl"
-            >
-              {heroContent.subtitle}
-            </motion.h3>
+        <nav
+          aria-label="Slide navigation"
+          className="absolute right-5 top-1/2 z-10 hidden -translate-y-1/2 flex-col gap-5 md:flex lg:right-10"
+        >
+          {HERO_SLIDES.map((slide, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={slide.src}
+                type="button"
+                aria-label={`Slide ${index + 1}`}
+                aria-current={isActive ? "true" : undefined}
+                onClick={() => goToSlide(index)}
+                className="group flex items-center gap-3 text-left"
+              >
+                <span
+                  className={`h-px transition-all duration-500 ${
+                    isActive
+                      ? "w-10 bg-primary"
+                      : "w-5 bg-white/35 group-hover:w-7 group-hover:bg-white/60"
+                  }`}
+                />
+                <span
+                  className={`min-w-[1.25rem] text-[11px] font-bold tracking-[0.25em] transition-colors duration-300 ${
+                    isActive ? "text-white" : "text-white/35 group-hover:text-white/70"
+                  }`}
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </button>
+            );
+          })}
+        </nav>
 
-            <div
-              className="min-h-4 w-full flex-1 max-h-20 sm:max-h-40 md:max-h-52 lg:max-h-60"
-              aria-hidden
-            />
+        <div className="absolute inset-x-0 bottom-0 z-10">
+          <div className="flex items-end justify-between gap-4 px-4 pb-5 pt-16 sm:px-8 sm:pb-7">
+            <div className="flex min-w-0 flex-1 flex-col gap-3">
+              <div className="flex items-center gap-2">
+                {HERO_SLIDES.map((slide, index) => {
+                  const isActive = index === activeIndex;
+                  return (
+                    <button
+                      key={slide.src}
+                      type="button"
+                      aria-label={`Go to slide ${index + 1}`}
+                      onClick={() => goToSlide(index)}
+                      className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-white/25"
+                    >
+                      <span
+                        key={isActive ? `active-${activeIndex}` : `idle-${index}`}
+                        className={`absolute inset-y-0 left-0 rounded-full bg-primary ${
+                          isActive ? "hero-progress-bar" : "w-0"
+                        }`}
+                        style={
+                          isActive
+                            ? { animationDuration: `${AUTOPLAY_MS}ms` }
+                            : undefined
+                        }
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-white/50 md:hidden">
+                {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                {String(HERO_SLIDES.length).padStart(2, "0")}
+              </p>
+            </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.95,
-                delay: 0.34,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="max-w-xl text-xs font-semibold leading-relaxed text-white/95 sm:max-w-2xl sm:text-sm md:text-base lg:text-lg"
-            >
-              {heroContent.description}
-            </motion.p>
-          </motion.div>
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+              <button
+                type="button"
+                aria-label="Previous slide"
+                className="hero-prev hero-dock-btn"
+              >
+                <FiChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next slide"
+                className="hero-next hero-dock-btn"
+              >
+                <FiChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default HeroSection;
+}
