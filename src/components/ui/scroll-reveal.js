@@ -2,18 +2,20 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 
-const EASE = [0.16, 1, 0.3, 1];
+export const REVEAL_EASE = [0.33, 1, 0.68, 1];
 
-export const REVEAL_DURATION = 0.95;
-export const REVEAL_STAGGER = 0.14;
-export const REVEAL_DELAY_CHILDREN = 0.12;
+export const REVEAL_DURATION = 1.15;
+export const REVEAL_STAGGER = 0.18;
+export const REVEAL_DELAY_CHILDREN = 0.15;
 
 export function ScrollReveal({
   children,
   className = "",
   delay = 0,
-  y = 28,
-  amount = 0.15,
+  y = 24,
+  x = 0,
+  scale = 0.98,
+  amount = 0.1,
   once = true,
 }) {
   const reduceMotion = useReducedMotion();
@@ -25,10 +27,10 @@ export function ScrollReveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y, x, scale }}
+      whileInView={{ opacity: 1, y: 0, x: 0, scale: 1 }}
       viewport={{ once, amount }}
-      transition={{ duration: REVEAL_DURATION, delay, ease: EASE }}
+      transition={{ duration: REVEAL_DURATION, delay, ease: REVEAL_EASE }}
     >
       {children}
     </motion.div>
@@ -40,7 +42,7 @@ export function ScrollRevealStagger({
   className = "",
   stagger = REVEAL_STAGGER,
   delayChildren = REVEAL_DELAY_CHILDREN,
-  amount = 0.12,
+  amount = 0.08,
   once = true,
 }) {
   const reduceMotion = useReducedMotion();
@@ -70,7 +72,9 @@ export function ScrollRevealStagger({
 export function ScrollRevealItem({
   children,
   className = "",
-  y = 24,
+  y = 16,
+  x = 0,
+  scale = 0.98,
 }) {
   const reduceMotion = useReducedMotion();
 
@@ -82,11 +86,13 @@ export function ScrollRevealItem({
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y },
+        hidden: { opacity: 0, y, x, scale },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: REVEAL_DURATION, ease: EASE },
+          x: 0,
+          scale: 1,
+          transition: { duration: REVEAL_DURATION, ease: REVEAL_EASE },
         },
       }}
     >

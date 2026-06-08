@@ -111,17 +111,26 @@ optgroup {
     @apply flex h-10 w-10 items-center justify-center border border-gray-100 bg-white/90 text-black shadow-md transition-colors hover:border-gray-300 hover:bg-white sm:h-12 sm:w-12;
   }
 
-  .hero-swiper .swiper-slide-active .hero-slide-img {
-    animation: hero-zoom 6s ease-out forwards;
+  .hero-swiper,
+  .hero-swiper .swiper-wrapper {
+    height: 100%;
+    width: 100%;
   }
 
-  @keyframes hero-zoom {
-    from {
-      transform: scale(1.08);
-    }
-    to {
-      transform: scale(1);
-    }
+  .hero-swiper .hero-slide {
+    position: relative;
+    height: 100% !important;
+    width: 100% !important;
+  }
+
+  .hero-slide-img {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.03);
   }
 
   .hero-progress-bar {

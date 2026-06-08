@@ -3,7 +3,7 @@
 import { useState, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import {
   NEWS_EVENT_SLIDES,
@@ -11,7 +11,13 @@ import {
   NOTICES_PREVIEW_COUNT,
   NOTICES_VIEW_ALL_HREF,
 } from "@/data/newsEvents";
-import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import {
+  ScrollReveal,
+  ScrollRevealStagger,
+  ScrollRevealItem,
+  REVEAL_EASE,
+} from "@/components/ui/scroll-reveal";
+import SectionHeader from "@/components/ui/section-header";
 
 export default function NewsEvents() {
   const [slideIndex, setSlideIndex] = useState(0);
@@ -32,16 +38,15 @@ export default function NewsEvents() {
       className="club-section scroll-mt-24 bg-[#f4f4f4] py-12 md:py-16"
     >
       <div className="maaleen-container">
-        <ScrollReveal>
-          <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.4em] text-primary">
-                Stay Informed
-              </p>
-              <h2 className="text-3xl font-extrabold uppercase leading-none text-secondary md:text-4xl">
-                News <span className="text-primary">&</span> Notices
-              </h2>
-            </div>
+        <SectionHeader
+          eyebrow="Stay Informed"
+          title={
+            <>
+              News <span className="text-primary">&</span> Notices
+            </>
+          }
+          align="left"
+          action={
             <Link
               href={NOTICES_VIEW_ALL_HREF}
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-secondary transition-colors hover:text-primary"
@@ -49,36 +54,30 @@ export default function NewsEvents() {
               All Notices
               <FiArrowRight />
             </Link>
-          </div>
-        </ScrollReveal>
+          }
+        />
 
-        <ScrollReveal y={20}>
+        <ScrollReveal y={28} scale={0.98} delay={0.2}>
           <div className="overflow-hidden rounded-2xl bg-white shadow-[0_20px_50px_rgba(0,0,0,0.08)]">
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* News — feature panel */}
-              <div className="relative lg:col-span-7">
+              <ScrollReveal
+                className="relative lg:col-span-7"
+                x={-24}
+                y={0}
+                delay={0.15}
+              >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-black sm:aspect-[16/9] lg:aspect-auto lg:min-h-[500px] xl:min-h-[540px]">
-                  <AnimatePresence mode="wait">
-                    <motion.div
+                  <Link href={current.href} className="block h-full w-full">
+                    <Image
                       key={current.id}
-                      initial={{ opacity: 0, scale: 1.04 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.45 }}
-                      className="absolute inset-0"
-                    >
-                      <Link href={current.href} className="block h-full w-full">
-                        <Image
-                          src={current.image}
-                          alt={current.alt}
-                          fill
-                          className="object-cover"
-                          sizes="(max-width: 1024px) 100vw, 58vw"
-                          priority
-                        />
-                      </Link>
-                    </motion.div>
-                  </AnimatePresence>
+                      src={current.image}
+                      alt={current.alt}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      priority
+                    />
+                  </Link>
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
 
@@ -131,34 +130,38 @@ export default function NewsEvents() {
                   </div>
                 </div>
 
-                {/* Thumbnail strip */}
-                <div className="grid grid-cols-5 gap-px bg-gray-200">
+                <ScrollRevealStagger className="grid grid-cols-5 gap-px bg-gray-200">
                   {NEWS_EVENT_SLIDES.map((slide, index) => (
-                    <button
-                      key={slide.id}
-                      type="button"
-                      onClick={() => changeSlide(index)}
-                      className={`relative aspect-[4/3] overflow-hidden bg-gray-100 transition-opacity ${
-                        index === slideIndex
-                          ? "opacity-100 ring-2 ring-inset ring-primary"
-                          : "opacity-60 hover:opacity-100"
-                      }`}
-                      aria-label={`Preview ${slide.alt}`}
-                    >
-                      <Image
-                        src={slide.image}
-                        alt=""
-                        fill
-                        className="object-cover"
-                        sizes="10vw"
-                      />
-                    </button>
+                    <ScrollRevealItem key={slide.id} y={12}>
+                      <button
+                        type="button"
+                        onClick={() => changeSlide(index)}
+                        className={`relative aspect-[4/3] w-full overflow-hidden bg-gray-100 transition-opacity ${
+                          index === slideIndex
+                            ? "opacity-100 ring-2 ring-inset ring-primary"
+                            : "opacity-60 hover:opacity-100"
+                        }`}
+                        aria-label={`Preview ${slide.alt}`}
+                      >
+                        <Image
+                          src={slide.image}
+                          alt=""
+                          fill
+                          className="object-cover"
+                          sizes="10vw"
+                        />
+                      </button>
+                    </ScrollRevealItem>
                   ))}
-                </div>
-              </div>
+                </ScrollRevealStagger>
+              </ScrollReveal>
 
-              {/* Notices */}
-              <div className="flex flex-col bg-white lg:col-span-5">
+              <ScrollReveal
+                className="flex flex-col bg-white lg:col-span-5"
+                x={24}
+                y={0}
+                delay={0.3}
+              >
                 <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4 sm:px-6">
                   <h3 className="text-sm font-bold uppercase tracking-widest text-secondary">
                     Notice Board
@@ -168,51 +171,61 @@ export default function NewsEvents() {
                   </span>
                 </div>
 
-                <ul className="flex-1 divide-y divide-gray-100 overflow-y-auto lg:min-h-[500px] lg:max-h-[540px] xl:min-h-[540px] xl:max-h-[580px]">
+                <ScrollRevealStagger
+                  className="flex-1 divide-y divide-gray-100 overflow-y-auto lg:min-h-[500px] lg:max-h-[540px] xl:min-h-[540px] xl:max-h-[580px]"
+                  amount={0.05}
+                >
                   {previewNotices.map((notice, index) => {
                     const dateParts = notice.date.replace(",", "").split(" ");
                     const day = dateParts[0];
                     const month = dateParts[1]?.slice(0, 3) ?? "";
 
                     return (
-                    <li key={notice.id}>
-                      <Link
-                        href={notice.href}
-                        className={`group flex gap-4 px-5 py-4 transition-colors hover:bg-gray-50 sm:px-6 ${
-                          index === 0 ? "bg-gray-50/80" : ""
-                        }`}
-                      >
-                        <div className="flex min-w-[52px] shrink-0 flex-col items-center justify-center rounded-lg bg-gray-100 px-2 py-1.5 text-center">
-                          <span className="text-[9px] font-bold uppercase tracking-wide text-black/45">
-                            {month}
-                          </span>
-                          <span className="text-lg font-bold leading-none text-primary">
-                            {day}
-                          </span>
-                        </div>
-                        <div className="min-w-0 flex-1 pt-0.5">
-                          <p className="text-[10px] uppercase tracking-wide text-black/40">
-                            {notice.date}
-                          </p>
-                          <p className="mt-1 text-sm font-medium leading-snug text-secondary group-hover:text-primary">
-                            {notice.title}
-                          </p>
-                        </div>
-                        <FiArrowRight className="mt-2 shrink-0 text-black/25 transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
-                      </Link>
-                    </li>
+                      <ScrollRevealItem key={notice.id} y={14}>
+                        <Link
+                          href={notice.href}
+                          className={`group flex gap-4 px-5 py-4 transition-colors hover:bg-gray-50 sm:px-6 ${
+                            index === 0 ? "bg-gray-50/80" : ""
+                          }`}
+                        >
+                          <div className="flex min-w-[52px] shrink-0 flex-col items-center justify-center rounded-lg bg-gray-100 px-2 py-1.5 text-center">
+                            <span className="text-[9px] font-bold uppercase tracking-wide text-black/45">
+                              {month}
+                            </span>
+                            <span className="text-lg font-bold leading-none text-primary">
+                              {day}
+                            </span>
+                          </div>
+                          <div className="min-w-0 flex-1 pt-0.5">
+                            <p className="text-[10px] uppercase tracking-wide text-black/40">
+                              {notice.date}
+                            </p>
+                            <p className="mt-1 text-sm font-medium leading-snug text-secondary group-hover:text-primary">
+                              {notice.title}
+                            </p>
+                          </div>
+                          <FiArrowRight className="mt-2 shrink-0 text-black/25 transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
+                        </Link>
+                      </ScrollRevealItem>
                     );
                   })}
-                </ul>
+                </ScrollRevealStagger>
 
-                <Link
-                  href={NOTICES_VIEW_ALL_HREF}
-                  className="flex items-center justify-center gap-2 border-t border-gray-100 px-5 py-4 text-xs font-bold uppercase tracking-widest text-secondary transition-colors hover:bg-primary hover:text-white sm:px-6"
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.9, delay: 0.55, ease: REVEAL_EASE }}
                 >
-                  View All Notices
-                  <FiArrowRight />
-                </Link>
-              </div>
+                  <Link
+                    href={NOTICES_VIEW_ALL_HREF}
+                    className="flex items-center justify-center gap-2 border-t border-gray-100 px-5 py-4 text-xs font-bold uppercase tracking-widest text-secondary transition-colors hover:bg-primary hover:text-white sm:px-6"
+                  >
+                    View All Notices
+                    <FiArrowRight />
+                  </Link>
+                </motion.div>
+              </ScrollReveal>
             </div>
           </div>
         </ScrollReveal>

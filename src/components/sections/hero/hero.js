@@ -3,11 +3,11 @@
 import Image from "next/image";
 import { useRef, useState, useCallback } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation, Parallax } from "swiper/modules";
+import { Autoplay, Navigation, EffectFade } from "swiper/modules";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import "swiper/css";
 import "swiper/css/navigation";
-import "swiper/css/parallax";
+import "swiper/css/effect-fade";
 
 const AUTOPLAY_MS = 6000;
 
@@ -30,12 +30,14 @@ export default function HeroSection() {
 
   return (
     <section className="relative -mt-[4.25rem] w-full overflow-hidden bg-black pt-[4.25rem] sm:-mt-20 sm:pt-20 lg:-mt-[6.5rem] lg:pt-[6.5rem]">
-      <div className="group/hero relative h-[72vh] min-h-[380px] w-full max-h-[880px] sm:h-[78vh] md:h-[82vh]">
+      <div className="group/hero relative h-[75vh] min-h-[400px] w-full sm:h-[80vh] lg:h-[85vh]">
         <Swiper
-          modules={[Autoplay, Navigation, Parallax]}
-          parallax
-          speed={750}
+          modules={[Autoplay, Navigation, EffectFade]}
+          effect="fade"
+          fadeEffect={{ crossFade: true }}
+          speed={800}
           slidesPerView={1}
+          spaceBetween={0}
           loop
           autoplay={{
             delay: AUTOPLAY_MS,
@@ -46,20 +48,17 @@ export default function HeroSection() {
             swiperRef.current = swiper;
           }}
           onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-          className="hero-swiper !absolute inset-0 h-full w-full"
+          className="hero-swiper !absolute inset-0 h-full w-full bg-black"
         >
           {HERO_SLIDES.map((slide, index) => (
-            <SwiperSlide key={slide.src} className="!h-full overflow-hidden">
-              <div
-                className="relative h-[120%] w-full"
-                data-swiper-parallax="-18%"
-              >
+            <SwiperSlide key={slide.src} className="hero-slide !h-full !w-full !overflow-hidden bg-black">
+              <div className="absolute inset-0">
                 <Image
                   src={slide.src}
                   alt={slide.alt}
                   fill
                   priority={index === 0}
-                  className="hero-slide-img object-cover"
+                  className="hero-slide-img object-cover object-center"
                   sizes="100vw"
                 />
               </div>
@@ -103,58 +102,21 @@ export default function HeroSection() {
           })}
         </nav>
 
-        <div className="absolute inset-x-0 bottom-0 z-10">
-          <div className="flex items-end justify-between gap-4 px-4 pb-5 pt-16 sm:px-8 sm:pb-7">
-            <div className="flex min-w-0 flex-1 flex-col gap-3">
-              <div className="flex items-center gap-2">
-                {HERO_SLIDES.map((slide, index) => {
-                  const isActive = index === activeIndex;
-                  return (
-                    <button
-                      key={slide.src}
-                      type="button"
-                      aria-label={`Go to slide ${index + 1}`}
-                      onClick={() => goToSlide(index)}
-                      className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-white/25"
-                    >
-                      <span
-                        key={isActive ? `active-${activeIndex}` : `idle-${index}`}
-                        className={`absolute inset-y-0 left-0 rounded-full bg-primary ${
-                          isActive ? "hero-progress-bar" : "w-0"
-                        }`}
-                        style={
-                          isActive
-                            ? { animationDuration: `${AUTOPLAY_MS}ms` }
-                            : undefined
-                        }
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-white/50 md:hidden">
-                {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                {String(HERO_SLIDES.length).padStart(2, "0")}
-              </p>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-              <button
-                type="button"
-                aria-label="Previous slide"
-                className="hero-prev hero-dock-btn"
-              >
-                <FiChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next slide"
-                className="hero-next hero-dock-btn"
-              >
-                <FiChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
+        <div className="absolute inset-x-0 bottom-0 z-10 flex justify-end gap-2 px-4 pb-5 sm:gap-3 sm:px-8 sm:pb-7">
+          <button
+            type="button"
+            aria-label="Previous slide"
+            className="hero-prev hero-dock-btn"
+          >
+            <FiChevronLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next slide"
+            className="hero-next hero-dock-btn"
+          >
+            <FiChevronRight className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </section>
