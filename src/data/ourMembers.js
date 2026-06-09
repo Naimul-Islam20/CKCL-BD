@@ -1,3 +1,5 @@
+import { PORTRAIT_IMAGES } from "@/data/stockImages";
+
 export const OUR_MEMBERS = [
   {
     id: 1,
@@ -5,7 +7,7 @@ export const OUR_MEMBERS = [
     company: "Karim Trading Ltd.",
     designation: "Managing Director",
     isFoundingMember: true,
-    image: "/home/frame1.jpg",
+    image: PORTRAIT_IMAGES[0],
   },
   {
     id: 2,
@@ -13,7 +15,7 @@ export const OUR_MEMBERS = [
     company: "Begum Enterprises",
     designation: "Chairperson",
     isFoundingMember: true,
-    image: "/home/frame2.jpg",
+    image: PORTRAIT_IMAGES[1],
   },
   {
     id: 3,
@@ -21,7 +23,7 @@ export const OUR_MEMBERS = [
     company: "Ali & Sons",
     designation: "Director",
     isFoundingMember: false,
-    image: "/home/frame3.jpg",
+    image: PORTRAIT_IMAGES[2],
   },
   {
     id: 4,
@@ -29,7 +31,7 @@ export const OUR_MEMBERS = [
     company: "Khan Group",
     designation: "General Manager",
     isFoundingMember: false,
-    image: "/home/royal1.jpg",
+    image: PORTRAIT_IMAGES[3],
   },
   {
     id: 5,
@@ -37,7 +39,7 @@ export const OUR_MEMBERS = [
     company: "Mahmud Industries",
     designation: "Executive Member",
     isFoundingMember: true,
-    image: "/home/royal2.jpg",
+    image: PORTRAIT_IMAGES[4],
   },
   {
     id: 6,
@@ -45,7 +47,7 @@ export const OUR_MEMBERS = [
     company: "Chowdhury Corp.",
     designation: "Vice President",
     isFoundingMember: false,
-    image: "/home/royal3.jpg",
+    image: PORTRAIT_IMAGES[5],
   },
   {
     id: 7,
@@ -53,7 +55,7 @@ export const OUR_MEMBERS = [
     company: "Hossain Logistics",
     designation: "Operations Head",
     isFoundingMember: false,
-    image: "/home/bite1.jpg",
+    image: PORTRAIT_IMAGES[6],
   },
   {
     id: 8,
@@ -61,6 +63,6 @@ export const OUR_MEMBERS = [
     company: "Rahman Holdings",
     designation: "Board Member",
     isFoundingMember: false,
-    image: "/home/bite2.jpg",
+    image: PORTRAIT_IMAGES[7],
   },
 ];

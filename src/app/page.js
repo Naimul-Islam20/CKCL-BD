@@ -9,7 +9,7 @@ import Location from "@/components/sections/location/location";
 
 export default function Home() {
   return (
-    <main className="min-w-0 overflow-x-clip bg-white">
+    <main className="min-w-0 overflow-x-clip">
       <HomeHashScroll />
       <HeroSection />
       <FoundingCommittee />

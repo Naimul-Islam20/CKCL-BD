@@ -85,30 +85,13 @@ optgroup {
     background-color: var(--color-secondary-hover);
   }
 
-  .nav-menu-item {
-    @apply relative flex h-full items-center rounded-lg;
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
-  .nav-menu-item--active {
-    @apply bg-primary;
-  }
-
-  .nav-menu-item--mobile {
-    @apply relative flex h-auto min-w-0 w-full flex-none flex-col items-stretch self-start rounded-lg;
-  }
-
-  .nav-menu-item--mobile.nav-menu-item--active {
-    @apply bg-primary;
-  }
-
-  .nav-menu-item--mobile > a,
-  .nav-menu-item--mobile > button,
-  .nav-menu-item--mobile > span {
-    @apply w-full px-2.5 py-2.5;
-  }
-
-  .swiper-nav-btn {
-    @apply flex h-10 w-10 items-center justify-center border border-gray-100 bg-white/90 text-black shadow-md transition-colors hover:border-gray-300 hover:bg-white sm:h-12 sm:w-12;
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 
   .hero-swiper,

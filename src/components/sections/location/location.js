@@ -1,76 +1,149 @@
 "use client";
 
-import { FiMapPin, FiPhone, FiMail } from "react-icons/fi";
+import Link from "next/link";
+import { FiMapPin, FiPhone, FiMail, FiArrowUpRight } from "react-icons/fi";
 import {
   ScrollReveal,
   ScrollRevealStagger,
   ScrollRevealItem,
+  RevealFromLeft,
+  RevealFromRight,
 } from "@/components/ui/scroll-reveal";
-import SectionHeader from "@/components/ui/section-header";
+
+const CONTACT = {
+  address: {
+    lines: [
+      "Shahid Saifuddin Khaled Road",
+      "Stadium Chattar, Chattogram 4000",
+      "Bangladesh",
+    ],
+  },
+  phones: [{ label: "01822-007691", href: "tel:+8801822007691" }],
+  email: { label: "info@ckcl.org", href: "mailto:info@ckcl.org" },
+};
+
+const MAP_EMBED =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3688.5!2d91.8312!3d22.3594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30ada6a8c8c8c8c9%3A0x0!2sKhulshi%2C%20Chattogram!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd";
 
 const CONTACT_ITEMS = [
   {
     icon: FiMapPin,
-    title: "Club Address",
-    text: "Holding No - 1471/2184/1, Foy's Lake Road, Opposite of Ansar Sadar Doptor, Khulshi, Chattogram, Bangladesh.",
+    label: "Address",
+    content: (c) =>
+      c.address.lines.map((line) => (
+        <span key={line} className="block">
+          {line}
+        </span>
+      )),
   },
   {
     icon: FiPhone,
-    title: "Phone",
-    text: "+88019 88 896 906\n+88019 70 896 905",
+    label: "Phone",
+    content: (c) =>
+      c.phones.map((phone) => (
+        <a
+          key={phone.href}
+          href={phone.href}
+          className="mt-1 block text-sm font-medium text-black/80 hover:text-primary"
+        >
+          {phone.label}
+        </a>
+      )),
   },
   {
     icon: FiMail,
-    title: "Email Address",
-    text: "info@ckclbd.com",
+    label: "Email",
+    content: (c) => (
+      <a
+        href={c.email.href}
+        className="mt-1 block text-sm font-medium text-black/80 hover:text-primary"
+      >
+        {c.email.label}
+      </a>
+    ),
   },
 ];
 
 export default function Location() {
   return (
-    <section
-      id="location"
-      className="club-section relative scroll-mt-24 bg-white py-10 md:py-14"
-    >
+    <section id="location" className="scroll-mt-24 bg-[#f7f7f7] py-10 md:py-12">
       <div className="maaleen-container">
-        <SectionHeader eyebrow="Find Us" title="Location & Contact" />
-
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <ScrollRevealStagger className="flex flex-col gap-10 py-4 lg:pr-8">
-            {CONTACT_ITEMS.map(({ icon: Icon, title, text }) => (
-              <ScrollRevealItem key={title} x={-16} y={0}>
-                <div className="group flex items-start">
-                  <div className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gray-100 bg-white text-primary shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
-                    <Icon className="text-xl" />
-                  </div>
-                  <div className="ml-5">
-                    <h3 className="mb-2 text-lg font-bold uppercase tracking-wide text-secondary">
-                      {title}
-                    </h3>
-                    <p className="whitespace-pre-line text-sm leading-relaxed text-gray-600">
-                      {text}
-                    </p>
-                  </div>
+        <ScrollReveal y={32}>
+          <div className="overflow-hidden rounded-2xl border border-black/8 bg-white shadow-[0_8px_40px_rgba(0,0,0,0.04)]">
+            <div className="grid lg:grid-cols-5">
+              <RevealFromLeft className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-2 lg:p-10">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+                    Find Us
+                  </p>
+                  <h2 className="mt-2 text-2xl font-bold text-black md:text-3xl">
+                    Location & Contact
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-black/55">
+                    Visit CKCL in Chattogram for dining, leisure, and member
+                    facilities.
+                  </p>
                 </div>
-              </ScrollRevealItem>
-            ))}
-          </ScrollRevealStagger>
 
-          <ScrollReveal x={20} y={0} delay={0.35} className="h-full">
-            <div className="h-[300px] overflow-hidden rounded-md border border-gray-100 shadow-[0_4px_20px_rgb(0,0,0,0.06)] lg:h-[420px]">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.9024424301385!2d90.39108011536287!3d23.75085818458925!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b89a05f1d8c1%3A0x6b4fb0f4949a2!2sDhaka%201215%2C%20Bangladesh!5e0!3m2!1sen!2sus!4v1628108202564!5m2!1sen!2sus"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-                title="CKCL Location Map"
-                className="contrast-[0.9] saturate-[0.8] filter"
-              />
+                <ScrollRevealStagger className="mt-8 space-y-4">
+                  {CONTACT_ITEMS.map(({ icon: Icon, label, content }) => (
+                    <ScrollRevealItem key={label} y={20}>
+                      <div className="flex gap-4 rounded-xl bg-[#fafafa] p-4">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                          <Icon />
+                        </span>
+                        <div>
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-black/40">
+                            {label}
+                          </p>
+                          <div className="mt-1 text-sm leading-relaxed text-black/75">
+                            {content(CONTACT)}
+                          </div>
+                        </div>
+                      </div>
+                    </ScrollRevealItem>
+                  ))}
+                </ScrollRevealStagger>
+
+                <ScrollReveal delay={0.28}>
+                  <Link
+                    href="/contact-us"
+                    className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary hover:underline"
+                  >
+                    Contact page
+                    <FiArrowUpRight />
+                  </Link>
+                </ScrollReveal>
+              </RevealFromLeft>
+
+              <RevealFromRight
+                className="relative min-h-[280px] lg:col-span-3 lg:min-h-[480px]"
+                delay={0.22}
+              >
+                <div className="absolute inset-0 lg:inset-3 lg:overflow-hidden lg:rounded-xl lg:ring-1 lg:ring-black/8">
+                  <iframe
+                    src={MAP_EMBED}
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen=""
+                    loading="lazy"
+                    title="CKCL Location Map"
+                    className="h-full w-full grayscale-[20%] contrast-[1.05]"
+                  />
+                </div>
+                <div className="pointer-events-none absolute bottom-4 left-4 rounded-lg bg-white/95 px-3 py-2 shadow-md backdrop-blur-sm lg:bottom-7 lg:left-7">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-primary">
+                    CKCL
+                  </p>
+                  <p className="text-xs font-medium text-black/70">
+                    Khulshi, Chattogram
+                  </p>
+                </div>
+              </RevealFromRight>
             </div>
-          </ScrollReveal>
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -4,6 +4,7 @@ import Link from "next/link";
 export default function ClubLogo({
   className = "",
   onClick,
+  variant = "default",
 }) {
   return (
     <Link
@@ -16,7 +17,9 @@ export default function ClubLogo({
         alt="Chittagong Khulshi Club Ltd."
         width={280}
         height={72}
-        className={`w-auto object-contain object-left transition-[height] duration-300 ease-in-out ${className}`}
+        className={`w-auto object-contain object-left transition-all duration-300 ease-in-out ${
+          variant === "light" ? "brightness-0 invert" : ""
+        } ${className}`}
         priority
       />
     </Link>

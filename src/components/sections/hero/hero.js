@@ -1,57 +1,65 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, useCallback } from "react";
+import { useRef, useState, useCallback, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation, EffectFade } from "swiper/modules";
+import { Autoplay, EffectFade } from "swiper/modules";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { HERO_IMAGES } from "@/data/stockImages";
+import { REVEAL_EASE } from "@/components/ui/scroll-reveal";
 import "swiper/css";
-import "swiper/css/navigation";
 import "swiper/css/effect-fade";
 
-const AUTOPLAY_MS = 6000;
-
-const HERO_SLIDES = [
-  { src: "/home/hero.jpg", alt: "CKCL venue" },
-  { src: "/second-hero.jpg", alt: "Club lounge" },
-  { src: "/play-zone.jpg", alt: "Play zone" },
-  { src: "/home/royal1.jpg", alt: "Guest house" },
-  { src: "/home/deals2.jpg", alt: "Convention hall" },
-  { src: "/home/bite1.jpg", alt: "Dining" },
-];
+const AUTOPLAY_MS = 4500;
+const HERO_SLIDES = HERO_IMAGES;
 
 export default function HeroSection() {
   const swiperRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const goToSlide = useCallback((index) => {
+  const goTo = useCallback((index) => {
     swiperRef.current?.slideToLoop(index);
   }, []);
 
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === "visible") {
+        swiperRef.current?.autoplay?.start();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, []);
+
   return (
-    <section className="relative -mt-[4.25rem] w-full overflow-hidden bg-black pt-[4.25rem] sm:-mt-20 sm:pt-20 lg:-mt-[6.5rem] lg:pt-[6.5rem]">
-      <div className="group/hero relative h-[75vh] min-h-[400px] w-full sm:h-[80vh] lg:h-[85vh]">
+    <section className="relative w-full overflow-hidden bg-black">
+      <div className="relative h-[48vh] min-h-[220px] w-full sm:h-[55vh] md:h-[min(72vh,720px)] md:min-h-[400px] lg:h-[min(88vh,820px)] lg:min-h-[480px]">
         <Swiper
-          modules={[Autoplay, Navigation, EffectFade]}
+          modules={[Autoplay, EffectFade]}
           effect="fade"
           fadeEffect={{ crossFade: true }}
-          speed={800}
+          speed={900}
           slidesPerView={1}
-          spaceBetween={0}
           loop
           autoplay={{
             delay: AUTOPLAY_MS,
             disableOnInteraction: false,
+            pauseOnMouseEnter: false,
+            waitForTransition: false,
           }}
-          navigation={{ prevEl: ".hero-prev", nextEl: ".hero-next" }}
           onSwiper={(swiper) => {
             swiperRef.current = swiper;
+            swiper.autoplay?.start();
           }}
           onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
           className="hero-swiper !absolute inset-0 h-full w-full bg-black"
         >
           {HERO_SLIDES.map((slide, index) => (
-            <SwiperSlide key={slide.src} className="hero-slide !h-full !w-full !overflow-hidden bg-black">
+            <SwiperSlide
+              key={slide.src}
+              className="hero-slide !h-full !w-full !overflow-hidden bg-black"
+            >
               <div className="absolute inset-0">
                 <Image
                   src={slide.src}
@@ -66,58 +74,75 @@ export default function HeroSection() {
           ))}
         </Swiper>
 
-        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/55 via-transparent to-black/15" />
-
-        <nav
-          aria-label="Slide navigation"
-          className="absolute right-5 top-1/2 z-10 hidden -translate-y-1/2 flex-col gap-5 md:flex lg:right-10"
+        <button
+          type="button"
+          aria-label="Previous slide"
+          onClick={() => swiperRef.current?.slidePrev()}
+          className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-sm transition-colors hover:border-primary hover:bg-primary sm:left-5 sm:h-11 sm:w-11 md:left-6"
         >
-          {HERO_SLIDES.map((slide, index) => {
-            const isActive = index === activeIndex;
-            return (
-              <button
-                key={slide.src}
-                type="button"
-                aria-label={`Slide ${index + 1}`}
-                aria-current={isActive ? "true" : undefined}
-                onClick={() => goToSlide(index)}
-                className="group flex items-center gap-3 text-left"
-              >
-                <span
-                  className={`h-px transition-all duration-500 ${
-                    isActive
+          <FiChevronLeft className="text-lg sm:text-xl" />
+        </button>
+        <button
+          type="button"
+          aria-label="Next slide"
+          onClick={() => swiperRef.current?.slideNext()}
+          className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-sm transition-colors hover:border-primary hover:bg-primary sm:right-5 sm:h-11 sm:w-11 md:right-6"
+        >
+          <FiChevronRight className="text-lg sm:text-xl" />
+        </button>
+
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/55 via-black/10 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/70 to-transparent" />
+
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.15, delay: 0.5, ease: REVEAL_EASE }}
+          className="absolute inset-x-0 bottom-0 z-10 border-t border-white/10 bg-black/25 backdrop-blur-sm"
+        >
+          <div className="maaleen-container flex items-center justify-between gap-4 py-4 sm:py-5">
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-primary">
+                Chittagong Khulshi Club
+              </p>
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={HERO_SLIDES[activeIndex].label}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.65, ease: REVEAL_EASE }}
+                  className="mt-1 truncate text-lg font-light text-white sm:text-2xl"
+                >
+                  {HERO_SLIDES[activeIndex].label}
+                </motion.p>
+              </AnimatePresence>
+            </div>
+
+            <div className="hidden items-center gap-1 sm:flex">
+              {HERO_SLIDES.map((slide, index) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  aria-label={`Go to ${slide.label}`}
+                  aria-current={index === activeIndex ? "true" : undefined}
+                  onClick={() => goTo(index)}
+                  className={`h-1 rounded-full transition-all duration-500 ${
+                    index === activeIndex
                       ? "w-10 bg-primary"
-                      : "w-5 bg-white/35 group-hover:w-7 group-hover:bg-white/60"
+                      : "w-4 bg-white/30 hover:bg-white/50"
                   }`}
                 />
-                <span
-                  className={`min-w-[1.25rem] text-[11px] font-bold tracking-[0.25em] transition-colors duration-300 ${
-                    isActive ? "text-white" : "text-white/35 group-hover:text-white/70"
-                  }`}
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </button>
-            );
-          })}
-        </nav>
+              ))}
+            </div>
 
-        <div className="absolute inset-x-0 bottom-0 z-10 flex justify-end gap-2 px-4 pb-5 sm:gap-3 sm:px-8 sm:pb-7">
-          <button
-            type="button"
-            aria-label="Previous slide"
-            className="hero-prev hero-dock-btn"
-          >
-            <FiChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            aria-label="Next slide"
-            className="hero-next hero-dock-btn"
-          >
-            <FiChevronRight className="h-4 w-4" />
-          </button>
-        </div>
+            <span className="hidden shrink-0 text-sm tabular-nums text-white/50 sm:block">
+              {String(activeIndex + 1).padStart(2, "0")}
+              <span className="mx-1 text-white/25">/</span>
+              {String(HERO_SLIDES.length).padStart(2, "0")}
+            </span>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

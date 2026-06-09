@@ -2,33 +2,32 @@
 
 import Link from "next/link";
 import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
-import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { SOCIAL_LINKS } from "@/lib/socialLinks";
 import ClubLogo from "@/components/ui/club-logo";
 
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
-  { label: "About us", href: "/about-us" },
+  { label: "About", href: "/about-us" },
   { label: "Facilities", href: "/facilities" },
   { label: "Membership", href: "/membership" },
-  { label: "Media Center", href: "/media-center" },
-  { label: "Resource", href: "/resource" },
   { label: "Notices", href: "/notices" },
-  { label: "Contact Us", href: "/contact-us" },
+  { label: "Contact", href: "/contact-us" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="border-t-4 border-primary bg-white">
-      <div className="maaleen-container py-12 md:py-14">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+    <footer className="bg-black text-white">
+      <div className="h-1 bg-primary" />
+
+      <div className="maaleen-container pt-12 pb-5 md:pt-16 md:pb-6">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <ClubLogo className="h-12 sm:h-14" />
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-black/60">
-              Chittagong Khulshi Club Ltd. — dining, leisure, events, and member
-              facilities in Chattogram.
+            <ClubLogo className="h-11 sm:h-12" />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">
+              Chittagong Khulshi Club Ltd. — a place to eat, play, and relax with
+              dining, leisure, and member facilities in Chattogram.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-6 flex gap-2">
               {SOCIAL_LINKS.map(({ Icon, href, label }) => (
                 <Link
                   key={label}
@@ -36,7 +35,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-gray-50 text-secondary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-primary hover:bg-primary hover:text-white"
                 >
                   <Icon className="text-sm" />
                 </Link>
@@ -45,15 +44,15 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-[0.25em] text-primary">
-              Quick Links
+            <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
+              Explore
             </h3>
-            <nav className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5">
+            <nav className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2">
               {QUICK_LINKS.map(({ label, href }) => (
                 <Link
                   key={label}
                   href={href}
-                  className="text-sm text-secondary/80 transition-colors hover:text-primary"
+                  className="text-sm text-white/55 transition-colors hover:text-white"
                 >
                   {label}
                 </Link>
@@ -62,10 +61,10 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-4">
-            <h3 className="text-xs font-bold uppercase tracking-[0.25em] text-primary">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
               Contact
             </h3>
-            <address className="mt-4 space-y-4 text-sm not-italic text-secondary/80">
+            <address className="mt-4 space-y-4 text-sm not-italic text-white/55">
               <p className="flex gap-3">
                 <FiMapPin className="mt-0.5 shrink-0 text-primary" />
                 <span>
@@ -76,19 +75,13 @@ export default function Footer() {
               </p>
               <p className="flex items-center gap-3">
                 <FiPhone className="shrink-0 text-primary" />
-                <a
-                  href="tel:+8801822007691"
-                  className="transition-colors hover:text-primary"
-                >
+                <a href="tel:+8801822007691" className="hover:text-white">
                   01822-007691
                 </a>
               </p>
               <p className="flex items-center gap-3">
                 <FiMail className="shrink-0 text-primary" />
-                <a
-                  href="mailto:info@ckcl.org"
-                  className="transition-colors hover:text-primary"
-                >
+                <a href="mailto:info@ckcl.org" className="hover:text-white">
                   info@ckcl.org
                 </a>
               </p>
@@ -96,16 +89,14 @@ export default function Footer() {
           </div>
         </div>
 
-        <ScrollReveal>
-          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-gray-100 pt-6 sm:flex-row">
-            <p className="text-xs text-black/45">
-              © 2026 Chittagong Khulshi Club Ltd. All rights reserved.
-            </p>
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-black/35">
-              Eat · Play · Relax
-            </p>
-          </div>
-        </ScrollReveal>
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 sm:flex-row">
+          <p className="text-xs text-white/35">
+            © 2026 Chittagong Khulshi Club Ltd. All rights reserved.
+          </p>
+          <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-white/30">
+            Eat · Play · Relax
+          </p>
+        </div>
       </div>
     </footer>
   );

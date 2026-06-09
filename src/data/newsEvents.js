@@ -1,9 +1,11 @@
+import { NEWS_IMAGES } from "@/data/stockImages";
+
 export const NEWS_EVENT_SLIDES = [
-  { id: 1, image: "/home/deals2.jpg", alt: "CKCL News", href: "#" },
-  { id: 2, image: "/home/royal1.jpg", alt: "CKCL Event", href: "#" },
-  { id: 3, image: "/Play.jpg", alt: "CKCL Activity", href: "#" },
-  { id: 4, image: "/second-hero.jpg", alt: "CKCL Venue", href: "#" },
-  { id: 5, image: "/home/bite1.jpg", alt: "CKCL Members", href: "#" },
+  { id: 1, image: NEWS_IMAGES[0], alt: "CKCL News", href: "#" },
+  { id: 2, image: NEWS_IMAGES[1], alt: "CKCL Event", href: "#" },
+  { id: 3, image: NEWS_IMAGES[2], alt: "CKCL Activity", href: "#" },
+  { id: 4, image: NEWS_IMAGES[3], alt: "CKCL Venue", href: "#" },
+  { id: 5, image: NEWS_IMAGES[4], alt: "CKCL Members", href: "#" },
 ];
 
 export const NOTICES = [
